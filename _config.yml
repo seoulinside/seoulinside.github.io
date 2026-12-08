@@ -1,3 +1,4 @@
 url: "https://seoulinside.github.io"
 plugins:
   - jekyll-sitemap
+  - jekyll-feed
