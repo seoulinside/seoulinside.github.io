@@ -32,30 +32,68 @@ jobs:
           BASE = "https://seoulinside.github.io/"
           SITE_TITLE = "Seoul Inside"
           SITE_DESC = "Interactive simulations and math & physics pages by B. Sun"
-          EXCLUDE_PREFIXES = ("google",)
+          EXCLUDE_PREFIXES = ("google", "_")
           EXCLUDE_CONTAINS = ("Backup", "Old")
+          EXCLUDE_NAMES = ("README.md", "404.md", "404.html")
           MAX_ITEMS = 30
           # ======================
 
           def git(*args):
               return subprocess.run(["git", *args], capture_output=True, text=True).stdout.strip()
 
+          # Jekyll permalink style: pretty -> /name/  , otherwise -> /name.html
+          PRETTY = False
+          cfg = pathlib.Path("_config.yml")
+          if cfg.exists():
+              m = re.search(r"^permalink:\s*(\S+)", cfg.read_text(encoding="utf-8", errors="ignore"), re.M)
+              if m and (m.group(1).strip("\"'") == "pretty" or m.group(1).strip("\"'").endswith("/")):
+                  PRETTY = True
+
+          def front(raw):
+              m = re.match(r"\ufeff?---\s*\n(.*?)\n---\s*(?:\n|$)", raw, re.S)
+              fm = {}
+              if m:
+                  for line in m.group(1).splitlines():
+                      if line.startswith((" ", "\t")):
+                          continue
+                      k, sep, v = line.partition(":")
+                      k = k.strip().lower()
+                      v = v.strip().strip("\"'")
+                      if sep and re.fullmatch(r"[a-z_-]+", k) and v not in (">", "|", ">-", "|-"):
+                          fm[k] = v
+              return fm, (raw[m.end():] if m else raw)
+
+          files = sorted(list(pathlib.Path(".").glob("*.md")) + list(pathlib.Path(".").glob("*.html")))
           items = []
-          for p in pathlib.Path(".").glob("*.html"):
+          for p in files:
               name = p.name
-              if name.startswith(EXCLUDE_PREFIXES) or any(s in name for s in EXCLUDE_CONTAINS):
+              if name in EXCLUDE_NAMES or name.startswith(EXCLUDE_PREFIXES) or any(s in name for s in EXCLUDE_CONTAINS):
                   continue
               raw = p.read_text(encoding="utf-8", errors="ignore")
-              m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
-              title = html.unescape(m.group(1).strip()) if m else name
-              d = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']', raw, re.S | re.I)
-              desc = html.unescape(d.group(1).strip()) if d else ""
+              fm, body = front(raw)
+              if fm.get("published", "").lower() == "false":
+                  continue
+              title = fm.get("title", "")
+              desc = fm.get("description", "")
+              if not title:
+                  t = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
+                  h = re.search(r"^#\s+(.+)$", body, re.M)
+                  title = html.unescape(t.group(1).strip()) if t else (h.group(1).strip() if h else p.stem)
+              if not desc:
+                  d = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']', raw, re.S | re.I)
+                  desc = html.unescape(d.group(1).strip()) if d else ""
               # date the page was first added to the repo
               added = git("log", "--diff-filter=A", "--format=%cI", "--", name).splitlines()
               if not added:
                   continue
               dt = datetime.fromisoformat(added[-1])
-              loc = BASE if name == "index.html" else BASE + quote(name)
+              if "permalink" in fm:
+                  path = fm["permalink"].lstrip("/")
+              elif p.stem == "index":
+                  path = ""
+              else:
+                  path = p.stem + ("/" if PRETTY else ".html")
+              loc = BASE + quote(path)
               items.append((dt, title, desc, loc))
 
           items.sort(key=lambda x: x[0], reverse=True)

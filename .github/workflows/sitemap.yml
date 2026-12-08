@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - sitemap.xml
+      - feed.xml
   workflow_dispatch:
 
 permissions:
@@ -21,29 +22,58 @@ jobs:
       - name: Build sitemap.xml
         run: |
           python3 - <<'PY'
-          import subprocess, pathlib
+          import re, subprocess, pathlib
           from urllib.parse import quote
           from xml.sax.saxutils import escape
 
           # ===== Edit these =====
-          BASE = "https://seoulinside.github.io/"   # your site root, keep trailing slash
-          EXCLUDE_PREFIXES = ("google",)      # e.g. Search Console verification files
-          EXCLUDE_CONTAINS = ("Backup", "Old")  # skip backup/old versions
+          BASE = "https://seoulinside.github.io/"   # site root, keep trailing slash
+          EXCLUDE_PREFIXES = ("google", "_")        # e.g. Search Console verification files
+          EXCLUDE_CONTAINS = ("Backup", "Old")      # skip backup/old versions
+          EXCLUDE_NAMES = ("README.md", "404.md", "404.html")
           # ======================
 
+          # Jekyll permalink style: pretty -> /name/  , otherwise -> /name.html
+          PRETTY = False
+          cfg = pathlib.Path("_config.yml")
+          if cfg.exists():
+              m = re.search(r"^permalink:\s*(\S+)", cfg.read_text(encoding="utf-8", errors="ignore"), re.M)
+              if m and (m.group(1).strip("\"'") == "pretty" or m.group(1).strip("\"'").endswith("/")):
+                  PRETTY = True
+
+          def front(raw):
+              m = re.match(r"\ufeff?---\s*\n(.*?)\n---\s*(?:\n|$)", raw, re.S)
+              fm = {}
+              if m:
+                  for line in m.group(1).splitlines():
+                      if line.startswith((" ", "\t")):
+                          continue
+                      k, sep, v = line.partition(":")
+                      k = k.strip().lower()
+                      if sep and re.fullmatch(r"[a-z_-]+", k):
+                          fm[k] = v.strip().strip("\"'")
+              return fm
+
+          files = sorted(list(pathlib.Path(".").glob("*.md")) + list(pathlib.Path(".").glob("*.html")))
           urls = []
-          for p in sorted(pathlib.Path(".").glob("*.html")):
+          for p in files:
               name = p.name
-              if name.startswith(EXCLUDE_PREFIXES):
+              if name in EXCLUDE_NAMES or name.startswith(EXCLUDE_PREFIXES) or any(s in name for s in EXCLUDE_CONTAINS):
                   continue
-              if any(s in name for s in EXCLUDE_CONTAINS):
+              fm = front(p.read_text(encoding="utf-8", errors="ignore"))
+              if fm.get("published", "").lower() == "false" or fm.get("sitemap", "").lower() == "false":
                   continue
               last = subprocess.run(
                   ["git", "log", "-1", "--format=%cs", "--", name],
                   capture_output=True, text=True
               ).stdout.strip()
-              loc = BASE if name == "index.html" else BASE + quote(name)
-              urls.append((loc, last))
+              if "permalink" in fm:
+                  path = fm["permalink"].lstrip("/")
+              elif p.stem == "index":
+                  path = ""
+              else:
+                  path = p.stem + ("/" if PRETTY else ".html")
+              urls.append((BASE + quote(path), last))
 
           lines = ['<?xml version="1.0" encoding="UTF-8"?>',
                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
