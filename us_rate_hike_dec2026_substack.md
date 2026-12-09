@@ -1,274 +1,276 @@
-# 연준, 두 번째 금리 인상: 12월 FOMC 상세 분석
+# The Fed's Second Rate Hike: A Detailed Look at the December FOMC
 
-*2026년 12월 10일 기준 | 대상 회의: 2026년 12월 8~9일 FOMC*
-
-> 이 글은 공개된 보도와 공식 지표를 종합한 정보 정리이며 투자·금융 자문이 아닙니다. 수치는 보도 시점 기준이고, 매체에 따라 소수점이 다를 수 있습니다. 최종 확인은 연준의 공식 성명서와 경제전망요약(SEP)을 참조해 주세요.
+*As of December 10, 2026 | Meeting covered: FOMC, December 8–9, 2026*
 
 ---
 
-## 핵심 요약
+## Key Takeaways
 
-- 연준은 12월 9일(현지시간) 기준금리를 0.25%p 올려 **4.00~4.25%**로 결정했습니다. 표결은 **12-0 만장일치**입니다.
-- 올해 두 번째 인상입니다. 9월 인상(12-0)이 2023년 7월 이후 첫 인상이었고, 10월에는 10-2로 동결했습니다.
-- 점도표의 2027년 말 중앙값은 **4.6%**(9월 4.1%)로, 0.25%p씩 두 번 추가 인상하는 경로와 일치합니다. 18명 중 9명이 2회 인상, 8명이 3회 인상, 1명이 인하를 적었습니다.
-- 2026년 성장률 전망은 2.3%에서 2.9%로, 장기 중립금리 전망은 3.2%에서 3.4%로 올랐습니다.
-- 트럼프 대통령과 백악관 참모의 인하 압박에도 결정은 만장일치였습니다.
-- 한국은행 기준금리는 3.25%라서 한미 금리 상단 격차는 **1.00%p**가 됐습니다.
-
----
-
-## 1. 이번 결정의 내용
-
-- **결정일:** 2026년 12월 9일(현지시간)
-- **조치:** 연방기금금리 목표 범위 25bp 인상
-- **금리 변화:** 3.75~4.00%에서 4.00~4.25%로. 2025년 9월 이후 가장 높은 수준입니다.
-- **표결:** 12-0
-- **사전 시장 예상:** 인상이 사실상 확정적으로 받아들여졌습니다.
-- **다음 FOMC:** 2027년 1월 26~27일(결정은 27일)
-
-프라임레이트는 통상 연방기금금리 상단에 3%p를 더한 구조여서 7.00%에서 7.25% 안팎으로 오를 것으로 예상됩니다. 신용카드, 변동금리 대출, 기업 대출 금리도 이에 연동됩니다.
+- On December 9 (U.S. time), the Fed raised its policy rate by 0.25 percentage points to **4.00–4.25%**. The vote was **12–0, unanimous**.
+- It is the second hike this year. The September hike (12–0) was the first since July 2023, and the Fed held in October on a 10–2 vote.
+- The median dot for the end of 2027 is **4.6%** (up from 4.1% in September), consistent with two more quarter-point hikes. Of 18 participants, 9 penciled in two hikes, 8 penciled in three, and 1 penciled in cuts.
+- The 2026 growth forecast rose from 2.3% to 2.9%, and the longer-run neutral rate estimate rose from 3.2% to 3.4%.
+- The decision was unanimous despite pressure from President Trump and a White House aide to cut rates.
+- The Bank of Korea's policy rate is 3.25%, so the upper-bound gap between the U.S. and Korean rates is now **1.00 percentage point**.
 
 ---
 
-## 2. 배경: 인하에서 인상으로
+## 1. What the Fed Decided
 
-### 2-1. 인하 사이클 (2024~2025)
+- **Decision date:** December 9, 2026 (U.S. time)
+- **Action:** 25 bp increase in the federal funds target range
+- **Rate change:** From 3.75–4.00% to 4.00–4.25%, the highest level since September 2025
+- **Vote:** 12–0
+- **Market expectations beforehand:** A hike was widely treated as a near certainty.
+- **Next FOMC:** January 26–27, 2027 (decision on the 27th)
 
-연준은 2024년 9월부터 2025년 12월까지 모두 여섯 차례 금리를 낮췄습니다. 2025년 9월·10월·12월 연속 인하로 3.50~3.75%에 도달했습니다. 2026년 1월과 3월에는 동결했고, 3월 점도표 중앙값(연말 3.4%)은 연내 인하를 가리켰습니다.
-
-### 2-2. 인플레이션 재가속
-
-핵심 변수는 2월 말 시작된 미국-이란 전쟁과 그에 따른 유가·연료 가격 급등입니다.
-
-- CPI 상승률은 전쟁 직전인 2월 2.4%에서 5월 4.2%로 정점을 찍었습니다. 여름에 3.4%(8월)까지 내려왔다가 9월에 3.7%로 다시 올랐습니다. 잠정 휴전이 8월에 만료된 점이 배경으로 거론됩니다.
-- 9월 근원 CPI는 2.6%였지만 10월 근원 PCE는 3.3%로 더 높습니다. AI 투자 붐으로 반도체·전자제품 가격이 오른 영향이 거론되며, 골드만삭스는 이것이 PCE를 약 0.5%p 끌어올렸다고 추정했습니다.
-- 10월 PCE는 전년 대비 3.8%, 근원은 3.3%로 근원 기준 2023년 11월 이후 최고입니다.
-- 2025년 정부 셧다운 여파로 10월 CPI는 전년 대비 수치 없이 발표됐습니다. 그래서 연준이 10월 물가를 읽을 때 PCE 비중이 커졌습니다.
-
-### 2-3. 지도부 교체와 소통 방식 변화
-
-- **케빈 워시**가 5월 22일 취임했고, 6월 17일 첫 FOMC에서 성명서를 350단어 안팎에서 130단어대로 줄이고 완화 시사 문구를 삭제했습니다.
-- 6월 점도표에서는 18명 중 9명이 연내 최소 한 차례 인상을 전망했습니다. 연말 중앙값은 3월 3.4%에서 6월 3.8%로 올랐습니다.
-- 워시 의장 본인은 6월·9월·12월 모두 점도표를 제출하지 않았습니다. 12월 회견에서는 소통 방식을 내년 초에 안내하겠다고 했습니다.
-
-### 2-4. 9월 첫 인상
-
-- 9월 16일 25bp 인상(12-0)으로 3.75~4.00%가 됐습니다.
-- 점도표는 18명 중 16명이 최소 한 번 더 인상을 전망했습니다. 12명은 1회, 4명은 2회였고, 2명은 추가 인상이 없다고 봤습니다. 연말 중앙값은 6월 3.8%에서 4.1%로 올랐습니다.
-- 9월 15일에는 미 10년물 금리가 5.04%까지 올라 2007년 7월 이후 최고를 기록했다는 보도가 있습니다.
+The prime rate typically sits 3 percentage points above the top of the fed funds range, so it is expected to move from 7.00% to around 7.25%. Credit card, variable-rate loan, and business loan rates are tied to it.
 
 ---
 
-## 3. 2026년 FOMC 결정 일지
+## 2. Background: From Cuts to Hikes
 
-- **1월 27~28일:** 동결(3.50~3.75%). 인하를 요구한 반대표가 2명 나왔습니다.
-- **3월 17~18일:** 동결. 11-1로, 미란 이사가 인하를 요구했습니다. 연내 인하 전망이 유지됐습니다.
-- **4월 28~29일:** 동결. 8-4였고 파월 의장의 마지막 회의였습니다. 반대 중 3명은 완화 편향 문구에 이의를 제기했습니다.
-- **6월 16~17일:** 동결. 12-0이었고 워시 의장의 첫 회의였습니다. 성명이 대폭 축소됐습니다.
-- **7월 28~29일:** 동결. 9-3이었고 해맥·카시카리·로건 3명이 인상을 요구했습니다. 2016년 9월 이후 처음 나온 3인 동시 매파 반대입니다.
-- **9월 15~16일:** **25bp 인상**(3.75~4.00%). 12-0, 2023년 7월 이후 첫 인상입니다.
-- **10월 27~28일:** 동결. 10-2였고 쿡 이사와 해맥 클리블랜드 연은 총재가 인상을 요구했습니다. 쿡 이사에게는 첫 반대표였습니다.
-- **12월 8~9일:** **25bp 인상**(4.00~4.25%). 12-0이었고 2027년 2회 추가 인상을 시사했습니다.
+### 2-1. The Easing Cycle (2024–2025)
 
-**흐름 해석:** 반대표의 방향이 1~4월에는 인하 쪽이었다가 7월부터 인상 쪽으로 뒤집혔습니다. 12월의 12-0은 이 매파 쏠림이 위원회 전체로 확산된 결과로 읽힙니다.
+The Fed cut rates six times between September 2024 and December 2025. Consecutive cuts in September, October, and December 2025 brought the range to 3.50–3.75%. The Fed held in January and March 2026, and the March median dot (3.4% for year-end) pointed to a cut later in the year.
 
----
+### 2-2. Inflation Re-Accelerates
 
-## 4. 경제전망요약(SEP) 분석
+The key driver was the U.S.–Iran war, which began in late February, and the resulting surge in oil and fuel prices.
 
-### 4-1. 정책금리 전망 (중앙값, 연말 기준)
+- CPI inflation peaked at 4.2% in May, up from 2.4% in February just before the war. It eased to 3.4% by August over the summer, then rose again to 3.7% in September. The expiry of a tentative ceasefire in August is cited as part of the backdrop.
+- Core CPI was 2.6% in September, but core PCE was higher at 3.3% in October. The AI investment boom pushed up prices for chips and consumer electronics, and Goldman Sachs estimated the buildout added roughly 0.5 percentage points to PCE inflation.
+- October PCE inflation was 3.8% year over year, and core was 3.3%, the highest for core since November 2023.
+- Because of the 2025 government shutdown, October CPI was published without a year-over-year figure. That raised the weight of PCE in how the Fed read October prices.
 
-- **2026년:** 3월 3.4% → 6월 3.8% → 9월 4.1% → 12월 4.1%
-- **2027년:** 6월 3.6% → 9월 4.1% → 12월 **4.6%**
-- **2028년:** 6월 3.4% → 9월 3.9% → 12월 4.1%
-- **2029년:** 9월 3.6% → 12월 3.6%
-- **장기(중립금리):** 6월 3.1% → 9월 3.2% → 12월 **3.4%**
+### 2-3. New Leadership, New Communication
 
-2027년 4.6%는 2회 인상 후 범위 4.50~4.75%(중간값 4.625%)와 일치하고, 2028~2029년에는 각각 약 2회 인하하는 경로입니다. 장기 중립금리는 세 번 연속 올랐는데, 연준이 구조적으로 더 높은 금리를 받아들이고 있다는 신호로 읽힙니다.
+- **Kevin Warsh** took office on May 22. At his first FOMC on June 17, he cut the statement from roughly 350 words to around 130 and removed language hinting at easing.
+- In the June dot plot, 9 of 18 participants projected at least one hike this year. The year-end median rose from 3.4% in March to 3.8% in June.
+- Warsh himself did not submit a dot in June, September, or December. At the December press conference, he said he would explain changes to communication early next year.
 
-### 4-2. 성장·물가·고용 전망 (9월 → 12월)
+### 2-4. The September Hike
 
-- **2026년 실질 GDP:** 2.3% → **2.9%**
-- **2027년 실질 GDP:** 2.4% → 2.5%
-- **장기 성장률:** 2.0% → 2.2%
-- **2026년 PCE:** 3.7% → 3.7%(유지)
-- **2027년 PCE:** 2.3% → 2.4%
-- **2026년 근원 PCE:** 3.4% → 3.3%(하향)
-- **2027년 근원 PCE:** 2.5% → **2.7%**
-- **2028년 근원 PCE:** 2.2% → 2.3%
-- **2026년 실업률:** 4.1% → 4.1%
-- **2027~2029년 실업률:** 4.1% → 4.2%
-
-근원 PCE는 2029년에 2.0%로 돌아오는 경로입니다. 올해 근원 물가 전망은 소폭 내렸지만 2027~2028년은 올렸습니다. 성장 전망이 크게 오른 점과 함께, 연준이 긴축을 이어갈 근거가 됐습니다.
+- On September 16, a 25 bp hike (12–0) lifted the range to 3.75–4.00%.
+- In the dot plot, 16 of 18 participants projected at least one more hike: 12 expected one, 4 expected two, and 2 expected none. The year-end median rose from 3.8% in June to 4.1%.
+- Reports say the 10-year Treasury yield hit 5.04% on September 15, the highest since July 2007.
 
 ---
 
-## 5. 점도표 분석
+## 3. The 2026 FOMC Decision Log
 
-### 5-1. 2027년 말 금리 전망 분포 (위원 18명)
+- **Jan. 27–28:** Hold (3.50–3.75%). Two dissents in favor of a cut.
+- **Mar. 17–18:** Hold. The vote was 11–1, with Governor Miran seeking a cut. The forecast of a cut later in the year was maintained.
+- **Apr. 28–29:** Hold. The vote was 8–4, at Chair Powell's final meeting. Three of the dissenters objected to language hinting at easing.
+- **Jun. 16–17:** Hold. The vote was 12–0, at Warsh's first meeting. The statement was cut sharply.
+- **Jul. 28–29:** Hold. The vote was 9–3, with Hammack, Kashkari, and Logan seeking a hike. It was the first time since September 2016 that three members dissented together in a hawkish direction.
+- **Sep. 15–16:** **25 bp hike** (to 3.75–4.00%). The vote was 12–0, the first hike since July 2023.
+- **Oct. 27–28:** Hold. The vote was 10–2, with Governor Cook and Cleveland Fed President Hammack seeking a hike. It was Cook's first dissent.
+- **Dec. 8–9:** **25 bp hike** (to 4.00–4.25%). The vote was 12–0, and the Fed signaled two more hikes in 2027.
 
-- **2회 인상(4.625%):** 9명
-- **3회 인상(4.875%):** 8명
-- **2회 인하(3.625%):** 1명
-
-18명 중 17명이 현재 중간값(4.125%)보다 높은 금리를 예상합니다. 중앙값은 9번째와 10번째 의견이 모두 2회 인상이어서 4.625%가 됐습니다. 한 명만 3회 쪽으로 옮겨도 중앙값은 약 4.75%로 올라가기 때문에, 일부 보도는 "세 번째 인상 신호까지 한 표 차"라고 표현했습니다.
-
-### 5-2. 읽을 때의 주의점
-
-- 점도표는 약속이 아니라 개별 위원의 전망입니다.
-- 워시 의장은 점도표를 내지 않았고, 동료들의 전망을 성실히 보고하겠다고만 했습니다. 즉 의장 본인의 판단은 점도표에 담기지 않습니다.
-- 소통 방식이 내년에 바뀔 예정이어서 점도표 자체가 개편될 가능성이 있습니다.
-- 9월 점도표가 예고한 연내 1회 추가 인상은 실제로 12월에 이뤄졌습니다.
+**How to read the pattern:** Dissents leaned toward cuts from January through April, then flipped toward hikes starting in July. The unanimous vote in December looks like the result of that hawkish tilt spreading across the whole committee.
 
 ---
 
-## 6. 연준 판단의 근거: 성장·물가·고용
+## 4. The Summary of Economic Projections (SEP)
 
-### 6-1. 성장: 강세
+### 4-1. Policy Rate Projections (Median, Year-End)
 
-- 성명은 경제활동이 "강한 속도로 확장"하고 있다고 평가했습니다. 자본투자와 AI 관련 투자가 주요 동력으로 거론됩니다.
-- 3분기 GDP는 2차 추정에서 연율 4.3%로 상향(속보치 3.4%)돼 3년 만에 가장 빠릅니다. 민간 최종수요는 5.8%로 2021년 2분기 이후 최고입니다.
-- 트럼프 대통령은 이 상향 수정이 너무 늦었다며 통계 자체를 문제 삼았습니다.
+- **2026:** March 3.4% → June 3.8% → September 4.1% → December 4.1%
+- **2027:** June 3.6% → September 4.1% → December **4.6%**
+- **2028:** June 3.4% → September 3.9% → December 4.1%
+- **2029:** September 3.6% → December 3.6%
+- **Longer run (neutral rate):** June 3.1% → September 3.2% → December **3.4%**
 
-### 6-2. 물가
+The 4.6% median for 2027 matches a range of 4.50–4.75% (midpoint 4.625%) after two hikes, and the path for 2028–2029 implies roughly two cuts in each year. The longer-run estimate has now risen three times in a row, which reads as a sign the Fed is accepting a structurally higher level of rates.
 
-- 성명은 인플레이션이 여전히 높다고 명시하고, 이번 조치가 2% 복귀를 적시에 뒷받침할 것이라고 밝혔습니다.
-- 10월 PCE는 3.8%, 근원은 3.3%입니다.
-- 워시 의장은 물가가 더 나빠지지는 않았지만 너무 높다는 취지로 답했습니다.
+### 4-2. Growth, Inflation, and Unemployment Projections (September → December)
 
-### 6-3. 고용
+- **2026 real GDP:** 2.3% → **2.9%**
+- **2027 real GDP:** 2.4% → 2.5%
+- **Longer-run growth:** 2.0% → 2.2%
+- **2026 PCE inflation:** 3.7% → 3.7% (unchanged)
+- **2027 PCE inflation:** 2.3% → 2.4%
+- **2026 core PCE:** 3.4% → 3.3% (lowered)
+- **2027 core PCE:** 2.5% → **2.7%**
+- **2028 core PCE:** 2.2% → 2.3%
+- **2026 unemployment rate:** 4.1% → 4.1%
+- **2027–2029 unemployment rate:** 4.1% → 4.2%
 
-- 11월 비농업 고용은 6,000명 감소했습니다(시장 예상은 약 +9만 명). 9·10월은 합계 7만 8천 명 하향 수정됐습니다.
-- 그러나 실업률은 4.1%에서 **4.0%로 하락**해 2025년 1월 이후 최저입니다. 노동력이 17만 8천 명 줄어든 영향이 크고, 이민 감소로 고용이 늘지 않아도 실업률이 유지되는 구조라는 해석이 많습니다. 임금 상승률은 3.0%로 둔화됐습니다.
-- 워시 의장은 4% 안팎의 실업률을 경제 강세의 증거로 설명했습니다. 연준은 고용 정체를 침체 신호보다 노동공급 둔화로 읽고 있습니다.
-
-### 6-4. 결정의 논리 구조
-
-1. 성장이 강하므로 긴축의 충격은 감내할 수 있습니다.
-2. 근원 물가가 다시 올라 목표 복귀가 2029년으로 밀렸습니다.
-3. 노동시장은 약해 보여도 실업률은 낮습니다.
-4. 따라서 9월에 이어 추가 긴축으로 물가 기대를 묶습니다.
-
----
-
-## 7. 워시 의장 기자회견 요지
-
-- **물가 안정:** 인플레이션이 높았다고 인정하고 물가 안정을 달성하겠다고 반복했습니다.
-- **"두 번째 완화분을 제거":** 만장일치 표결로 "second dose of accommodation"을 제거했다고 표현했습니다. 9월 인상 때도 같은 틀을 썼습니다.
-- **금융 여건:** 9월 이후 일부 기업·가계·업종에서 금융 여건이 조여졌다고 했습니다. 특히 저신용 회사채와 데이터센터 등 일부 부문이 그렇다고 했습니다. 그러나 전반적 금융 여건을 긴축적이라고 말하기는 어렵다고 했고, 연준이 뒤처졌다는 비판에는 "틀렸다"고 답했습니다. 시장은 이 발언을 매파 신호로 읽었습니다.
-- **주식시장:** 주가에는 크게 신경 쓰지 않으며 채권·통화·원자재를 본다고 했습니다.
-- **1월 회의:** 물가가 충분히 빠르게 목표로 향한다는 확신이 있어야 한다는 기준이 1월에도 적용된다고 했을 뿐, 사전 약속은 피했습니다.
-- **트럼프와의 관계:** 백악관 참모의 이메일은 자신은 받지 못했고 다른 위원들에게 들었다고 했습니다. 위원들은 대통령의 기존 공개 발언과 크게 다르지 않아 중대하게 받아들이지 않았다고 전했습니다. 대통령과의 관계는 "매우 좋다"고 했고, 연준은 독립적으로 정책을 운영한다고 강조했습니다.
-- **소통 변화:** 2027년 소통 방식이 바뀔 것이며 사전에 알리겠다고 했습니다.
-- **글로벌 긴축:** "연준만 움직이는 것이 아니다"라며 다른 중앙은행의 긴축을 언급했습니다.
+Core PCE returns to 2.0% in 2029 on this path. The forecast for core inflation this year was trimmed slightly, but 2027 and 2028 were raised. Together with the big upgrade to growth, that gave the Fed grounds to keep tightening.
 
 ---
 
-## 8. 정치적 변수: 트럼프 대통령의 압박과 연준 독립성
+## 5. The Dot Plot
 
-- 트럼프 대통령은 재집권 이후 꾸준히 금리 인하를 요구해 왔습니다.
-- 토요일(12월 5일) 트럼프의 보좌관 **나탈리 하프**가 연준 이사들에게 대통령의 인하 요구를 전하는 이메일을 보냈습니다. 12월 8일 저녁 트럼프가 같은 내용을 트루스소셜에 그대로 올렸고, 글은 "인플레이션은 없으며 있더라도 성장을 억눌러선 안 된다", "낮은 금리로 20~25% 성장이 가능하다"는 취지였습니다. 백악관 관계자는 CNBC에 "연준은 완전히 정치적"이라고 말했습니다.
-- 이메일은 FOMC 직전 블랙아웃 기간에 발송돼 이례적인 직접 압박으로 평가받습니다.
-- 그럼에도 12-0 인상이 나왔습니다. 트럼프가 지명한 워시 의장 체제에서 위원회가 물가 중심 판단을 유지하고 있다는 평가가 있습니다.
-- 시장은 이를 연준 독립성의 시험대로 봅니다. 추가 인상이 이어지면 정치적 긴장은 더 커질 수 있습니다.
+### 5-1. Distribution of 2027 Year-End Projections (18 Participants)
 
----
+- **Two hikes (4.625%):** 9 participants
+- **Three hikes (4.875%):** 8 participants
+- **Two cuts (3.625%):** 1 participant
 
-## 9. 시장 반응과 향후 금리 경로
+Seventeen of 18 participants expect rates above the current midpoint (4.125%). The median landed at 4.625% because the 9th and 10th opinions were both two hikes. If just one participant moved to three hikes, the median would rise to about 4.75%, which is why some reports described the committee as "one vote short" of signaling a third hike.
 
-### 9-1. 결정 당일 반응
+### 5-2. Caveats When Reading the Dots
 
-- 발표 직후 증시와 단기 채권이 약세를 보였고 유가·금·비트코인은 올랐습니다.
-- S&P500은 장중 7,157선까지 1.3~1.4% 내렸다가 막판에 낙폭을 모두 회복해 **7,258~7,261선에서 보합 마감**했습니다. 나스닥은 소폭 올랐고 마이크론 등 반도체주가 반등을 이끌었습니다.
-- 10년물 국채 금리는 전일 5.01~5.02%에서 **4.92~4.97%**로 내려 5%를 밑돌았습니다. 일부 보도는 장기금리 하락이 증시 반등을 도왔다고 해석합니다. 2년물은 4.80~4.83%였습니다.
-- 금은 3,800달러 선을 넘어 상승했습니다.
-
-### 9-2. 금리 경로를 보는 시각
-
-- **연준 점도표(중앙값):** 2027년 2회 인상, 4.50~4.75%. 3회 인상을 본 위원도 8명입니다.
-- **RSM(경제분석 기관):** 4개월 안에 세 차례 인상이 나올 수 있고, 2027년 중반 5% 도달 위험이 있다고 봤습니다.
-- **JP모건(11월 보도):** 12월과 내년 3월에 각각 25bp 인상한 뒤 내년 11월부터 인하할 것으로 전망했습니다.
-
-1월 FOMC(26~27일)가 첫 분기점입니다. 물가가 위로 놀라면 점도표가 상한이 아니라 하한이 될 수 있다는 경고도 있습니다.
+- The dot plot reflects individual participants' projections, not a commitment.
+- Warsh did not submit a dot and said only that he would faithfully report his colleagues' projections. His own judgment is therefore not captured in the dot plot.
+- Communication is set to change next year, so the dot plot itself could be reworked.
+- The one additional hike this year that the September dots called for did happen in December.
 
 ---
 
-## 10. 한국에 미치는 영향
+## 6. Why the Fed Did It: Growth, Prices, and Jobs
 
-### 10-1. 현재 상황
+### 6-1. Growth: Strong
 
-- 한국은행(총재 신현송)은 11월 26일 기준금리를 3.00%에서 **3.25%**로 올렸습니다. 7월·8월 연속 인상, 10월 동결에 이은 올해 세 번째 인상이며 2년 만의 최고 수준입니다. 황건일·이수형 위원은 동결 소수의견을 냈습니다.
-- 한은의 수정 전망은 올해 성장률 3.9%, **내년 4.1%**(8월 전망 2.9%에서 대폭 상향), 내년 물가 2.4%입니다.
-- 한은 점도표(위원 7명×3점=21개) 중 15개가 3.50% 이상이었고 중앙값은 3.50%로 올랐습니다. 한은은 추가 인상 시기를 결정해 나가겠다고 밝혔습니다.
-- 이번 연준 인상으로 한미 금리 상단 격차는 0.75%p에서 **1.00%p**로 벌어졌습니다.
-- **환율:** 6월 평균 환율은 약 1,521원으로 1998년 2월 이후 28년여 만에 가장 높았고, 6월 8일에는 장중 1,561원까지 올랐습니다. 이후 12월 들어 1,310원대로 내려와 보도마다 2년 2개월~2년 3개월 만의 최저 수준으로 표현합니다. 12월 9일 주간 종가는 약 1,319.9원이었습니다.
-- **부동산:** 서울 아파트값은 11월 5주(11월 30일 기준) -0.01%로 94주 연속 상승이 끝나고 142주 만에 하락 전환했습니다. 강남권 낙폭이 컸습니다(송파 -0.57%).
+- The statement described economic activity as expanding at a strong pace. Capital spending and AI-related investment are cited as the main drivers.
+- Third-quarter GDP was revised up in the second estimate to a 4.3% annual rate (from 3.4% in the advance estimate), the fastest in three years. Real final sales to private domestic purchasers rose 5.8%, the strongest since the second quarter of 2021.
+- President Trump challenged the data itself, saying the upward revision came too late.
 
-### 10-2. 경로별 영향
+### 6-2. Prices
 
-- **환율:** 금리 격차가 벌어지면 원화 약세 압력이 생기지만, 반도체 수출 호조와 큰 경상수지 흑자가 완충합니다. 연준 인상 당일 환율 반응은 제한적이었습니다.
-- **자본 흐름:** 외국인이 코스피를 나흘간 3.5조 원 순매도하는 등 FOMC 전 경계감이 있었습니다.
-- **한국은행:** 11월 직후에는 최종금리 3.50%, 다음 인상 시점은 내년 2월 수정전망 즈음이라는 전망이 다수였습니다. 연준의 추가 인상 신호 이후에는 3.50%냐 3.75%냐를 두고 의견이 갈립니다. 삼성증권은 3.75% 전망을 유지했습니다.
-- **가계:** 코픽스 상승으로 변동금리 부담이 커졌습니다. 다만 집값이 꺾이기 시작해 한은이 속도를 조절할 근거도 생겼습니다.
-- **물가:** 환율이 오르면 수입물가를 자극하지만, 환율이 크게 내려온 지금은 오히려 완화 요인입니다.
+- The statement said inflation remains elevated and that today's action will help support a timely return to the 2% goal.
+- October PCE inflation was 3.8%, with core at 3.3%.
+- Warsh said, in effect, that inflation has not gotten worse but remains too high.
 
----
+### 6-3. Jobs
 
-## 11. 시나리오 분석
+- Nonfarm payrolls fell by 6,000 in November (the market expected roughly +90,000). September and October were revised down by a combined 78,000.
+- However, the unemployment rate **fell to 4.0%** from 4.1%, the lowest since January 2025. Much of that reflects a labor force that shrank by 178,000, and many analysts say that lower immigration means unemployment can hold steady even without job growth. Wage growth slowed to 3.0%.
+- Warsh described an unemployment rate around 4% as evidence of economic strength. The Fed reads the stall in hiring as slower labor supply rather than a recession signal.
 
-아래는 공개 정보를 바탕으로 한 정리이며 예측이 아닙니다.
+### 6-4. The Logic of the Decision
 
-- **A. 점도표 경로(기준):** 2027년 상반기 25bp 인상을 두 번 한 뒤 동결, 연말 4.50~4.75%.
-- **B. 더 빠르고 높은 긴축:** 3회 이상 인상으로 연말 4.75~5.00%. 근원 PCE 재가속과 유가 재상승이 조건이고, 한은에도 추가 인상 압력이 커집니다.
-- **C. 조기 중단·전환:** 고용 악화(11월 마이너스 고용의 확산)와 물가 둔화가 조건입니다. 일부 기관이 선호하는 경로입니다.
-- **D. 정치·제도 충격:** 점도표 폐지 등 소통 개편이나 백악관 압박 심화로 기간 프리미엄과 장기금리 변동성이 커집니다.
-- **E. 공급충격 재발:** 이란 전쟁 휴전이 다시 깨져 유가가 오르는 경우입니다. 금리 인상으로 해결하기 어려운 물가 압력이라 연준이 가장 곤란한 상황입니다.
+1. Growth is strong, so the drag from tighter policy is manageable.
+2. Core inflation has re-accelerated, pushing the return to target out to 2029.
+3. The labor market looks soft, but the unemployment rate is low.
+4. So the Fed follows September with more tightening to anchor inflation expectations.
 
 ---
 
-## 12. 앞으로 볼 일정
+## 7. Key Points from Warsh's Press Conference
 
-- **12월 10일:** 11월 CPI. 3%대 후반 물가가 둔화하는지 확인합니다.
-- **12월 23일:** 11월 PCE와 3분기 GDP 3차 추정. 근원 PCE가 3.3% 이상이면 1월 인상 압력이 커집니다.
-- **2027년 1월 8일:** 12월 고용(연간 수정 반영). 11월 마이너스가 일회성인지 확인합니다.
-- **2027년 1월 26~27일:** FOMC. 추가 인상 시점과 소통 방식 변경 여부의 첫 신호입니다.
-- **2027년 1월 28일:** 12월 PCE. FOMC 직후에 발표됩니다.
-- **상시:** 국제유가와 이란 정세, 한은 통화정책 회의, 원/달러 환율, 서울 집값.
-
----
-
-## 용어 정리
-
-- **FOMC:** 연방공개시장위원회. 12명이 투표권을 가집니다(이사 7명 + 지역 연은 총재 5명).
-- **bp(베이시스포인트):** 0.01%p. 25bp는 0.25%p입니다.
-- **SEP / 점도표:** 분기별 경제전망요약과 위원별 금리 전망 분포입니다.
-- **PCE / 근원 PCE:** 연준이 선호하는 물가지표 / 식품·에너지를 뺀 지표입니다.
-- **중립금리:** 경기를 과열시키지도 위축시키지도 않는 이론상 금리입니다.
-- **선제 안내(forward guidance):** 미래 정책 방향을 미리 알리는 소통 방식입니다.
-- **프라임레이트:** 은행이 우량 고객에게 적용하는 기준 대출금리입니다.
+- **Price stability:** He acknowledged that inflation has been elevated and repeated that the Fed will deliver price stability.
+- **"Removed a second dose of accommodation":** He said the unanimous vote removed a "second dose of accommodation," using the same framing as in September.
+- **Financial conditions:** He said conditions have tightened since September for some businesses, households, and sectors, singling out lower-rated corporate credit and parts of the economy like data-center buildout. But he said he would be hard-pressed to call overall financial conditions tight, and he answered critics who say the Fed is behind the curve by saying they are wrong. Markets read this as a hawkish signal.
+- **Stocks:** He said he is not terribly focused on stock prices and watches bonds, currencies, and commodities.
+- **January meeting:** He said the same standard (confidence that inflation is moving toward target at a sufficient pace) applies in January, but he avoided any advance commitment.
+- **Relationship with Trump:** He said he did not receive the White House aide's email and learned of it from other governors, who told him the content was not very different from what the president has said publicly and did not take it as consequential. He called his relationship with the president "very good" and stressed that the Fed operates independently.
+- **Communication changes:** He said communication will change in 2027 and that he will give advance notice.
+- **Global tightening:** He said the Fed is not acting alone, pointing to tightening at other central banks.
 
 ---
 
-## 유의사항
+## 8. The Political Variable: Trump's Pressure and Fed Independence
 
-- 점도표 분포와 SEP 수치는 복수 보도가 일치하는 항목 위주로 정리했습니다. 연준 원문과 대조해 확인하시기 바랍니다.
-- 시장 수치는 장중 변동이 커서 출처에 따라 다를 수 있습니다.
-- 외부 기관의 금리 전망은 특정 시점의 의견이며 이후 바뀔 수 있습니다.
-- 개인의 금융 판단은 전문가와 상의하시기 바랍니다.
+- President Trump has pressed for rate cuts steadily since returning to office.
+- On Saturday, December 5, Trump aide **Natalie Harp** emailed Fed governors conveying the president's demand for lower rates. On the evening of December 8, Trump posted the same text on Truth Social. In substance, it said there is no inflation, and that even if there were, it should not be allowed to stifle growth, and that low rates could deliver 20–25% growth. A White House official told CNBC that the Fed is "totally political."
+- The email went out during the pre-meeting blackout period and is seen as an unusually direct form of pressure.
+- Even so, the hike passed 12–0. Some observers say it shows the committee keeping its focus on prices under a chair Trump himself nominated.
+- Markets see this as a test of Fed independence, and political tension could rise if more hikes follow.
 
 ---
 
-## 참고 출처
+## 9. Market Reaction and the Path Ahead
 
-- 연준 공식 성명서 및 SEP: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
-- CNBC, 12월 FOMC 실시간 보도: https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html
-- Fox Business, 12월 FOMC: https://www.foxbusiness.com/economy/federal-reserve-interest-rate-decision-december-9-2026
-- Yahoo Finance, 12월 FOMC 실시간 보도: https://finance.yahoo.com/economy/live/fed-meeting-live-updates-fed-raises-rates-by-25-basis-points-for-the-second-time-this-year-190206747.html
-- FXBrokerTrust, 12월 점도표와 전망: https://www.fxbrokertrust.com/insights/feds-december-2026-fomc-dot-plot-and-economic-forecasts
-- RSM US, SEP 분석: https://realeconomy.rsmus.com/the-fed-gets-in-touch-with-its-inner-hawk/
-- BEA, 3분기 GDP 2차 추정: https://bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026
-- BLS, 11월 고용보고서: https://www.bls.gov/news.release/archives/empsit_12042026.htm
-- CNBC, 하프 이메일 보도: https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html
-- 뉴스1, 한은 11월 통화정책방향 결정문: https://www.news1.kr/economy/trend/6366779
-- 시대, 한은 11월 인상 기사: https://www.sidae.com/article/2026112610563553507
-- 데일리안, 한국부동산원 주간 동향: https://www.dailian.co.kr/news/view/1722983
+### 9-1. Reaction on Decision Day
+
+- Right after the announcement, stocks and short-term bonds weakened, while oil, gold, and bitcoin rose.
+- The S&P 500 fell as much as 1.3–1.4% intraday, to around 7,157, then recovered all of the loss late in the session and **closed flat at roughly 7,258–7,261**. The Nasdaq edged higher, with chipmakers such as Micron leading the rebound.
+- The 10-year Treasury yield fell to **4.92–4.97%**, below 5%, from 5.01–5.02% the previous day. Some reports say the drop in long-term yields helped the stock rebound. The 2-year yield was 4.80–4.83%.
+- Gold rose above $3,800.
+
+### 9-2. Views on the Rate Path
+
+- **Fed dot plot (median):** Two hikes in 2027, to 4.50–4.75%. Eight participants see three hikes.
+- **RSM (economic research firm):** Said three hikes could come within four months, with a risk that rates reach 5% by mid-2027.
+- **J.P. Morgan (November report):** Expected 25 bp hikes in December and March, followed by cuts starting in November 2027.
+
+The January 26–27 FOMC is the first fork in the road. Some warn that if inflation surprises to the upside, the dot plot could prove to be a floor rather than a ceiling.
+
+---
+
+## 10. What It Means for Korea
+
+### 10-1. Where Things Stand
+
+- The Bank of Korea (Governor Shin Hyun-song) raised its policy rate on November 26 from 3.00% to **3.25%**. It was the third hike this year, following consecutive hikes in July and August and a hold in October, and the highest level in two years. Board members Hwang Geon-il and Lee Su-hyeong dissented in favor of holding at 3.00%.
+- The BOK's revised forecasts are 3.9% growth this year, **4.1% next year** (a big jump from 2.9% in its August forecast), and 2.4% inflation next year.
+- In the BOK's dot plot (7 members × 3 dots = 21 dots), 15 dots were at 3.50% or higher, and the median rose to 3.50%. The BOK said it will decide the timing of additional hikes as it goes.
+- The Fed's hike widened the upper-bound gap between U.S. and Korean rates from 0.75 to **1.00 percentage point**.
+- **Exchange rate:** The June average was about 1,521 won per dollar, the highest monthly average since February 1998, and the won hit 1,561 intraday on June 8. By December it had fallen to the 1,310 range, which outlets variously describe as the strongest in two years and two to three months. The weekday-session close on December 9 was about 1,319.9 won.
+- **Housing:** Seoul apartment prices fell 0.01% in the week to November 30 (the fifth week of November), ending a 94-week run of gains and turning negative for the first time in 142 weeks. Declines were steep in the Gangnam area (Songpa -0.57%).
+
+### 10-2. Transmission Channels
+
+- **Exchange rate:** A wider rate gap creates pressure for a weaker won, but strong chip exports and a large current account surplus act as a cushion. The currency's reaction on decision day was limited.
+- **Capital flows:** Foreign investors sold a net 3.5 trillion won of KOSPI stocks over four days, a sign of nervousness ahead of the FOMC.
+- **Bank of Korea:** Right after November, most forecasts called for a terminal rate of 3.50%, with the next hike timed around the February revised outlook. After the Fed's signal of more hikes, views split between 3.50% and 3.75%. Samsung Securities kept its 3.75% call.
+- **Households:** Rising COFIX raises the burden on variable-rate borrowers. But with home prices starting to roll over, the BOK also has grounds to slow down.
+- **Inflation:** A weaker won would push up import prices, but with the won having strengthened a lot, it is now more of a mitigating factor.
+
+---
+
+## 11. Scenarios
+
+What follows is a summary based on public information, not a forecast.
+
+- **A. Dot-plot path (baseline):** Two 25 bp hikes in the first half of 2027, then a hold. Year-end 4.50–4.75%.
+- **B. Faster, higher tightening:** Three or more hikes, ending 2027 at 4.75–5.00%. Conditions: core PCE re-accelerates and oil prices rise again. It would also raise the pressure on the BOK to hike.
+- **C. Early stop or reversal:** Conditions: jobs weaken (the negative November print spreads) and inflation eases. Some institutions favor this path.
+- **D. Political or institutional shock:** Changes to communication such as scrapping the dot plot, or heavier White House pressure, lift term premiums and long-term yield volatility.
+- **E. Supply shock returns:** The Iran war ceasefire breaks down again and oil rises. Rate hikes cannot fix this kind of price pressure, which makes it the hardest situation for the Fed.
+
+---
+
+## 12. What to Watch
+
+- **December 10:** November CPI. Check whether inflation in the high-3% range is cooling.
+- **December 23:** November PCE and the third estimate of third-quarter GDP. Core PCE at 3.3% or higher would raise the pressure for a January hike.
+- **January 8, 2027:** December jobs report (including annual revisions). Is November's decline a one-off?
+- **January 26–27, 2027:** FOMC. The first signal on the timing of further hikes and on changes to communication.
+- **January 28, 2027:** December PCE, released right after the FOMC.
+- **Ongoing:** Oil prices and the Iran situation, Bank of Korea policy meetings, the won–dollar rate, and Seoul home prices.
+
+---
+
+## Glossary
+
+- **FOMC:** The Federal Open Market Committee. Twelve members vote (seven governors plus five regional Fed presidents).
+- **bp (basis point):** 0.01 percentage point. 25 bp equals 0.25 percentage point.
+- **SEP / dot plot:** The quarterly Summary of Economic Projections and the distribution of each participant's rate projection.
+- **PCE / core PCE:** The Fed's preferred inflation gauge / the same measure excluding food and energy.
+- **Neutral rate:** The theoretical interest rate that neither overheats nor slows the economy.
+- **Forward guidance:** Communication that signals the future direction of policy in advance.
+- **Prime rate:** The benchmark lending rate banks charge their best customers.
+
+---
+
+## Notes and Caveats
+
+- Dot plot distributions and SEP figures here are drawn mainly from items on which multiple reports agree. Please check them against the Fed's original documents.
+- Market figures swing a lot intraday and can differ by source.
+- Forecasts from outside institutions are opinions at a point in time and may change.
+- Please consult a professional for personal financial decisions.
+
+---
+
+## Sources
+
+- Federal Reserve statement and SEP: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+- CNBC, live coverage of the December FOMC: https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html
+- Fox Business, December FOMC: https://www.foxbusiness.com/economy/federal-reserve-interest-rate-decision-december-9-2026
+- Yahoo Finance, December FOMC live coverage: https://finance.yahoo.com/economy/live/fed-meeting-live-updates-fed-raises-rates-by-25-basis-points-for-the-second-time-this-year-190206747.html
+- FXBrokerTrust, December dot plot and projections: https://www.fxbrokertrust.com/insights/feds-december-2026-fomc-dot-plot-and-economic-forecasts
+- RSM US, SEP analysis: https://realeconomy.rsmus.com/the-fed-gets-in-touch-with-its-inner-hawk/
+- BEA, third-quarter GDP second estimate: https://bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026
+- BLS, November employment report: https://www.bls.gov/news.release/archives/empsit_12042026.htm
+- CNBC, report on the Harp email: https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html
+- News1 (Korean), BOK November policy statement: https://www.news1.kr/economy/trend/6366779
+- Sidae (Korean), BOK November hike: https://www.sidae.com/article/2026112610563553507
+- Dailian (Korean), Korea Real Estate Board weekly data: https://www.dailian.co.kr/news/view/1722983
+
+---
+
+> This piece is an information summary based on public reporting and official data, and it is not investment or financial advice. Figures are as of the time of reporting, and decimals may differ across outlets. Please consult the Fed's official statement and Summary of Economic Projections for final confirmation.
