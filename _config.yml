@@ -1,4 +1,2 @@
-url: "https://seoulinside.github.io"
 plugins:
-  - jekyll-sitemap
-  - jekyll-feed
+  - jekyll-seo-tag
