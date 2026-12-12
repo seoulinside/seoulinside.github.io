@@ -67,7 +67,6 @@ Therefore A(6) = A(2) + A(3), and numerically 0.693 + 1.099 = 1.792, which agree
 
 $$A(ab)=A(a)+A(b)\qquad(a,b>0)$$
 
-A(ab) = A(a) + A(b)   (a, b > 0)
 
 ### What about numbers less than 1?
 
@@ -151,7 +150,6 @@ Even a billion is only 20.7 in ln. And for ln x to be 100, x must be e¹⁰⁰ �
 
 $$\int_1^a x^p\,dx=\frac{a^{p+1}-1}{p+1}\qquad(p\neq-1)$$
 
-∫₁ᵃ xᵖ dx = (aᵖ⁺¹ − 1)/(p + 1)   (p ≠ −1)
 
 Only y = 1/x, where p = −1, falls outside this formula. The answer to this exception is the natural logarithm. [5]
 
@@ -166,13 +164,11 @@ The outer (upper) sum takes the height of each rectangle at its right end. (Sinc
 
 $$U_n=\sum_{k=1}^{n}\frac{a}{n}\left(\frac{ka}{n}\right)^2=\frac{a^3}{n^3}\sum_{k=1}^{n}k^2=\frac{a^3}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{a^3}{6}\left(1+\frac1n\right)\left(2+\frac1n\right)$$
 
-Uₙ = Σₖ₌₁ⁿ (a/n)(ka/n)² = (a³/n³) Σₖ₌₁ⁿ k² = (a³/n³) · n(n+1)(2n+1)/6 = (a³/6)(1 + 1/n)(2 + 1/n)
 
 The inner (lower) sum takes the height at the left end. Summing from k = 0 to n−1:
 
 $$L_n=\frac{a^3}{6}\left(1-\frac1n\right)\left(2-\frac1n\right)$$
 
-Lₙ = (a³/6)(1 − 1/n)(2 − 1/n)
 
 The difference of the two sums is Uₙ − Lₙ = a³/n, which goes to 0 as n grows. The common value the two sums approach is **a³/3**.
 
@@ -189,13 +185,11 @@ In the k-th strip [a·r^(k+1), a·r^k], the area of the outer rectangle (height 
 
 $$a\,r^k(1-r)\cdot(a\,r^k)^p=a^{p+1}(1-r)\,r^{k(p+1)}$$
 
-a·rᵏ(1 − r) · (a·rᵏ)ᵖ = aᵖ⁺¹ (1 − r) rᵏ⁽ᵖ⁺¹⁾
 
 This is a geometric sequence with common ratio r^(p+1), so adding all terms gives
 
 $$\sum_{k\ge0}a^{p+1}(1-r)r^{k(p+1)}=\frac{a^{p+1}(1-r)}{1-r^{p+1}}=\frac{a^{p+1}}{1+r+r^2+\cdots+r^p}$$
 
-Σₖ≥₀ aᵖ⁺¹(1 − r) rᵏ⁽ᵖ⁺¹⁾ = aᵖ⁺¹(1 − r)/(1 − rᵖ⁺¹) = aᵖ⁺¹/(1 + r + r² + ⋯ + rᵖ)
 
 The sum of the inner rectangles is r^p times this. As r → 1, both sums go to a^(p+1)/(p+1).
 
@@ -207,7 +201,6 @@ Taking the points a, ra, r²a, … (r > 1) and doing the same calculation, the o
 
 $$\frac{a^{1-q}\,r^{q-1}}{1+r+\cdots+r^{q-2}}\;\xrightarrow{\,r\to1\,}\;\frac{a^{1-q}}{q-1}$$
 
-a¹⁻ᵠ r^(q−1) / (1 + r + ⋯ + r^(q−2))  →  a¹⁻ᵠ/(q − 1)   (r → 1)
 
 so the area comes out finite. That is, ∫ₐ^∞ x^(−q) dx = a^(1−q)/(q−1).
 
@@ -270,7 +263,6 @@ Let S(a, b) be the area under y = xᵖ on [a, b]. If x is stretched by a factor 
 
 $$S(ka,kb)=\int_{ka}^{kb}x^p\,dx=\int_a^b(ku)^p\,k\,du=k^{p+1}S(a,b)$$
 
-S(ka, kb) = ∫(ka→kb) xᵖ dx = ∫(a→b) (ku)ᵖ k du = kᵖ⁺¹ S(a, b)
 
 The exponent p + 1 is 0 only when p = −1. Only then does **the area stay unchanged when the interval is stretched.** In the rule "if x is multiplied by k, the area is multiplied by k^(p+1)", p = −1 is the only case where the exponent is 0; here the area cannot be expressed as a power function and becomes "a function depending only on the ratio", that is, a logarithm.
 
@@ -325,17 +317,15 @@ Napier's (1614) logarithm was a **geometric (kinematic) definition**. The explan
 - A point Q moves along a ray at a **constant speed** (= the initial speed of P).
 - When P's remaining distance is x, the distance y that Q has traveled at the same instant is defined to be the logarithm of x (Nap.log x).
 
-Suppose P's speed equals the remaining distance (x′ = −x). Since x(0) = R, x(t) = R·e^(−t). The initial speed of P is |x′(0)| = R, and Q moves uniformly at that speed, so y(t) = R·t. (This solution is modern calculus solving x′ = −x.)
+Suppose P's speed equals the remaining distance (x′ = −x). Since x(0) = R, x(t) = R·e^(−t). The initial speed of P is \|x′(0)\| = R, and Q moves uniformly at that speed, so y(t) = R·t. (This solution is modern calculus solving x′ = −x.)
 
 $$x(t)=R\,e^{-t},\qquad y(t)=R\,t$$
 
-x(t) = R·e^(−t),   y(t) = R·t
 
 Since t = ln(R/x), eliminating t gives
 
 $$\mathrm{Nap.log}(x)=R\ln\frac{R}{x}\qquad(R=10^7)$$
 
-Nap.log(x) = R · ln(R/x)   (R = 10⁷)
 
 **Observation 1.** This logarithm **decreases** as x increases (Nap.log R = 0). Its sign and direction differ from the modern ln.
 
@@ -343,13 +333,11 @@ Nap.log(x) = R · ln(R/x)   (R = 10⁷)
 
 $$\frac ab=\frac cd\ \Longrightarrow\ \mathrm{Nap.log}\,a-\mathrm{Nap.log}\,b=\mathrm{Nap.log}\,c-\mathrm{Nap.log}\,d$$
 
-a/b = c/d  ⟹  Nap.log a − Nap.log b = Nap.log c − Nap.log d
 
 **Observation 3. Relation to the number in the 1618 appendix.** From the same definition,
 
 $$\mathrm{Nap.log}(10)-\mathrm{Nap.log}(100)=R\ln10\approx 23025851$$
 
-Nap.log(10) − Nap.log(100) = R · ln 10 ≈ 23025851
 
 Stripping off R = 10⁷ leaves 2.3025851…, **the value corresponding to ln 10**. This value connects with the logarithm of 10 in the 1618 appendix. However, the logarithm of the ratio 10:1 that Napier actually wrote in his table is 23025842 (23025842.34 with decimals), slightly smaller than the theoretical value. [46][47] The 1618 appendix gives this shortened by one digit, as 2302584 (the value read by Cajori). [45] So it differs by 1 in the last digit from today's value (2302585.09… after multiplying by 10⁶). The MAA commentary gives the same entry as 2.302585. [6] The details are in 4-5. The appendix is also regarded as the first writing to use the **radix method**, in which a number is split into factors with known logarithms that are then added. [36]
 
@@ -386,7 +374,6 @@ In modern terms, when h = 2^(−54), 10ʰ − 1 ≈ h·ln 10 ≈ 1.278×10⁻¹�
 
 $$\ln a=\lim_{h\to0}\frac{a^h-1}{h}$$
 
-ln a = lim(h→0) (aʰ − 1)/h
 
 This is the same calculation as the list of limits in 11-2 (h = 1, 0.1, 0.01, …), done by hand in the early 17th century. It later leads to **ln x = lim n(x^(1/n) − 1)** of 7-1 and to the approach of §122–123 of Euler's *Introductio*.
 
@@ -512,13 +499,11 @@ Let S(a, b) be the area under the hyperbola xy = 1 on the interval [a, b].
 
 $$(x_{i+1}-x_i)\cdot\frac1{x_i}=\frac{x_{i+1}}{x_i}-1$$
 
-(xᵢ₊₁ − xᵢ) · 1/xᵢ = xᵢ₊₁/xᵢ − 1
 
    and the area of the **inner** rectangle (height at the right end) is
 
 $$(x_{i+1}-x_i)\cdot\frac1{x_{i+1}}=1-\frac{x_i}{x_{i+1}}$$
 
-(xᵢ₊₁ − xᵢ) · 1/xᵢ₊₁ = 1 − xᵢ/xᵢ₊₁
 
 3. Both areas **depend only on the ratio of the endpoints xᵢ₊₁/xᵢ**. (The key!)
 4. Multiplying all the points by k gives kx₀ < kx₁ < … < kxₙ, a partition of [ka, kb] with the ratios of neighboring points unchanged. So the sums of the corresponding inner and outer rectangles are **all the same.**
@@ -532,13 +517,11 @@ Letting A(x) = S(1, x),
 
 $$A(xy)=S(1,x)+S(x,xy)=A(x)+S(1\cdot x,\;y\cdot x)=A(x)+A(y)$$
 
-A(xy) = S(1, x) + S(x, xy) = A(x) + S(1·x, y·x) = A(x) + A(y)
 
 The last equality is the theorem above (with k = x).
 
 $$A(x^n)=nA(x),\qquad A(1/x)=-A(x)$$
 
-A(xⁿ) = n·A(x),   A(1/x) = −A(x)
 
 also follow. (From A(1) = 0, A(x·1/x) = A(x) + A(1/x) = 0)
 
@@ -548,7 +531,6 @@ In modern terms, the proof by the substitution t = ku says the same thing.
 
 $$\int_{ka}^{kb}\frac{dt}{t}=\int_a^b\frac{du}{u}$$
 
-∫(ka→kb) dt/t = ∫(a→b) du/u
 
 ### 5-3. Geometric progressions give equal areas: the reason for the numbers above
 
@@ -581,7 +563,6 @@ To be a logarithm, A(x) must take every real value. Let us check this step by st
 
 $$\frac{h}{x+h}<A(x+h)-A(x)<\frac hx$$
 
-h/(x + h) < A(x + h) − A(x) < h/x
 
 The middle term is **positive**, so A is increasing. As h → 0 the middle term goes to 0, so A is **continuous**. (Dividing by h and letting h → 0 also gives A′(x) = 1/x. This is used again in Chapter 9.)
 
@@ -619,7 +600,6 @@ The freedom of a constant factor is important. How large the reference area A(r)
 
 $$\text{area} = c\cdot\log_b x \quad(\text{for constants } c,\ b)$$
 
-area = c · log_b x   (for constants c, b)
 
 If c is taken to be 1, the base is e. (This leads to the definition of e in Chapter 9.)
 
@@ -657,7 +637,6 @@ Doing the calculation of 3-3 with a finite number n of strips gives a **numerica
 
 $$n\left(1-x^{-1/n}\right)\ \le\ A(x)\ \le\ n\left(x^{1/n}-1\right)$$
 
-n(1 − x^(−1/n)) ≤ A(x) ≤ n(x^(1/n) − 1)
 
 **Values for x = 2:**
 
@@ -683,7 +662,6 @@ Paper: "The squaring of the Hyperbola by an infinite series of Rational Numbers"
 
 $$\ln 2=\frac{1}{1\cdot2}+\frac{1}{3\cdot4}+\frac{1}{5\cdot6}+\cdots$$
 
-ln 2 = 1/(1·2) + 1/(3·4) + 1/(5·6) + ⋯
 
 The first three terms: 0.5 + 0.0833 + 0.0333 = 0.6167. It approaches the true value 0.6931 slowly.
 
@@ -691,13 +669,11 @@ The first three terms: 0.5 + 0.0833 + 0.0333 = 0.6167. It approaches the true va
 
 $$\frac1{(2k-1)\,2k}=\frac1{2k-1}-\frac1{2k}=\int_0^1x^{2k-2}(1-x)\,dx$$
 
-1/((2k−1)·2k) = 1/(2k−1) − 1/(2k) = ∫₀¹ x²ᵏ⁻² (1 − x) dx
 
 so adding over k = 1, 2, 3, …
 
 $$\sum_{k\ge1}\frac1{(2k-1)\,2k}=\int_0^1\frac{1-x}{1-x^2}\,dx=\int_0^1\frac{dx}{1+x}=\ln2$$
 
-Σₖ≥₁ 1/((2k−1)·2k) = ∫₀¹ (1 − x)/(1 − x²) dx = ∫₀¹ dx/(1 + x) = ln 2
 
 (We used the geometric series 1 + x² + x⁴ + … = 1/(1−x²). Since each term x^(2k−2)(1−x) is nonnegative on [0, 1], sum and integral may be interchanged. This is the monotone convergence theorem.)
 
@@ -709,7 +685,6 @@ Divide [1, 2] into n parts **of equal width** and sum the inner rectangles:
 
 $$L_n=\sum_{k=1}^{n}\frac1n\cdot\frac1{1+k/n}=\sum_{k=1}^{n}\frac1{n+k}=\sum_{j=1}^{2n}\frac{(-1)^{j+1}}{j}$$
 
-Lₙ = Σₖ₌₁ⁿ (1/n) · 1/(1 + k/n) = Σₖ₌₁ⁿ 1/(n + k) = Σⱼ₌₁²ⁿ (−1)ʲ⁺¹/j
 
 and the right-hand end is exactly equal to **the sum of the first n terms of Brouncker's series**. (E.g. for n = 2, 1/3 + 1/4 = 0.5833 = 1/(1·2) + 1/(3·4).)
 
@@ -761,7 +736,7 @@ This is the relation seen in the "Try it" of Chapter 1.
 
 **Why is the average accurate?** In each strip the curve is **convex**, bending downward, so it lies **below** the straight line joining its endpoints. Hence the trapezoid (under the line) is **slightly larger** than the true area. The difference in each strip is proportional to the cube of the width, and summed over N strips the total error is proportional to the **square** of the width (1/N²). The precise size in this case is
 
-**Tₙ − ln 2 ≈ (1/(12N²)) · (|f′(1)| − |f′(2)|) = (1/(12N²)) · (1 − 1/4) = 1/(16N²)**
+**Tₙ − ln 2 ≈ (1/(12N²)) · (\|f′(1)\| − \|f′(2)\|) = (1/(12N²)) · (1 − 1/4) = 1/(16N²)**
 
 This is the **error formula of the trapezoidal rule** in modern numerical analysis, not Gregory's original formula.
 
@@ -784,7 +759,6 @@ The general strategy for such calculations is twofold.
 
 $$0.0125-\frac{0.0125^2}{2}+\frac{0.0125^3}{3}-\cdots=0.0125-0.000078125+0.000000651-\cdots\approx0.01242252$$
 
-0.0125 − 0.0125²/2 + 0.0125³/3 − ⋯ = 0.0125 − 0.000078125 + 0.000000651 − ⋯ ≈ 0.01242252
 
 Three terms alone give 7 places. (True value 0.012422520…)
 
@@ -792,7 +766,6 @@ Three terms alone give 7 places. (True value 0.012422520…)
 
 $$\ln\frac{81}{80}=4b-4a-c,\quad \ln\frac{16}{15}=4a-b-c,\quad \ln\frac{25}{24}=2c-3a-b$$
 
-ln(81/80) = 4b − 4a − c,   ln(16/15) = 4a − b − c,   ln(25/24) = 2c − 3a − b
 
 Since the three ratios 81/80, 16/15, 25/24 are close to 1, the series converge quickly, and solving the three equations gives a, b, c. Extending to the prime 7, ratios such as 126/125 and 225/224 are used. (This is a modern arrangement; for the specific values Newton chose see [10].)
 
@@ -828,13 +801,11 @@ Book: *Logarithmotechnia* [9][20]
 
 $$\frac{1}{1+t}=1-t+t^2-t^3+\cdots$$
 
-1/(1 + t) = 1 − t + t² − t³ + ⋯
 
 Turning this into area term by term,
 
 $$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\qquad(-1<x\le1)$$
 
-ln(1 + x) = x − x²/2 + x³/3 − ⋯   (−1 < x ≤ 1)
 
 **Whose series is this?** The first to **publish** it was Mercator. But others had discovered it earlier or around the same time.
 
@@ -859,16 +830,14 @@ Cutting off after finitely many terms, the exact identity
 
 $$\frac1{1+t}=1-t+t^2-\cdots+(-t)^{n-1}+\frac{(-t)^n}{1+t}$$
 
-1/(1 + t) = 1 − t + t² − ⋯ + (−t)ⁿ⁻¹ + (−t)ⁿ/(1 + t)
 
 holds, so integrating from 0 to x,
 
 $$\ln(1+x)=\sum_{m=1}^{n}\frac{(-1)^{m-1}x^m}{m}+R_n,\qquad R_n=(-1)^n\int_0^x\frac{t^n}{1+t}\,dt$$
 
-ln(1 + x) = Σₘ₌₁ⁿ (−1)ᵐ⁻¹ xᵐ/m + Rₙ,   Rₙ = (−1)ⁿ ∫₀ˣ tⁿ/(1 + t) dt
 
-- If 0 ≤ x ≤ 1, then 1/(1+t) ≤ 1, so |Rₙ| ≤ x^(n+1)/(n+1) → 0. (Also holds at x = 1)
-- If −1 < x < 0, then |Rₙ| ≤ |x|^(n+1)/((n+1)(1−|x|)) → 0.
+- If 0 ≤ x ≤ 1, then 1/(1+t) ≤ 1, so \|Rₙ\| ≤ x^(n+1)/(n+1) → 0. (Also holds at x = 1)
+- If −1 < x < 0, then \|Rₙ\| ≤ \|x\|^(n+1)/((n+1)(1−\|x\|)) → 0.
 
 Hence the series converges to ln(1+x) for −1 < x ≤ 1. At x = −1 it becomes −(1 + 1/2 + 1/3 + …), the harmonic series, which diverges, consistent with ln 0 = −∞.
 
@@ -879,13 +848,11 @@ Hence the series converges to ln(1+x) for −1 < x ≤ 1. At x = −1 it becomes
 
 $$\ln\frac{1+y}{1-y}=2\left(y+\frac{y^3}{3}+\frac{y^5}{5}+\cdots\right)\qquad(|y|<1)$$
 
-ln((1 + y)/(1 − y)) = 2(y + y³/3 + y⁵/5 + ⋯)   (|y| < 1)
 
 When y = 1/3, (1+y)/(1−y) = 2, so
 
 $$\ln2=2\left(\frac13+\frac1{3\cdot27}+\frac1{5\cdot243}+\frac1{7\cdot2187}+\frac1{9\cdot19683}+\cdots\right)$$
 
-ln 2 = 2(1/3 + 1/(3·27) + 1/(5·243) + 1/(7·2187) + 1/(9·19683) + ⋯)
 
 The sum of five terms is 0.693146…, with an error from ln 2 of about 1.1×10⁻⁶. Obtaining the same precision with Brouncker's series needs **hundreds of thousands of terms** (about 250,000 for an error around 10⁻⁶). Historically, Halley stated in a paper of 1695 that this series came from Gregory's *Exercitationes Geometricae* of 1668, and Dodson's book of 1742 reports the same attribution. [43][37] The detailed evidence is set out in 7-6-1.
 
@@ -1024,7 +991,6 @@ In the language of area, e is the number satisfying:
 
 $$\int_1^e\frac{dx}{x}=1$$
 
-∫₁ᵉ dx/x = 1
 
 ### 9-1. Euler's argument: from a^ω = 1 + kω to a series (rewritten in modern notation)
 
@@ -1035,13 +1001,11 @@ The flow of §122–123 of [12], in modern notation, is as follows. (The origina
 
 $$a^z=(a^\omega)^i=\left(1+\frac{kz}{i}\right)^i$$
 
-aᶻ = (a^ω)ⁱ = (1 + kz/i)ⁱ
 
 3. Expanding by the binomial theorem, the m-th term is
 
 $$\frac{i(i-1)\cdots(i-m+1)}{m!\,i^m}(kz)^m\ \longrightarrow\ \frac{(kz)^m}{m!}\qquad(i\to\infty)$$
 
-[i(i−1)⋯(i−m+1) / (m!·iᵐ)] (kz)ᵐ  →  (kz)ᵐ/m!   (i → ∞)
 
    ((i−1)/i and the like are regarded as 1)
 
@@ -1049,13 +1013,11 @@ $$\frac{i(i-1)\cdots(i-m+1)}{m!\,i^m}(kz)^m\ \longrightarrow\ \frac{(kz)^m}{m!}\
 
 $$a^z=1+\frac{kz}{1!}+\frac{(kz)^2}{2!}+\frac{(kz)^3}{3!}+\cdots$$
 
-aᶻ = 1 + kz/1! + (kz)²/2! + (kz)³/3! + ⋯
 
 5. Calling the base with **k = 1** e, we have e^z = Σ zᵐ/m!, and when z = 1,
 
 $$e=1+1+\frac12+\frac16+\frac1{24}+\cdots=2.718281828459\ldots$$
 
-e = 1 + 1 + 1/2 + 1/6 + 1/24 + ⋯ = 2.718281828459…
 
 The sum up to 1/7! (eight terms, counting the first term 1 as 1/0!) is 2.718254, correct to 4 decimal places (2.7182).
 
@@ -1067,13 +1029,11 @@ In the base with k = 1, put 1 + x = e^z; then z = ln(1+x). Just as with e^ω = 1
 
 $$(1+x)^{1/i}=1+\frac zi\quad\Longrightarrow\quad \ln(1+x)=z=i\left((1+x)^{1/i}-1\right)$$
 
-(1 + x)^(1/i) = 1 + z/i  ⟹  ln(1 + x) = z = i((1 + x)^(1/i) − 1)
 
 This is the same formula as **ln x = lim n(x^(1/n) − 1)** in 7-1. The binomial expansion
 
 $$i\left((1+x)^{1/i}-1\right)=x+\frac{\left(\frac1i-1\right)}{2}x^2+\frac{\left(\frac1i-1\right)\left(\frac1i-2\right)}{6}x^3+\cdots\ \xrightarrow{\,i\to\infty\,}\ x-\frac{x^2}2+\frac{x^3}3-\cdots$$
 
-i((1 + x)^(1/i) − 1) = x + [(1/i − 1)/2] x² + [(1/i − 1)(1/i − 2)/6] x³ + ⋯  →  x − x²/2 + x³/3 − ⋯   (i → ∞)
 
 yields Mercator's series. That is, **the series obtained from area in the 17th century was obtained by Euler algebraically from the definition of the exponential.** The two roads arrive at the same place.
 
@@ -1095,7 +1055,6 @@ Define A(x) = (area from 1 to x), and use only the properties obtained in 5-2 an
 
 $$\frac{n}{n+1}<A\!\left(\left(1+\frac1n\right)^n\right)<1$$
 
-n/(n + 1) < A((1 + 1/n)ⁿ) < 1
 
 - As n → ∞ both sides go to 1, so A((1+1/n)ⁿ) → 1 = A(e₀). Since A is an increasing continuous function, (1+1/n)ⁿ → e₀. ∎
 
@@ -1137,7 +1096,6 @@ From the inequality in 5-5,
 
 $$\frac{h}{x+h}<A(x+h)-A(x)<\frac hx\quad\Longrightarrow\quad A'(x)=\frac1x$$
 
-h/(x + h) < A(x + h) − A(x) < h/x  ⟹  A′(x) = 1/x
 
 Differentiating the area function A gives 1/x, and this is the basis for the textbook approach today of defining ln x as ∫₁ˣ dt/t (the "definition used in modern textbooks" in 10-3). The general form of this fact (the fundamental theorem of calculus) is said to have been established by Newton and Leibniz after the work of Barrow (1670) and others.
 
@@ -1248,7 +1206,6 @@ In general,
 
 $$\lim_{h\to0}\frac{a^h-1}{h}=\ln a$$
 
-lim(h→0) (aʰ − 1)/h = ln a
 
 This is an explanation from today's point of view and does not mean that 17th-century scholars thought in this order.
 
@@ -1301,13 +1258,11 @@ The limit in 11-2 is proved by comparing sizes of areas. Let x > 1, h > 0. On th
 
 $$t^{-1-h}\le t^{-1}\le t^{-1+h}$$
 
-t⁻¹⁻ʰ ≤ t⁻¹ ≤ t⁻¹⁺ʰ
 
 Finding the areas under the three curves,
 
 $$\frac{1-x^{-h}}{h}\le\ln x\le\frac{x^h-1}{h}$$
 
-(1 − x⁻ʰ)/h ≤ ln x ≤ (xʰ − 1)/h
 
 The left value is the right value multiplied by x⁻ʰ. As h → 0, x⁻ʰ → 1 and the right value stays bounded, so the difference goes to 0 and both squeeze to ln x.
 
@@ -1384,3 +1339,6 @@ Putting h = 1/n gives exactly the inequality of 7-1. For 0 < x < 1, apply it to 
 50. https://www.math.mcgill.ca/gantumur/math387w18/power.pdf
 51. E. W. Hobson, *John Napier and the Invention of Logarithms, 1614* (Cambridge, 1914): https://jscholarship.library.jhu.edu/server/api/core/bitstreams/cc20e0e6-26e8-4c2f-9385-8c3c17f184a3/content
 52. Napier, *Mirifici Logarithmorum Canonis Constructio*, §52–53 (English translation, Wikisource): https://en.wikisource.org/wiki/The_Construction_of_the_Wonderful_Canon_of_Logarithms/The_Construction
+
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
