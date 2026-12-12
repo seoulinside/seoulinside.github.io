@@ -4,7 +4,7 @@
 
 ---
  
-
+<link rel="canonical" href="https://seoulinside.substack.com/p/ae4-a-history-of-the-natural-logarithm" />
  
 ## 1. The Area under 1/x Is the Natural Logarithm
 
