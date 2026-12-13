@@ -1,3 +1,7 @@
+
+ 
+ 
+ 
  [AE.4 A History of the Natural Logarithm: The Area under 1/x](https://seoulinside.substack.com/p/ae4-a-history-of-the-natural-logarithm)
 
 [AE.3 Inverse Functions: A Graph Read Backwards, an Undo Button](https://seoulinside.substack.com/p/ae3-inverse-functions-a-graph-read)
