@@ -130,8 +130,6 @@ $$
 \text{seked} = 7\cot\theta,\qquad \cot\theta=\frac{180}{250}=0.72,\qquad \theta\approx 54.25^\circ
 $$
 
-↳ seked = 7 cot θ,   cot θ = 180/250 = 0.72,   θ ≈ 54.25°
-
 The angle θ **does not appear** in the Egyptians' calculation. They handled the slope only as a ratio of lengths. The 54.25° is a translation we have added.
 
 ### Babylon: 360 and base 60
@@ -147,10 +145,8 @@ In 2017 a claim appeared that the clay tablet Plimpton 322 (c. 1800 BCE) is the 
 The chord (crd θ) is the length of the straight line that a central angle θ cuts off in a circle. Triangle calculations in astronomy needed a table matching "angle ↔ chord."
 
 $$
-\operatorname{crd}\theta = 2R\sin\frac{\theta}{2}
+\mathrm{crd}\,\theta = 2R\sin\frac{\theta}{2}
 $$
-
-↳ crd θ = 2R sin(θ/2)
 
 Hipparchus's table **has not survived**. Later commentaries merely mention his writings on chords. The details of a 7.5° interval and a radius of 3438 were inferred backwards from Indian sine tables by G. J. Toomer in 1973 ([research overview](https://arxiv.org/pdf/2310.09215)). There is a [counterargument](https://philpapers.org/rec/KLIHBC) that a radius of 3600 gives similar results. So the contents of the table are still not settled.
 
@@ -165,16 +161,12 @@ The radius-3438 hypothesis has both support and objections. [D. Duke](https://pe
 Below is a method he **might have used**. Two formulas follow from the fact that an inscribed angle on a diameter is a right angle.
 
 $$
-\operatorname{crd}^2(180^\circ-\theta)=(2R)^2-\operatorname{crd}^2\theta
+\mathrm{crd}^2(180^\circ-\theta)=(2R)^2-\mathrm{crd}^2\,\theta
 $$
 
-↳ crd²(180° − θ) = (2R)² − crd² θ
-
 $$
-\operatorname{crd}^2\frac{\theta}{2}=R\,\bigl(2R-\operatorname{crd}(180^\circ-\theta)\bigr)
+\mathrm{crd}^2\frac{\theta}{2}=R\,\bigl(2R-\mathrm{crd}(180^\circ-\theta)\bigr)
 $$
-
-↳ crd²(θ/2) = R (2R − crd(180° − θ))
 
 1. Set the circumference to 360 × 60 = 21,600 minutes, and the radius comes out to about 3438.
 2. Starting values: crd 60° = 3438 (equilateral triangle), crd 90° = 3438 × √2 ≈ 4862 (right triangle).
@@ -230,8 +222,6 @@ $$
 \sin^2\frac{\theta}{2}=\frac{1-\cos\theta}{2}
 $$
 
-↳ sin²(θ/2) = (1 − cos θ)/2
-
 7.5 = 90/12. The limit on how far one can halve, starting from 30° and 45°, fixes the interval.
 
 ### Why the two formulas hold
@@ -240,15 +230,15 @@ Set c = crd θ = 2R sin(θ/2).
 
 **Supplement.** crd(180° − θ) = 2R sin(90° − θ/2) = 2R cos(θ/2). Since sin² + cos² = 1,
 
-$$\operatorname{crd}^2\theta+\operatorname{crd}^2(180^\circ-\theta)=4R^2\left(\sin^2\tfrac\theta2+\cos^2\tfrac\theta2\right)=(2R)^2. \qquad\blacksquare$$
-
-↳ crd²θ + crd²(180° − θ) = 4R² (sin²(θ/2) + cos²(θ/2)) = (2R)².  ■
+$$
+\mathrm{crd}^2\theta+\mathrm{crd}^2(180^\circ-\theta)=4R^2\left(\sin^2\tfrac\theta2+\cos^2\tfrac\theta2\right)=(2R)^2. \qquad\blacksquare
+$$
 
 **Half-angle.** Since cos(θ/2) = 1 − 2 sin²(θ/4),
 
-$$\operatorname{crd}^2\tfrac\theta2=4R^2\sin^2\tfrac\theta4=2R^2\left(1-\cos\tfrac\theta2\right)=R\,\bigl(2R-\operatorname{crd}(180^\circ-\theta)\bigr). \qquad\blacksquare$$
-
-↳ crd²(θ/2) = 4R² sin²(θ/4) = 2R² (1 − cos(θ/2)) = R (2R − crd(180° − θ)).  ■
+$$
+\mathrm{crd}^2\tfrac\theta2=4R^2\sin^2\tfrac\theta4=2R^2\left(1-\cos\tfrac\theta2\right)=R\,\bigl(2R-\mathrm{crd}(180^\circ-\theta)\bigr). \qquad\blacksquare
+$$
 
 ## 3. Ptolemy: The First Table That Left Its Method (2nd Century)
 
@@ -261,18 +251,14 @@ Book 1 of the *Almagest* left a chord table from 0.5° to 180° in steps of 0.5�
 The side of the regular decagon (the chord of 36°) is as follows.
 
 $$
-\operatorname{crd}36^\circ=\sqrt{60^2+30^2}-30=67;4,55-30=37;4,55
+\mathrm{crd}\,36^\circ=\sqrt{60^2+30^2}-30=67;4,55-30=37;4,55
 $$
-
-↳ crd 36° = √(60² + 30²) − 30 = 67;4,55 − 30 = 37;4,55
 
 The side of the regular pentagon comes from Book 13 of the *Elements*: "pentagon² = hexagon² + decagon²."
 
 $$
-\operatorname{crd}72^\circ=\sqrt{60^2+(37;4,55)^2}=70;32,3
+\mathrm{crd}\,72^\circ=\sqrt{60^2+(37;4,55)^2}=70;32,3
 $$
-
-↳ crd 72° = √(60² + (37;4,55)²) = 70;32,3
 
 To this, add crd 60° = 60, crd 90° = 60√2 = 84;51,10, and crd 120° = 60√3 = 103;55,23.
 
@@ -281,10 +267,8 @@ To this, add crd 60° = 60, crd 90° = 60√2 = 84;51,10, and crd 120° = 60√3
 In a quadrilateral inscribed in a circle, "the product of the diagonals = the sum of the products of the opposite sides." Taking one side to be the diameter (120) gives the chord of a difference.
 
 $$
-120\,\operatorname{crd}(\alpha-\beta)=\operatorname{crd}\alpha\,\operatorname{crd}(180^\circ-\beta)-\operatorname{crd}\beta\,\operatorname{crd}(180^\circ-\alpha)
+120\,\mathrm{crd}(\alpha-\beta)=\mathrm{crd}\,\alpha\,\mathrm{crd}(180^\circ-\beta)-\mathrm{crd}\,\beta\,\mathrm{crd}(180^\circ-\alpha)
 $$
-
-↳ 120 · crd(α − β) = crd α · crd(180° − β) − crd β · crd(180° − α)
 
 Putting in α = 72° and β = 60° gives crd 12° = 12;32,36. The chord of a sum is found by the same theorem.
 
@@ -296,25 +280,23 @@ x = crd 36°/R = 2s satisfies x² + x − 1 = 0. And (crd 72°/R)² = 4 sin² 36
 
 **Ptolemy's theorem.** Let x, y, z, w be, in order, the halves of the four arcs of a quadrilateral inscribed in a circle. Then x + y + z + w = π, and each chord is the diameter times its sine. So the identity to show is
 
-$$\sin(x+y)\,\sin(y+z)=\sin x\,\sin z+\sin y\,\sin w,\qquad \sin w=\sin(x+y+z).$$
-
-↳ sin(x+y) · sin(y+z) = sin x · sin z + sin y · sin w,   sin w = sin(x+y+z).
+$$
+\sin(x+y)\,\sin(y+z)=\sin x\,\sin z+\sin y\,\sin w,\qquad \sin w=\sin(x+y+z).
+$$
 
 Converting products to sums, the left side is ½[cos(x − z) − cos(x + 2y + z)]. The right side is ½[cos(x − z) − cos(x + z)] + ½[cos(x + z) − cos(x + 2y + z)], so it equals the left side. ■
 
 **Sum and difference.** Take a quadrilateral with one side as the diameter and apply this theorem, and the difference formula in the main text follows. The sum formula is below, and it is the addition theorem for the cosine.
 
-$$120\,\operatorname{crd}(180^\circ-\alpha-\beta)=\operatorname{crd}(180^\circ-\alpha)\,\operatorname{crd}(180^\circ-\beta)-\operatorname{crd}\alpha\,\operatorname{crd}\beta$$
-
-↳ 120 · crd(180° − α − β) = crd(180° − α) · crd(180° − β) − crd α · crd β
+$$
+120\,\mathrm{crd}(180^\circ-\alpha-\beta)=\mathrm{crd}(180^\circ-\alpha)\,\mathrm{crd}(180^\circ-\beta)-\mathrm{crd}\,\alpha\,\mathrm{crd}\,\beta
+$$
 
 ### Step 3: Halving
 
 $$
-\operatorname{crd}^2\frac{\alpha}{2}=60\,\bigl(120-\operatorname{crd}(180^\circ-\alpha)\bigr)
+\mathrm{crd}^2\frac{\alpha}{2}=60\,\bigl(120-\mathrm{crd}(180^\circ-\alpha)\bigr)
 $$
-
-↳ crd²(α/2) = 60 (120 − crd(180° − α))
 
 **Chord**
 - 12°: 12;32,36
@@ -330,16 +312,12 @@ The last entry is the *Almagest*'s value. The true value is 0;47,7,24. In this s
 To get 1° one must trisect 3°, so the tools above cannot produce it. He proved that if β < α then crd α / crd β < α / β, and squeezed the value from both sides.
 
 $$
-\operatorname{crd}1^\circ<\tfrac43\operatorname{crd}0.75^\circ=\tfrac43(0;47,8)=1;2,50,40
+\mathrm{crd}\,1^\circ<\tfrac43\mathrm{crd}\,0.75^\circ=\tfrac43(0;47,8)=1;2,50,40
 $$
 
-↳ crd 1° < (4/3) crd 0.75° = (4/3)(0;47,8) = 1;2,50,40
-
 $$
-\operatorname{crd}1^\circ>\tfrac23\operatorname{crd}1.5^\circ=\tfrac23(1;34,15)=1;2,50
+\mathrm{crd}\,1^\circ>\tfrac23\mathrm{crd}\,1.5^\circ=\tfrac23(1;34,15)=1;2,50
 $$
-
-↳ crd 1° > (2/3) crd 1.5° = (2/3)(1;34,15) = 1;2,50
 
 The conclusion is crd 1° ≈ 1;2,50. Cut at the second sexagesimal place, the upper and lower bounds both become 1;2,50. In the 11th century Ibn al-Haytham [criticized](https://www.raco.cat/index.php/Suhayl/article/download/267218/354776) this argument of being "smaller than the same number and also larger." The true value is 1;2,49,51. The inequality itself is correct; the problem is that **rounded values were used as the bounds**.
 
@@ -351,9 +329,9 @@ Since β/2 < α/2, f(α/2) < f(β/2), and rearranging gives the desired inequali
 
 Putting in (α, β) = (1°, 0.75°) and (1.5°, 1°) gives
 
-$$\tfrac23\operatorname{crd}1.5^\circ<\operatorname{crd}1^\circ<\tfrac43\operatorname{crd}0.75^\circ.$$
-
-↳ (2/3) crd 1.5° < crd 1° < (4/3) crd 0.75°.
+$$
+\tfrac23\mathrm{crd}\,1.5^\circ<\mathrm{crd}\,1^\circ<\tfrac43\mathrm{crd}\,0.75^\circ.
+$$
 
 This inequality holds for the **true chords**. If you put rounded values into the bounds, the bounds shake by that rounding error.
 
@@ -362,10 +340,8 @@ This inequality holds for the **true chords**. If you put rounded values into th
 From the chord of 1°, obtain the chord of 0.5°, and fill the 360 steps with the sum formula. The side column "one-sixtieth" is the increase per 1′.
 
 $$
-\text{sixtieths}(\theta)=\frac{\operatorname{crd}(\theta+0.5^\circ)-\operatorname{crd}\theta}{30}
+\text{sixtieths}(\theta)=\frac{\mathrm{crd}(\theta+0.5^\circ)-\mathrm{crd}\,\theta}{30}
 $$
-
-↳ sixtieths(θ) = (crd(θ + 0.5°) − crd θ) / 30
 
 Example: crd 30° = 31;3,30 and the increase per 1′ is about 0;1,0,39, so crd 30°10′ ≈ 31;3,30 + 10 × 0;1,0,39 ≈ 31;13,37.
 
@@ -386,10 +362,8 @@ Divide crd 1° × 360 by the diameter 120 and you get π ≈ 3;8,30 ≈ 3.14167.
 Indian astronomy wrote in its table not the whole chord but its **half** (ardha-jya, jya for short). Since the sides of a right triangle come out directly, there is no need in each calculation to double the angle and halve the chord.
 
 $$
-\text{jya}\,\theta=R\sin\theta=\tfrac12\operatorname{crd}2\theta
+\text{jya}\,\theta=R\sin\theta=\tfrac12\mathrm{crd}\,2\theta
 $$
-
-↳ jya θ = R sin θ = ½ crd 2θ
 
 The verses of Chapter 1 of the *Aryabhatiya* (499) contain 24 **sine differences** at intervals of 3°45′, and Chapter 2 has the rule for making them ([W. E. Clark's English translation (1930)](https://archive.org/stream/in.ernet.dli.2015.61416/2015.61416.The-Aryabhatiya-Of-Aryabhata_djvu.txt), I.10, II.12).
 
@@ -404,8 +378,6 @@ The rule reads as follows (S is the k-th sine, Δ the difference).
 $$
 \Delta_{k+1}=\Delta_k-\frac{S_k}{225}
 $$
-
-↳ Δₖ₊₁ = Δₖ − Sₖ/225
 
 The first four entries, 224, 222, 219, 215, match the table. But **run it to the end and it goes astray.** The results are as follows.
 
@@ -423,8 +395,6 @@ So the table was not obtained by running this rule mechanically. [Hayashi (1997)
 $$
 \Delta_k-\Delta_{k+1}=\frac{S_k}{S_1}\,(\Delta_1-\Delta_2)
 $$
-
-↳ Δₖ − Δₖ₊₁ = (Sₖ/S₁)(Δ₁ − Δ₂)
 
 He also argues that there was rounding and adjustment of some values, and that the half-chords were most likely obtained by a **constructive procedure** using the half-angle and Pythagoras. This, however, is not a procedure that can be confirmed directly in the sources.
 
@@ -449,8 +419,6 @@ $$
 \sin((k+1)h)-2\sin kh+\sin((k-1)h)=-4\sin^2\frac h2\,\sin kh
 $$
 
-↳ sin((k+1)h) − 2 sin kh + sin((k−1)h) = −4 sin²(h/2) sin kh
-
 - The "difference of differences" is proportional to the sine itself. As h → 0, (sin x)″ = −sin x.
 - For h = 3°45′, 4 sin²(h/2) ≈ 1/233.5.
 - This does not mean that people of the time knew differential equations.
@@ -463,15 +431,15 @@ Let h be the interval, S_k = R sin kh, Δ_k = S_k − S_{k−1}, and c = 4 sin²
 
 **Key identity.** From the addition theorem, sin((k+1)h) + sin((k−1)h) = 2 sin kh cos h. Subtract 2 sin kh from both sides and use 1 − cos h = 2 sin²(h/2), and you get
 
-$$\sin((k+1)h)-2\sin kh+\sin((k-1)h)=-4\sin^2\tfrac h2\,\sin kh. \qquad\blacksquare$$
-
-↳ sin((k+1)h) − 2 sin kh + sin((k−1)h) = −4 sin²(h/2) sin kh.  ■
+$$
+\sin((k+1)h)-2\sin kh+\sin((k-1)h)=-4\sin^2\tfrac h2\,\sin kh. \qquad\blacksquare
+$$
 
 **The rule Nilakantha read.** The formula above means Δ_k − Δ_{k+1} = c S_k. For k = 1, Δ_1 − Δ_2 = c S_1. Eliminating c from the two equations gives
 
-$$\Delta_k-\Delta_{k+1}=\frac{S_k}{S_1}\,(\Delta_1-\Delta_2). \qquad\blacksquare$$
-
-↳ Δₖ − Δₖ₊₁ = (Sₖ/S₁)(Δ₁ − Δ₂).  ■
+$$
+\Delta_k-\Delta_{k+1}=\frac{S_k}{S_1}\,(\Delta_1-\Delta_2). \qquad\blacksquare
+$$
 
 At h = 3°45′, c ≈ 1/233.5, so a recurrence using 1/225 shrinks the difference a little too much each time. This gap accumulates and goes far astray by 90°.
 
@@ -488,8 +456,6 @@ The *Mahabhaskariya* (7th century) gives a rule for calculating **without** a ta
 $$
 \sin x^\circ\approx\frac{4x(180-x)}{40500-x(180-x)}
 $$
-
-↳ sin x° ≈ 4x(180 − x) / (40500 − x(180 − x))
 
 ### One way to arrive at the formula
 
@@ -540,17 +506,15 @@ $$
 f(x_0+vh)\approx f_0+v\,\frac{D_1+D_2}{2}+\frac{v^2}{2}\,(D_2-D_1)
 $$
 
-↳ f(x₀ + vh) ≈ f₀ + v · (D₁ + D₂)/2 + (v²/2)(D₂ − D₁)
-
 In today's notation it is the formula above, which has the same form as the Newton–Stirling interpolation formula up to the second-order term. Bhaskara's formula is what we now call a **rational function approximation**.
 
 ### The interpolation formula is a quadratic through three points
 
 Set the interval width to 1 and find the quadratic p(v) = f₀ + Av + Bv² whose values at v = −1, 0, 1 are f₀ − D₁, f₀, f₀ + D₂. Since A − B = D₁ and A + B = D₂, we get A = (D₁ + D₂)/2 and B = (D₂ − D₁)/2.
 
-$$p(v)=f_0+v\left[\frac{D_1+D_2}{2}-v\,\frac{D_1-D_2}{2}\right]$$
-
-↳ p(v) = f₀ + v [ (D₁ + D₂)/2 − v · (D₁ − D₂)/2 ]
+$$
+p(v)=f_0+v\left[\frac{D_1+D_2}{2}-v\,\frac{D_1-D_2}{2}\right]
+$$
 
 The bracket is the "corrected difference" in step 3 of the calculation above. A polynomial of degree 2 or less through three points is unique, so the rule coincides with the second-order truncation of Newton–Stirling interpolation. ■
 
@@ -572,8 +536,6 @@ $$
 s=12\times\frac{\text{jya}\,30^\circ}{\text{jya}\,60^\circ}=12\times\frac{1719}{2978}\approx 6.93
 $$
 
-↳ s = 12 × jya 30° / jya 60° = 12 × 1719/2978 ≈ 6.93
-
 Conversely, measure the shadow and you get the height of the sun. Here **measurement is the input** and **the table is calculation**.
 
 In today's notation it becomes a single formula, as follows.
@@ -581,8 +543,6 @@ In today's notation it becomes a single formula, as follows.
 $$
 s = g\tan z,\qquad g=12\ (\text{India, Islam}),\ 1\ (\text{modern})
 $$
-
-↳ s = g tan z,   g = 12 (India, Islam), 1 (modern)
 
 The moment the rod length g is set to 1, the shadow length becomes the unitless ratio tan z. The name tangent ("the touching line") was given by Fincke in 1583 ([survey of European tables](https://locomat.loria.fr/roegel/roegel2021early-european-tables.pdf)).
 
@@ -628,8 +588,6 @@ $$
 x_{n+1}=g(x_n),\quad g(x)=\frac{\sin3^\circ+4x^3}{3},\quad |g'(x)|=4x^2\approx 0.0012
 $$
 
-↳ xₙ₊₁ = g(xₙ),   g(x) = (sin 3° + 4x³)/3,   |g′(x)| = 4x² ≈ 0.0012
-
 This is the **fixed-point iteration method**. Since the slope is 0.0012, the error shrinks to about 1/800 each time. It shows that even though trisecting an angle is impossible by construction, it is entirely possible **numerically**.
 
 ### The iteration necessarily converges to sin 1°
@@ -638,9 +596,9 @@ This is the **fixed-point iteration method**. Since the slope is 0.0012, the err
 
 **Convergence.** On the interval I = [0, 0.1], g is increasing, g(0) > 0, and g(0.1) < 0.1, so g maps I into itself. Also, on I, |g′(x)| = 4x² ≤ 0.04 < 1. So g is a contraction mapping, and by the Banach fixed-point theorem the only fixed point in I is sin 1°, and the iteration converges to it. From the mean value theorem,
 
-$$|x_{n+1}-\sin1^\circ|=|g'(\xi_n)|\,|x_n-\sin1^\circ|\le 0.04\,|x_n-\sin1^\circ|. \qquad\blacksquare$$
-
-↳ |xₙ₊₁ − sin 1°| = |g′(ξₙ)| · |xₙ − sin 1°| ≤ 0.04 · |xₙ − sin 1°|.  ■
+$$
+|x_{n+1}-\sin1^\circ|=|g'(\xi_n)|\,|x_n-\sin1^\circ|\le 0.04\,|x_n-\sin1^\circ|. \qquad\blacksquare
+$$
 
 The other two roots of the cubic, sin 121° and sin 241°, lie outside the interval, so there is no danger of mixing them up.
 
@@ -670,8 +628,6 @@ $$
 R\sin\theta = s-\frac{s^3}{3!\,R^2}+\frac{s^5}{5!\,R^4}-\cdots,\qquad s=R\theta
 $$
 
-↳ R sin θ = s − s³/(3!·R²) + s⁵/(5!·R⁴) − ⋯,   s = Rθ
-
 At θ = 90°, the values by number of terms are as follows.
 
 - Terms used 1 — sin 90° approximation: 1.5708
@@ -688,8 +644,6 @@ $$
 \sin\theta=\theta-\int_0^{\theta}\!\!\int_0^{\varphi}\sin\xi\,d\xi\,d\varphi
 $$
 
-↳ sin θ = θ − ∫₀^θ ∫₀^φ sin ξ dξ dφ
-
 Put the first approximation θ into the sine on the right side and you get θ − θ³/6. Put that in again and you get θ − θ³/6 + θ⁵/120. The original text carries out this process not with an integral sign but with **repeated sums of small pieces**.
 
 This is the Taylor series, and the repeated substitution above has the same structure as today's **Picard iteration**. Convergence, however, was not proved. No firm evidence is known that this result reached Europe.
@@ -700,9 +654,9 @@ This is the Taylor series, and the repeated substitution above has the same stru
 
 **Error.** Start from T₀ = 0, iterate T_{n+1}(θ) = θ − ∬T_n, and let e_n = sin θ − T_n. Then e_{n+1} = −∬e_n. For θ ≥ 0, |e₀| ≤ θ, and each double integration raises the degree by 2, so by induction
 
-$$|e_n(\theta)|\le\frac{\theta^{2n+1}}{(2n+1)!}\;\longrightarrow\;0.$$
-
-↳ |eₙ(θ)| ≤ θ²ⁿ⁺¹/(2n+1)!  →  0.
+$$
+|e_n(\theta)|\le\frac{\theta^{2n+1}}{(2n+1)!}\;\longrightarrow\;0.
+$$
 
 So the series converges to sin θ for all θ (negative θ follows from oddness). ■
 
@@ -710,9 +664,9 @@ So the series converges to sin θ for all θ (negative θ follows from oddness).
 
 Add up the formula Δ_{m+1} = Δ_m − cS_m of Chapter 4 in succession and you get Δ_{m+1} = S_1 − c(S_1 + … + S_m). Adding again gives
 
-$$S_n=nS_1-c\sum_{m=1}^{n-1}\sum_{k=1}^{m}S_k.$$
-
-↳ Sₙ = nS₁ − c · Σ(m=1→n−1) Σ(k=1→m) Sₖ.
+$$
+S_n=nS_1-c\sum_{m=1}^{n-1}\sum_{k=1}^{m}S_k.
+$$
 
 As the interval is made finer, nS_1 approaches the length of the arc and the double sum approaches a double integral. This formula is a modern bridge, and it is not a direct transcription of the argument in the *Yuktibhasa*.
 
@@ -720,41 +674,41 @@ As the interval is made finer, nS_1 approaches the length of the arc and the dou
 
 The third series of Madhava's school finds the arc from a tangent value x. For |x| ≤ 1,
 
-$$\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots$$
-
-↳ arctan x = x − x³/3 + x⁵/5 − x⁷/7 + ⋯
+$$
+\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots
+$$
 
 The *Yuktibhasa* states this as a rule of repeatedly multiplying the ratio of sine to cosine and dividing by odd numbers ([Sarma et al., *Gaṇita-Yukti-Bhāṣā* (2008), translation and notes](https://link.springer.com/book/9781848820722), Section 6.6), and even gives [a proof](https://arxiv.org/pdf/2602.14484). The core is to divide the length x along the tangent line into n equal pieces and add up all the small arcs corresponding to each piece. Below is its skeleton, rewritten rigorously with modern inequalities (0 ≤ x ≤ 1; negative values follow from oddness).
 
 **Lemma 1 (small arcs).** Let t_k = kx/n and h = x/n. From the addition theorem,
 
-$$\arctan t_k-\arctan t_{k-1}=\arctan u_k,\qquad u_k=\frac{h}{1+t_{k-1}t_k}.$$
-
-↳ arctan tₖ − arctan tₖ₋₁ = arctan uₖ,   uₖ = h / (1 + tₖ₋₁·tₖ).
+$$
+\arctan t_k-\arctan t_{k-1}=\arctan u_k,\qquad u_k=\frac{h}{1+t_{k-1}t_k}.
+$$
 
 For 0 ≤ u ≤ h, u − u³/3 ≤ arctan u ≤ u, so the difference between Σ arctan u_k and Σ u_k is at most x³/(3n²). Also, u_k lies between h/(1+t_k²) and h/(1+t_{k−1}²), so as n → ∞, arctan x = lim Σ h/(1+t_k²).
 
 **Lemma 2 (repeated expansion).** For any m,
 
-$$\frac{1}{1+t^2}=\sum_{j=0}^{m-1}(-t^2)^j+\frac{(-t^2)^m}{1+t^2}.$$
-
-↳ 1/(1 + t²) = Σ(j=0→m−1) (−t²)ʲ + (−t²)ᵐ/(1 + t²).
+$$
+\frac{1}{1+t^2}=\sum_{j=0}^{m-1}(-t^2)^j+\frac{(-t^2)^m}{1+t^2}.
+$$
 
 By keeping the remainder instead of using the infinite series right away, the argument holds at x = 1 as well.
 
 **Lemma 3 (sums of powers).** Let S_p(n) = 1^p + … + n^p. Then
 
-$$\lim_{n\to\infty}\frac{S_p(n)}{n^{p+1}}=\frac{1}{p+1}.$$
-
-↳ lim(n→∞) Sₚ(n)/nᵖ⁺¹ = 1/(p+1).
+$$
+\lim_{n\to\infty}\frac{S_p(n)}{n^{p+1}}=\frac{1}{p+1}.
+$$
 
 Adding (p+1)k^p ≤ (k+1)^{p+1} − k^{p+1} ≤ (p+1)(k+1)^p from k = 0 to n − 1 gives S_p(n−1) ≤ n^{p+1}/(p+1) ≤ S_p(n), and the difference between the two sums is just n^p.
 
 **Conclusion.** The sum of the terms h·t_k^{2j} in Lemma 2 is x^{2j+1} S_{2j}(n)/n^{2j+1}, which tends to x^{2j+1}/(2j+1). In the limit, the sum of the remainders is at most x^{2m+1}/(2m+1). Therefore
 
-$$\left|\arctan x-\sum_{j=0}^{m-1}\frac{(-1)^jx^{2j+1}}{2j+1}\right|\le\frac{x^{2m+1}}{2m+1}\xrightarrow[m\to\infty]{}0.\qquad\blacksquare$$
-
-↳ | arctan x − Σ(j=0→m−1) (−1)ʲ x²ʲ⁺¹/(2j+1) | ≤ x²ᵐ⁺¹/(2m+1)  →  0 (m→∞).  ■
+$$
+\left|\arctan x-\sum_{j=0}^{m-1}\frac{(-1)^jx^{2j+1}}{2j+1}\right|\le\frac{x^{2m+1}}{2m+1}\xrightarrow[m\to\infty]{}0.\qquad\blacksquare
+$$
 
 If |x| > 1, the terms do not go to 0 and the series diverges. In that case, use the complement and change it to arctan x = π/2 − arctan(1/x).
 
@@ -762,9 +716,9 @@ If |x| > 1, the terms do not go to 0 and the series diverges. In that case, use 
 
 Put in x = 1 and you get π/4 = 1 − 1/3 + 1/5 − …. It is beautiful but very slow. The Kerala literature transmits [a correction term added at the very end](https://arxiv.org/pdf/2405.11134) after stopping at n terms.
 
-$$\frac\pi4\approx S_n+(-1)^nF(n),\qquad F_1=\frac1{4n},\quad F_2=\frac{n}{4n^2+1},\quad F_3=\frac{n^2+1}{n(4n^2+5)}$$
-
-↳ π/4 ≈ Sₙ + (−1)ⁿ F(n),   F₁ = 1/(4n),   F₂ = n/(4n² + 1),   F₃ = (n² + 1)/(n(4n² + 5))
+$$
+\frac\pi4\approx S_n+(-1)^nF(n),\qquad F_1=\frac1{4n},\quad F_2=\frac{n}{4n^2+1},\quad F_3=\frac{n^2+1}{n(4n^2+5)}
+$$
 
 Here S_n is the sum of the first n terms. The errors in π are as follows.
 
@@ -774,15 +728,15 @@ Here S_n is the sum of the first n terms. The errors in π are as follows.
 
 **Why it works so well.** Let E_n = π/4 − S_n − (−1)^n F(n). Then
 
-$$E_n-E_{n+1}=(-1)^n\left[\frac{1}{2n+1}-F(n)-F(n+1)\right].$$
-
-↳ Eₙ − Eₙ₊₁ = (−1)ⁿ [ 1/(2n+1) − F(n) − F(n+1) ].
+$$
+E_n-E_{n+1}=(-1)^n\left[\frac{1}{2n+1}-F(n)-F(n+1)\right].
+$$
 
 A good correction term is one for which F(n) + F(n+1) is a function close to 1/(2n+1). For F₁, the bracket is −1/[4n(n+1)(2n+1)]. This size shrinks as n grows and E_n → 0, so E_n is the sum of an alternating series whose terms decrease, and
 
-$$|E_n|\le\frac{1}{4n(n+1)(2n+1)}.$$
-
-↳ |Eₙ| ≤ 1/(4n(n+1)(2n+1)).
+$$
+|E_n|\le\frac{1}{4n(n+1)(2n+1)}.
+$$
 
 the error that was of order 1/n without correction becomes of order 1/n³. ■
 
@@ -790,9 +744,9 @@ There are several reconstructions of **how** Madhava's school found the correcti
 
 **A faster series.** If x = 1/√3, then arctan x = π/6, so
 
-$$\pi=\sqrt{12}\left(1-\frac{1}{3\cdot3}+\frac{1}{5\cdot3^2}-\frac{1}{7\cdot3^3}+\cdots\right).$$
-
-↳ π = √12 · (1 − 1/(3·3) + 1/(5·3²) − 1/(7·3³) + ⋯).
+$$
+\pi=\sqrt{12}\left(1-\frac{1}{3\cdot3}+\frac{1}{5\cdot3^2}-\frac{1}{7\cdot3^3}+\cdots\right).
+$$
 
 The errors at 5, 10, and 21 terms are about 1.0e-03, 2.1e-06, and 5.8e-12 respectively.
 
@@ -831,8 +785,6 @@ $$
 \cos a\cos b=\tfrac12\bigl[\cos(a+b)+\cos(a-b)\bigr]
 $$
 
-↳ cos a cos b = ½ [ cos(a+b) + cos(a−b) ]
-
 Example: 309 × 78.8. Since cos 72° ≈ 0.309 and cos 38° ≈ 0.788, ½(cos 110° + cos 34°) ≈ 0.2435. Restoring the magnitude gives about 24,350 (true value 24,349.2).
 
 The one that took over this demand of "turning products into sums" was Napier's logarithm (1614). His first logarithm table was a **table of logarithms of sine values**.
@@ -845,9 +797,9 @@ Bürgi's procedure repeats the **inverse operation** of "second difference = −
 
 Call the values of a column a_1, …, a_9 and the new column b_1, …, b_9 (b_0 = 0). Written as formulas, the order of construction is b_9 − b_8 = a_9/2, and for j = 1, …, 8,
 
-$$-(b_{j+1}-2b_j+b_{j-1})=a_j.$$
-
-↳ −(bⱼ₊₁ − 2bⱼ + bⱼ₋₁) = aⱼ.
+$$
+-(b_{j+1}-2b_j+b_{j-1})=a_j.
+$$
 
 The end condition is the same as setting b_10 = b_8 and using the same formula for j = 9. So one iteration is the act of multiplying by the **inverse of the second-difference matrix A**, b = A⁻¹a.
 
@@ -879,8 +831,6 @@ $$
 z=\int_0^x\frac{dt}{\sqrt{1-t^2}}=x+\frac{x^3}{6}+\frac{3x^5}{40}+\cdots
 $$
 
-↳ z = ∫₀ˣ dt/√(1 − t²) = x + x³/6 + 3x⁵/40 + ⋯
-
 Then invert x in terms of z, term by term.
 
 1. First approximation: x = z.
@@ -901,17 +851,15 @@ $$
 e^{iv}=\cos v+i\sin v
 $$
 
-↳ eⁱᵛ = cos v + i sin v
-
 ### Newton's and Euler's results, made rigorous
 
 **Series of the inverse function.** For |t| < 1, the binomial series of (1 − t²)^{−1/2} converges uniformly on closed intervals inside its interval of convergence, so it can be integrated term by term. This is the first formula of Newton's route.
 
 **Euler's formula.** Put w = iv in the series e^w = Σ wⁿ/n!, which converges absolutely for every complex number w. The powers of i repeat 1, i, −1, −i, so by absolute convergence the terms can be grouped, and
 
-$$e^{iv}=\left(1-\frac{v^2}{2!}+\cdots\right)+i\left(v-\frac{v^3}{3!}+\cdots\right)=\cos v+i\sin v. \qquad\blacksquare$$
-
-↳ eⁱᵛ = (1 − v²/2! + ⋯) + i (v − v³/3! + ⋯) = cos v + i sin v.  ■
+$$
+e^{iv}=\left(1-\frac{v^2}{2!}+\cdots\right)+i\left(v-\frac{v^3}{3!}+\cdots\right)=\cos v+i\sin v. \qquad\blacksquare
+$$
 
 Euler's phrase "infinitely small z, infinitely large n" is justified today by the limit (1 + iv/n)ⁿ → e^{iv}.
 
@@ -925,9 +873,9 @@ The moment the radius of 3438, 60, or 10⁷ is reduced to 1, the sine becomes a 
 
 On the unit circle, for 0 < h < π/2, comparing areas gives sin h < h < tan h. So cos h < sin h / h < 1, and as h → 0, sin h / h → 1 (the function is even, so it is the same from both sides). Converting the difference to a product,
 
-$$\frac{\sin(x+h)-\sin x}{h}=\cos\!\left(x+\tfrac h2\right)\frac{\sin(h/2)}{h/2}\;\longrightarrow\;\cos x. \qquad\blacksquare$$
-
-↳ (sin(x+h) − sin x)/h = cos(x + h/2) · sin(h/2)/(h/2)  →  cos x.  ■
+$$
+\frac{\sin(x+h)-\sin x}{h}=\cos\!\left(x+\tfrac h2\right)\frac{\sin(h/2)}{h/2}\;\longrightarrow\;\cos x. \qquad\blacksquare
+$$
 
 Measure angles in degrees and a factor of π/180 attaches to this.
 
@@ -938,8 +886,6 @@ Most of the table-making methods in this article are different faces of **a sing
 $$
 e^{i(a+b)}=e^{ia}\,e^{ib}
 $$
-
-↳ eⁱ⁽ᵃ⁺ᵇ⁾ = eⁱᵃ · eⁱᵇ
 
 - **Ptolemy's theorem** — Era: 2nd century; What comes out of the formula above: the addition theorem, from comparing real and imaginary parts
 - **Splitting by half-angles** — Era: 2nd–5th century; What comes out of the formula above: e^{iθ/2} is the square root of e^{iθ}
@@ -1031,4 +977,3 @@ It distinguishes what the sources preserve from today's conjectures. The proofs 
 - **14th–16th century** — Event: the series of Madhava's school; Surviving source: disciples' writings (the attribution to Madhava rests on later testimony)
 - **1596** — Event: Rheticus's six-function table; Surviving source: published posthumously
 - **1748** — Event: Euler's definition of the function; Surviving source: *Introductio in analysin infinitorum*
-
