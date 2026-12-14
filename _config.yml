@@ -4,3 +4,9 @@ plugins:
 markdown: kramdown
 kramdown:
   math_engine: null
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
