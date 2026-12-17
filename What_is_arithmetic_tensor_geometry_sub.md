@@ -42,6 +42,12 @@ The standard example, known in quantum information as the W state, is
 W = e₁⊗e₀⊗e₀ + e₀⊗e₁⊗e₀ + e₀⊗e₀⊗e₁
 ```
 
+*LaTeX:*
+
+```latex
+W = e_1\otimes e_0\otimes e_0 + e_0\otimes e_1\otimes e_0 + e_0\otimes e_0\otimes e_1
+```
+
 Unfold W into a matrix by taking any one direction as rows. This is called **flattening**. Every flattening has size 2 × 4, so its rank is at most 2. The tensor rank of W is nevertheless 3.
 
 Rank can also jump when you take a limit:
@@ -50,6 +56,12 @@ Rank can also jump when you take a limit:
                  1
 W = lim      ─────  [ (e₀ + t·e₁)⊗³ − e₀⊗³ ]
     t→0       t
+```
+
+*LaTeX:*
+
+```latex
+W = \lim_{t\to 0}\frac{1}{t}\left[(e_0+t\,e_1)^{\otimes 3}-e_0^{\otimes 3}\right]
 ```
 
 Each expression on the right has rank at most 2, while the limit has rank 3. The smallest rank that suffices to approximate a tensor arbitrarily well is its **border rank**. So W has rank 3 and border rank 2. Computing tensor rank exactly is NP-hard, while matrix rank is easy by Gaussian elimination.
@@ -62,6 +74,12 @@ For a bilinear computation, the minimum number of essential multiplications is t
          n
 Tₙ  =    Σ    e(i,j) ⊗ e(j,k) ⊗ e(k,i)
       i,j,k=1
+```
+
+*LaTeX:*
+
+```latex
+T_n = \sum_{i,j,k=1}^{n} e_{ij}\otimes e_{jk}\otimes e_{ki}
 ```
 
 Strassen's algorithm multiplies 2 × 2 matrices with 7 multiplications, which shows that the rank of T₂ is at most 7. Later work by Winograd and by Hopcroft and Kerr showed that 7 cannot be improved. Applying Strassen's method recursively lowers the exponent of matrix multiplication from 3 to log₂7 ≈ 2.807. A lower bound on the rank of T₂ therefore says that no cleverer scheme built on 2 × 2 blocks can use fewer multiplications. The exponent itself is governed by the asymptotic rank introduced next.
@@ -108,6 +126,12 @@ A register that keeps only the low 6 bits cannot tell 1 from 65, because 65 = 1 
              Z            G          L
 ```
 
+*LaTeX:*
+
+```latex
+1 = \underbrace{(65+\tfrac{1}{16})}_{Z} + \underbrace{(-64)}_{G} + \underbrace{(-\tfrac{1}{16})}_{L}
+```
+
 Z is the stored value, with at most b = 4 bits after the binary point. G is a multiple of 2^q with q = 6. L is small.
 
 **When the two errors conspire**
@@ -117,6 +141,12 @@ Z is the stored value, with at most b = 4 bits after the binary point. G is a mu
  │        │  =  │            │  +  │        │  +  │          │
  └ 0    1 ┘     └ −1/64    1 ┘     └ 0    0 ┘     └ 1/64   0 ┘
       I₂               Z                G               L
+```
+
+*LaTeX:*
+
+```latex
+I_2 = \underbrace{\begin{pmatrix}1&-64\\-1/64&1\end{pmatrix}}_{Z} + \underbrace{\begin{pmatrix}0&64\\0&0\end{pmatrix}}_{G} + \underbrace{\begin{pmatrix}0&0\\1/64&0\end{pmatrix}}_{L}
 ```
 
 The second row of Z is −1/64 times the first, so Z has rank 1. Adding the two errors produces the identity matrix, of rank 2. A rank-1 object plus errors looks like a rank-2 object. The theorems below limit how far this can go.
@@ -144,6 +174,12 @@ The ordinary absolute value and one p-adic size for each prime are the **places*
 |12/5| · |12/5|₂ · |12/5|₃ · |12/5|₅  =  12/5 · 1/4 · 1/3 · 5  =  1
 ```
 
+*LaTeX:*
+
+```latex
+\left|\tfrac{12}{5}\right| \cdot \left|\tfrac{12}{5}\right|_2 \cdot \left|\tfrac{12}{5}\right|_3 \cdot \left|\tfrac{12}{5}\right|_5 = \tfrac{12}{5}\cdot\tfrac14\cdot\tfrac13\cdot 5 = 1
+```
+
 **The one-cut theorem (Theorem 2.1)**
 
 A **shared index** of size d on a set of points I, written D_I(d), is the diagonal tensor that forces all points in I to carry the same index value. A **wire** is a shared index between two points. Let Y be a product of shared indices. A **cut** splits the points into two groups, and r is the rank of the flattening of Y across that cut: the product of the sizes of the indices that cross it.
@@ -154,6 +190,12 @@ Suppose Y = Z + G + E, where the entries of Z lie in 2⁻ᵇℤ, the entries of 
                          q − log₂( 1 + ε/√(1−ε²) )
 R  ≥  (1 − ε²) · r  ·  ───────────────────────────
                                  q + b
+```
+
+*LaTeX:*
+
+```latex
+R \ge (1-\varepsilon^2)\, r\; \frac{q-\log_2\left(1+\varepsilon/\sqrt{1-\varepsilon^2}\right)}{q+b}
 ```
 
 Examples of the lower bound on R/r:
@@ -196,6 +238,12 @@ For a set of points I, let Δ(I) be half the perimeter of its convex hull. For t
 
 ```
 w(Y)  =  Σ  Δ(I) · log₂ d        (sum over every shared index in Y)
+```
+
+*LaTeX:*
+
+```latex
+w(Y)=\sum_{\nu}\Delta(I_\nu)\,\log_2 d_\nu
 ```
 
 where I is the set of points on which a shared index lives and d is its size. So a wire costs its length times the number of bits it carries.
@@ -244,6 +292,12 @@ U  =   Σ  ( e₁⊗eⱼ⊗eⱼ  +  eⱼ⊗e₁⊗eⱼ  +  eⱼ⊗eⱼ⊗e₁ )
       j=2
 ```
 
+*LaTeX:*
+
+```latex
+U=\sum_{j=2}^{d}\left(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1\right)
+```
+
 ```
    Y: one block shared by all three      U: three two-point wire patterns
 
@@ -260,6 +314,12 @@ Both Y and U have flattening rank d across every nontrivial cut, so flattening r
 
 ```
 P(U)  ≤  log₂(d − 1) + (3/2)·log₂3          w(Y)  =  (3/2)·log₂d
+```
+
+*LaTeX:*
+
+```latex
+P(U)\le \log_2(d-1)+\tfrac32\log_2 3,\qquad w(Y)=\tfrac32\log_2 d
 ```
 
 The gap grows without limit as d increases, although this particular bound only separates the two from about d = 25. (This example is from Section 1.1 of the ATG manuscript. For d ≥ 3, U is the small Coppersmith–Winograd tensor.)
@@ -315,10 +375,22 @@ Let Y be a product of shared indices and Y = Z + G + L, with Z in 2⁻ᵇℤ and
 α = log₂( 1 + 3·‖L‖F / ‖Y‖F ),          β = b / (b + q)
 ```
 
+*LaTeX:*
+
+```latex
+\alpha=\log_2\!\left(1+3\|L\|_F/\|Y\|_F\right),\qquad \beta=\frac{b}{b+q}
+```
+
 (‖·‖F is the Frobenius norm.) If α + β < 1, then
 
 ```
 (1 − α − β) · ( P(Y) − P(Z) )  ≤  (α + β) · diam(S) · log₂ D_Y  +  Δ(S) · log₂ 3
+```
+
+*LaTeX:*
+
+```latex
+(1-\alpha-\beta)\,\big(P(Y)-P(Z)\big)\le(\alpha+\beta)\,\mathrm{diam}(S)\log_2 D_Y+\Delta(S)\log_2 3
 ```
 
 Read it as follows. The left side is how much cheaper Z can be than Y. The right side shrinks, relative to the size of the problem, when the low error (α) and the precision ratio (β) are small.
@@ -337,6 +409,12 @@ liminf   P(Zₙ) / n   ≥   w(Y)
 n→∞
 ```
 
+*LaTeX:*
+
+```latex
+\liminf_{n\to\infty}\frac{P(Z_n)}{n}\ge w(Y)
+```
+
 If in addition Zₙ is a sum of 2^(o(n)) restrictions of products of wires, then at least one of those products has weighted wire length at least n·w(Y) − o(n). Here o(n) means a quantity that becomes negligible compared with n, and liminf is the eventual lower limit.
 
 The proof applies Theorem 1.1 to Y⊗ⁿ, uses the entry count of Y⊗ⁿ, which is (D_Y)ⁿ, and P(Y⊗ⁿ) = n·w(Y), and divides by n.
@@ -347,6 +425,12 @@ Take one bit shared on an equilateral triangle with side 1. Then w(Y) = 1.5, dia
 
 ```
 P(Zₙ) / n   ≳   1.5 − 3β / (1 − β)
+```
+
+*LaTeX:*
+
+```latex
+\frac{P(Z_n)}{n}\gtrsim 1.5-\frac{3\beta}{1-\beta}
 ```
 
 Guaranteed cost per copy:
@@ -370,6 +454,12 @@ The paper extends the planar statement to points in any dimension k and to a gen
 θ · ( w − Pₖ(Z) )  ≤  α·K_L + β·K_G + Δ(S)·h(θ, α, β)
 
 where   K_A = max{ 0,  Pₖ(A) − w }
+```
+
+*LaTeX:*
+
+```latex
+\theta\,\big(w-P_k(Z)\big)\le\alpha K_L+\beta K_G+\Delta(S)\,h(\theta,\alpha,\beta),\qquad K_A=\max\{0,\;P_k(A)-w\}
 ```
 
 Here h is an auxiliary function defined in that section, and Δ becomes a normalized mean width in higher dimensions. For k = 2 and F = ℂ the paper states that this gives Theorem 1.1. That reduction helps in reading the structure, but it is not independent evidence, because both belong to the same proof.
@@ -493,6 +583,12 @@ w(z) = dz  −  ─────
                 eᶻ
 ```
 
+*LaTeX:*
+
+```latex
+w(z)=dz-\frac{d(e^z)}{e^z}
+```
+
 and proves a *differential independence* theorem: the complex span of the w(zⱼ) has dimension equal to the rational rank of z. Equivalently, every additive map from the complex numbers to themselves arises from a field derivation. Schanuel's inequality then follows from a dimension count in the Kähler differentials, which the introduction gives. The hard step is therefore the differential independence theorem. The introduction relates it to Ax's differential theorem, to Kirby's work on exponential derivations, and to André and Bertolin's formulation through 1-motives.
 
 **The shape of the argument.** The outline has three stages.
@@ -570,6 +666,12 @@ In everyday words, abc says that for coprime whole numbers with a + b = c, c can
 
 ```
 c  ≤  max{ tow₆(10¹⁵ · N),  rad(abc)^(1+ε) }
+```
+
+*LaTeX:*
+
+```latex
+c\le\max\{\mathrm{tow}_6(10^{15}N),\ \mathrm{rad}(abc)^{1+\varepsilon}\}
 ```
 
 where tow₆ is a tower of six exponentials in base 2 and rad is that product of distinct primes. The constant is explicit but far too large for computation.
