@@ -1,4 +1,4 @@
-# What Is Arithmetic Tensor Geometry, the New Math Said to Crack Famous Problems?
+ # What Is Arithmetic Tensor Geometry, the New Math Said to Crack Famous Problems?
 
 B. Sun | Seoul Inside · Status as of December 18, 2026
 
@@ -38,31 +38,31 @@ A **simple tensor** (rank 1) has entries uᵢ · vⱼ · wₖ, written u ⊗ v �
 
 The standard example, known in quantum information as the W state, is
 
-```
+ 
 W = e₁⊗e₀⊗e₀ + e₀⊗e₁⊗e₀ + e₀⊗e₀⊗e₁
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 W = e_1\otimes e_0\otimes e_0 + e_0\otimes e_1\otimes e_0 + e_0\otimes e_0\otimes e_1
-```
+ 
 
 Unfold W into a matrix by taking any one direction as rows. This is called **flattening**. Every flattening has size 2 × 4, so its rank is at most 2. The tensor rank of W is nevertheless 3.
 
 Rank can also jump when you take a limit:
 
-```
+ 
                  1
 W = lim      ─────  [ (e₀ + t·e₁)⊗³ − e₀⊗³ ]
     t→0       t
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 W = \lim_{t\to 0}\frac{1}{t}\left[(e_0+t\,e_1)^{\otimes 3}-e_0^{\otimes 3}\right]
-```
+ 
 
 Each expression on the right has rank at most 2, while the limit has rank 3. The smallest rank that suffices to approximate a tensor arbitrarily well is its **border rank**. So W has rank 3 and border rank 2. Computing tensor rank exactly is NP-hard, while matrix rank is easy by Gaussian elimination.
 
@@ -70,17 +70,17 @@ Each expression on the right has rank at most 2, while the limit has rank 3. The
 
 For a bilinear computation, the minimum number of essential multiplications is the rank of the tensor that represents it. Matrix multiplication is represented by
 
-```
+ 
          n
 Tₙ  =    Σ    e(i,j) ⊗ e(j,k) ⊗ e(k,i)
       i,j,k=1
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 T_n = \sum_{i,j,k=1}^{n} e_{ij}\otimes e_{jk}\otimes e_{ki}
-```
+ 
 
 Strassen's algorithm multiplies 2 × 2 matrices with 7 multiplications, which shows that the rank of T₂ is at most 7. Later work by Winograd and by Hopcroft and Kerr showed that 7 cannot be improved. Applying Strassen's method recursively lowers the exponent of matrix multiplication from 3 to log₂7 ≈ 2.807. A lower bound on the rank of T₂ therefore says that no cleverer scheme built on 2 × 2 blocks can use fewer multiplications. The exponent itself is governed by the asymptotic rank introduced next.
 
@@ -121,33 +121,33 @@ Low-rank approximation usually serves data compression: the truncated singular v
 
 A register that keeps only the low 6 bits cannot tell 1 from 65, because 65 = 1 + 64. Picture the number line rolled up every 64 steps: 1 and 65 land on the same spot. If the register also rounds, it can read 65 + 1/16 as "1":
 
-```
+ 
   1  =  (65 + 1/16)  +  (−64)  +  (−1/16)
              Z            G          L
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 1 = \underbrace{(65+\tfrac{1}{16})}_{Z} + \underbrace{(-64)}_{G} + \underbrace{(-\tfrac{1}{16})}_{L}
-```
+ 
 
 Z is the stored value, with at most b = 4 bits after the binary point. G is a multiple of 2^q with q = 6. L is small.
 
 **When the two errors conspire**
 
-```
+ 
  ┌ 1    0 ┐     ┌   1    −64 ┐     ┌ 0   64 ┐     ┌  0     0 ┐
  │        │  =  │            │  +  │        │  +  │          │
  └ 0    1 ┘     └ −1/64    1 ┘     └ 0    0 ┘     └ 1/64   0 ┘
       I₂               Z                G               L
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 I_2 = \underbrace{\begin{pmatrix}1&-64\\-1/64&1\end{pmatrix}}_{Z} + \underbrace{\begin{pmatrix}0&64\\0&0\end{pmatrix}}_{G} + \underbrace{\begin{pmatrix}0&0\\1/64&0\end{pmatrix}}_{L}
-```
+ 
 
 The second row of Z is −1/64 times the first, so Z has rank 1. Adding the two errors produces the identity matrix, of rank 2. A rank-1 object plus errors looks like a rank-2 object. The theorems below limit how far this can go.
 
@@ -170,15 +170,15 @@ The two errors must be tracked separately. Their sum G + L = −1025/16 is large
 
 The ordinary absolute value and one p-adic size for each prime are the **places** of the rational numbers. For every nonzero rational, the product of all its sizes is 1. For 12/5:
 
-```
+ 
 |12/5| · |12/5|₂ · |12/5|₃ · |12/5|₅  =  12/5 · 1/4 · 1/3 · 5  =  1
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 \left|\tfrac{12}{5}\right| \cdot \left|\tfrac{12}{5}\right|_2 \cdot \left|\tfrac{12}{5}\right|_3 \cdot \left|\tfrac{12}{5}\right|_5 = \tfrac{12}{5}\cdot\tfrac14\cdot\tfrac13\cdot 5 = 1
-```
+ 
 
 **The one-cut theorem (Theorem 2.1)**
 
@@ -186,17 +186,17 @@ A **shared index** of size d on a set of points I, written D_I(d), is the diagon
 
 Suppose Y = Z + G + E, where the entries of Z lie in 2⁻ᵇℤ, the entries of G lie in 2^q ℤ, and, on a block where Y is the r × r identity matrix, ‖E‖ ≤ ε√r (so ‖E‖ ≤ ε‖Y‖ when Y itself is that block), with 0 ≤ ε < 1, b ≥ 0 and q ≥ 1. Here ‖·‖ is the Frobenius norm, the square root of the sum of squared entries. Then the flattening rank R of Z satisfies
 
-```
+ 
                          q − log₂( 1 + ε/√(1−ε²) )
 R  ≥  (1 − ε²) · r  ·  ───────────────────────────
                                  q + b
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 R \ge (1-\varepsilon^2)\, r\; \frac{q-\log_2\left(1+\varepsilon/\sqrt{1-\varepsilon^2}\right)}{q+b}
-```
+ 
 
 Examples of the lower bound on R/r:
 
@@ -236,15 +236,15 @@ ATG places the directions of a tensor at points in the plane and gives every sha
 
 For a set of points I, let Δ(I) be half the perimeter of its convex hull. For two points this is their distance. For a single point it is zero. For a product Y of shared indices,
 
-```
+ 
 w(Y)  =  Σ  Δ(I) · log₂ d        (sum over every shared index in Y)
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 w(Y)=\sum_{\nu}\Delta(I_\nu)\,\log_2 d_\nu
-```
+ 
 
 where I is the set of points on which a shared index lives and d is its size. So a wire costs its length times the number of bits it carries.
 
@@ -262,7 +262,7 @@ The definition of Δ looks arbitrary until one thinks of cutting the points with
 
 A picture of the rule, with one line per case:
 
-```
+ 
         line 1 ─────────────────────────    misses the hull: no split
                       A
                      / \
@@ -275,7 +275,7 @@ A picture of the rule, with one line per case:
 
         lines that split the points = lines that meet the hull
         measure of lines that meet the hull = half the perimeter (Crofton)
-```
+ 
 
 A check on the equilateral triangle with side 1. Every line that meets the triangle separates exactly two of the three pairs of corners. Summing over the three pairs, the line measures add up to 1 + 1 + 1 = 3, which is twice the measure of lines meeting the triangle. So that measure is 3/2, matching the price above.
 
@@ -286,19 +286,19 @@ Place three points at the corners of an equilateral triangle with side 1 and com
 - **Y:** one index of size d shared by all three points.
 - **U:** a sum of three wire patterns, each joining two points while the third stays fixed:
 
-```
+ 
        d
 U  =   Σ  ( e₁⊗eⱼ⊗eⱼ  +  eⱼ⊗e₁⊗eⱼ  +  eⱼ⊗eⱼ⊗e₁ )
       j=2
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 U=\sum_{j=2}^{d}\left(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1\right)
-```
+ 
 
-```
+ 
    Y: one block shared by all three      U: three two-point wire patterns
 
             P1                                     P1
@@ -308,19 +308,19 @@ U=\sum_{j=2}^{d}\left(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\ot
        P2--------P3                           P2--------P3  P3-P1 wires (P2 fixed)
 
    every cut has flattening rank d        every cut has flattening rank d
-```
+ 
 
 Both Y and U have flattening rank d across every nontrivial cut, so flattening ranks cannot tell them apart. The geometric measure can. Writing P for the largest value over the geometric spectral functionals described below,
 
-```
+ 
 P(U)  ≤  log₂(d − 1) + (3/2)·log₂3          w(Y)  =  (3/2)·log₂d
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 P(U)\le \log_2(d-1)+\tfrac32\log_2 3,\qquad w(Y)=\tfrac32\log_2 d
-```
+ 
 
 The gap grows without limit as d increases, although this particular bound only separates the two from about d = 25. (This example is from Section 1.1 of the ATG manuscript. For d ≥ 3, U is the small Coppersmith–Winograd tensor.)
 
@@ -338,7 +338,7 @@ There is a tempting shortcut. Cut the points by a random line, take the logarith
 
 It fails for sums. Put points at 0, 1 and 2 on a line. Let one index of size d join the first two and another join the last two. Each alone has integrated log-rank log₂d. Their direct sum has 2 log₂(d + 1), which for d > 1 exceeds the allowed log₂d + 2 (the larger of the two, plus Δ(S) · log₂2).
 
-```
+ 
    points:      0         1         2
                 o---------o---------o
    index 1:     +--- d ---+                (joins 0 and 1)
@@ -351,7 +351,7 @@ It fails for sums. Put points at 0, 1 and 2 on a line. Let one index of size d j
    integrated log-rank = 2 log2(d + 1)
    a spectral point would allow at most log2(d) + 2
    violation: (d + 1)^2 > 4d  <=>  (d - 1)^2 > 0, true for every d > 1
-```
+ 
 
 Which summand is larger changes from cut to cut, so integrating the maximum does not give the maximum of the integrals. This is why ATG has to construct true spectral points.
 
@@ -371,27 +371,27 @@ Which summand is larger changes from cut to cut, so integrating the maximum does
 
 Let Y be a product of shared indices and Y = Z + G + L, with Z in 2⁻ᵇℤ and G in 2^q ℤ entrywise, b ≥ 0 and q ≥ 1. Define
 
-```
+ 
 α = log₂( 1 + 3·‖L‖F / ‖Y‖F ),          β = b / (b + q)
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 \alpha=\log_2\!\left(1+3\|L\|_F/\|Y\|_F\right),\qquad \beta=\frac{b}{b+q}
-```
+ 
 
 (‖·‖F is the Frobenius norm.) If α + β < 1, then
 
-```
+ 
 (1 − α − β) · ( P(Y) − P(Z) )  ≤  (α + β) · diam(S) · log₂ D_Y  +  Δ(S) · log₂ 3
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 (1-\alpha-\beta)\,\big(P(Y)-P(Z)\big)\le(\alpha+\beta)\,\mathrm{diam}(S)\log_2 D_Y+\Delta(S)\log_2 3
-```
+ 
 
 Read it as follows. The left side is how much cheaper Z can be than Y. The right side shrinks, relative to the size of the problem, when the low error (α) and the precision ratio (β) are small.
 
@@ -404,16 +404,16 @@ Take n copies and suppose Y⊗ⁿ = Zₙ + Gₙ + Lₙ. Assume both of the follo
 
 Then
 
-```
+ 
 liminf   P(Zₙ) / n   ≥   w(Y)
 n→∞
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 \liminf_{n\to\infty}\frac{P(Z_n)}{n}\ge w(Y)
-```
+ 
 
 If in addition Zₙ is a sum of 2^(o(n)) restrictions of products of wires, then at least one of those products has weighted wire length at least n·w(Y) − o(n). Here o(n) means a quantity that becomes negligible compared with n, and liminf is the eventual lower limit.
 
@@ -423,15 +423,15 @@ The proof applies Theorem 1.1 to Y⊗ⁿ, uses the entry count of Y⊗ⁿ, which
 
 Take one bit shared on an equilateral triangle with side 1. Then w(Y) = 1.5, diam(S) = 1, Δ(S) = 1.5 and D_Y = 8. Set L = 0 and hold β fixed. Theorem 1.1 gives, for large n,
 
-```
+ 
 P(Zₙ) / n   ≳   1.5 − 3β / (1 − β)
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 \frac{P(Z_n)}{n}\gtrsim 1.5-\frac{3\beta}{1-\beta}
-```
+ 
 
 Guaranteed cost per copy:
 
@@ -450,17 +450,17 @@ The bound is **asymptotic**. It fixes the growth of the cost per copy at large s
 
 The paper extends the planar statement to points in any dimension k and to a general field F. With θ = 1 − α − β,
 
-```
+ 
 θ · ( w − Pₖ(Z) )  ≤  α·K_L + β·K_G + Δ(S)·h(θ, α, β)
 
 where   K_A = max{ 0,  Pₖ(A) − w }
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 \theta\,\big(w-P_k(Z)\big)\le\alpha K_L+\beta K_G+\Delta(S)\,h(\theta,\alpha,\beta),\qquad K_A=\max\{0,\;P_k(A)-w\}
-```
+ 
 
 Here h is an auxiliary function defined in that section, and Δ becomes a normalized mean width in higher dimensions. For k = 2 and F = ℂ the paper states that this gives Theorem 1.1. That reduction helps in reading the structure, but it is not independent evidence, because both belong to the same proof.
 
@@ -532,7 +532,7 @@ The manuscript also uses a product-formula inequality of the same kind as the on
 
 **The shape of the contradiction.**
 
-```
+ 
   RH fails ──▶ persistent excess of primes on a set E
                        │
        ┌───────────────┴────────────────┐
@@ -543,7 +543,7 @@ The manuscript also uses a product-formula inequality of the same kind as the on
        └───────────────┬────────────────┘
                        ▼
        same functionals H and J, A -> infinity  =>  contradiction
-```
+ 
 
 Here e(T) is the excess per output of the tensor, measured with a geometric functional H in characteristic zero and a second one, J, over the field with q elements. The manuscript presents this as a sketch for the rational numbers; the proof for all number fields starts later in the paper.
 
@@ -577,17 +577,17 @@ The explanatory note on Hexagon adds two framing points. Its model is the Mason�
 
 **The model.** A number z is the integral of du/u along the path u = exp(sz) from 1 to eᶻ. Moving the endpoint changes this integral to first order by dy/y, but a field derivation on the complex numbers need not obey the chain rule for the exponential. The manuscript tests the chain rule with the Kähler differential
 
-```
+ 
               d(eᶻ)
 w(z) = dz  −  ─────
                 eᶻ
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 w(z)=dz-\frac{d(e^z)}{e^z}
-```
+ 
 
 and proves a *differential independence* theorem: the complex span of the w(zⱼ) has dimension equal to the rational rank of z. Equivalently, every additive map from the complex numbers to themselves arises from a field derivation. Schanuel's inequality then follows from a dimension count in the Kähler differentials, which the introduction gives. The hard step is therefore the differential independence theorem. The introduction relates it to Ax's differential theorem, to Kirby's work on exponential derivations, and to André and Bertolin's formulation through 1-motives.
 
@@ -664,15 +664,15 @@ The claim, released 12 December, covers the Dedekind zeta function of every numb
 
 In everyday words, abc says that for coprime whole numbers with a + b = c, c can rarely be much larger than the product of the distinct primes dividing abc. The paper also states an explicit form: with N = 1 + ⌈1/ε⌉,
 
-```
+ 
 c  ≤  max{ tow₆(10¹⁵ · N),  rad(abc)^(1+ε) }
-```
+ 
 
 *LaTeX:*
 
-```latex
+ latex
 c\le\max\{\mathrm{tow}_6(10^{15}N),\ \mathrm{rad}(abc)^{1+\varepsilon}\}
-```
+ 
 
 where tow₆ is a tower of six exponentials in base 2 and rad is that product of distinct primes. The constant is explicit but far too large for computation.
 
