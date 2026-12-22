@@ -1,51 +1,55 @@
 import fs from 'fs';
+
 const decode = (s = '') => s
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-  .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  .replace(/&nbsp;/g, ' ').replace(/&apos;/g, "'").replace(/&quot;/g, '"')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-async function fromLink({ link, title, rest }) {
-  const [category, date, image] = rest.split('|').map(s => s.trim());
-  let html = '';
-  try {
-    const res = await fetch(link, { signal: AbortSignal.timeout(10000) });
-    if (res.ok) html = await res.text();
-    else console.warn('가져오기 실패', res.status, link);
-  } catch {
-    console.warn('가져오기 실패', link);
+// <태그>...</태그> 안의 글 (CDATA 포함)
+const pick = (xml, tag) => {
+  const v = xml.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))?.[1].trim() ?? '';
+  const cdata = v.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/);
+  return cdata ? cdata[1] : decode(v);
+};
+
+// HTML에서 글자만 남깁니다
+const plain = html => decode(html
+  .replace(/<(figure|style|script)[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<\/(p|h\d|li|div|blockquote)>|<br\s*\/?>/gi, ' ')
+  .replace(/<[^>]+>/g, ''))
+  .replace(/\s+/g, ' ').trim();
+
+const category = title =>
+  (title.match(/^(Brief|Map|Playlist|History|MyLens|My Lens|Industry|K-Defense|Kitchen|Live|Archive)\s*(\[[\d.]+\]\s*)?:/i)?.[1]
+    || (/KOSPI|Korea Markets/.test(title) ? 'KOSPI' : '글')).replace('My Lens', 'MyLens');
+
+function parse(text) {
+  const posts = new Map(); // 같은 주소는 한 번만
+  const add = p => {
+    const link = p.link.split('?')[0];
+    const old = posts.get(link);
+    if (old?.full) return;
+    posts.set(link, { ...p, link, slug: link, category: category(p.title) });
+  };
+  // 1) 붙여넣은 RSS <item>, 2) 기존의 [제목](주소) 줄
+  const re = /<item>[\s\S]*?<\/item>|^[ \t]*(?:[-*][ \t]+)?\[(.*)\]\([ \t]*(https?:\/\/[^\s]+?\/p\/[^\s]+?)[ \t]*\).*$/gm;
+  for (const m of text.matchAll(re)) {
+    if (m[0].startsWith('<item>')) {
+      const x = m[0], link = pick(x, 'link'), date = new Date(pick(x, 'pubDate'));
+      if (!link) continue;
+      add({
+        full: true, link, title: plain(pick(x, 'title')),
+        subtitle: plain(pick(x, 'description')),
+        excerpt: plain(pick(x, 'content:encoded')).slice(0, 500),
+        date: isNaN(date) ? '' : date.toISOString().slice(0, 10)
+      });
+    } else add({ link: m[2], title: m[1].trim() });
   }
-  const og = key => {
-    const tag = html.match(new RegExp(`<meta[^>]+property="og:${key}"[^>]*>`, 'i'))?.[0];
-    return decode(tag?.match(/content="([^"]*)"/i)?.[1]);
-  };
-  const auto = title.match(/^(Brief|Map|Playlist|History|MyLens|My Lens|Industry|K-Defense|Kitchen|Live|Archive)\s*(\[[\d.]+\]\s*)?:/i)?.[1]
-    || (/KOSPI|Korea Markets/.test(title) ? 'KOSPI' : '글');
-  const name = link.split('?')[0].replace(/\/$/, '').split('/').pop();
-  return {
-    slug: link, link, category: category || auto.replace('My Lens', 'MyLens'),
-    date: date || html.match(/"datePublished":"(\d{4}-\d{2}-\d{2})/)?.[1] || '',
-    title: title || og('title') || name.replace(/-/g, ' '),
-    image: image || og('image'), summary: og('description'), html: ''
-  };
-}
-
-// (제목)[주소] 와 [제목](주소) 를 모두 인식합니다
-function parse(line) {
-  const a = line.match(/^\s*(?:[-*]\s+)?\((.*)\)\s*\[\s*(https?:\/\/[^\]\s]+)\s*\]\s*\|?(.*)$/);
-  const b = line.match(/^\s*(?:[-*]\s+)?\[(.*)\]\(\s*(https?:\/\/[^\s]+?)\s*\)\s*\|?(.*)$/);
-  const m = a || b;
-  return m && { title: m[1].trim(), link: m[2], rest: m[3] };
+  return [...posts.values()];
 }
 
 let cache;
-export function getPosts() {
-  return cache ??= (async () => {
-    const lines = fs.readFileSync('README.md', 'utf8').split(/\r?\n/).map(parse).filter(p => p?.link.includes('/p/'));
-    const posts = [];
-    for (let i = 0; i < lines.length; i += 4) {
-      posts.push(...await Promise.all(lines.slice(i, i + 4).map(fromLink)));
-      await new Promise(r => setTimeout(r, 1000));
-    }
-    return posts;
-  })();
+export async function getPosts() {
+  return cache ??= parse(fs.readFileSync('README.md', 'utf8'));
 }
