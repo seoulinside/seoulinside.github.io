@@ -63,8 +63,11 @@ On the unit circle z(t) = eⁱᵗ, the integral is 0 for f = z, but 2πi for f =
 
 What follows tells the same story from the beginning. Scenes 1–5 of the animation correspond to Sections 1, 2, 3, 5, and 7.
 
-![Figure 1. From adding steps to going around a hole](loop_integral_summary.gif)
 
+<img width="900" height="600" alt="loop_integral_summary" src="https://github.com/user-attachments/assets/6b3851df-e56c-40ad-b828-42ad1a9b4e73" />
+
+
+ 
 ### 1. Sigma Means "Add Everything in Order"
 
 $$\sum_{k=1}^{4}a_k=a_1+a_2+a_3+a_4$$
