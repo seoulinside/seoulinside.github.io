@@ -64,7 +64,7 @@ On the unit circle z(t) = eⁱᵗ, the integral is 0 for f = z, but 2πi for f =
 What follows tells the same story from the beginning. Scenes 1–5 of the animation correspond to Sections 1, 2, 3, 5, and 7.
 
 
-<img width="900" height="600" alt="loop_integral_summary" src="https://github.com/user-attachments/assets/6b3851df-e56c-40ad-b828-42ad1a9b4e73" />
+<img width="900" height="600" alt="loop_integral_summary" src="[https://github.com/user-attachments/assets/6b3851df-e56c-40ad-b828-42ad1a9b4e73](https://substackcdn.com/image/fetch/$s_!4n5y!,w_1272,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F48543cf0-fd24-4052-96c4-d2fdb64fcdbc_900x600.gif)" />
 
 
  
