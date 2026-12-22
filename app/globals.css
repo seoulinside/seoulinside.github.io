@@ -1,0 +1,23 @@
+:root{color-scheme:light dark;--bg:#fff;--ink:#141414;--sub:#666;--line:#ddd}
+@media (prefers-color-scheme:dark){:root{--bg:#141618;--ink:#eee;--sub:#a5a5a5;--line:#383b3e}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7}
+a{color:inherit}
+header{text-align:center;border-bottom:1px solid var(--ink)}
+.logo{display:block;padding:1.5rem;font:700 2.5rem Georgia,serif;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;padding:.75rem;border-top:1px solid var(--line)}
+nav a{text-decoration:none}
+main{max-width:68rem;margin:auto;padding:2rem 1.25rem}
+main>article{max-width:42rem;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:2.5rem 1.5rem}
+.item{text-decoration:none}
+.item:first-child{grid-column:1/-1;text-align:center}
+.item img,.blank{width:100%;aspect-ratio:3/2;object-fit:cover}
+.item:first-child img,.item:first-child .blank{aspect-ratio:21/9}
+.blank{display:grid;place-items:center;background:var(--line);font-size:1.5rem}
+.item span,.item p,time{color:var(--sub);font-size:.9rem}
+.item h2{margin:.25rem 0;font-size:1.2rem;line-height:1.45}
+.item:first-child h2{font-size:2rem}
+.item:hover h2,.item:focus-visible h2{text-decoration:underline}
+.item p{margin:.25rem 0}
+img{max-width:100%}
+pre,table,.katex-display{overflow-x:auto}
