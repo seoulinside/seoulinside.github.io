@@ -3,7 +3,19 @@
 <title>Seoul Inside</title>
 <link>https://seoulinside.github.io/</link>
 <description>Interactive simulations and math &amp; physics pages by B. Sun</description>
-<lastBuildDate>Sun, 20 Dec 2026 12:45:45 +0900</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 22:12:26 +0900</lastBuildDate>
+<item>
+<title>Why Is a Loop Integral Zero? Green's and Cauchy's Theorems</title>
+<link>https://seoulinside.github.io/why_zero_green_cauchy.html</link>
+<guid isPermaLink="true">https://seoulinside.github.io/why_zero_green_cauchy.html</guid>
+<pubDate>Tue, 22 Dec 2026 22:12:26 +0900</pubDate>
+</item>
+<item>
+<title>Why Is a Loop Integral Zero? Green's and Cauchy's Theorems</title>
+<link>https://seoulinside.github.io/why_zero_green_cauchyKR.html</link>
+<guid isPermaLink="true">https://seoulinside.github.io/why_zero_green_cauchyKR.html</guid>
+<pubDate>Tue, 22 Dec 2026 22:12:26 +0900</pubDate>
+</item>
 <item>
 <title>Practice Page</title>
 <link>https://seoulinside.github.io/github-pages.html</link>
@@ -170,18 +182,6 @@
 <title>From Coin Flips to Cities: A Reader's Guide to the Random Walk Series</title>
 <link>https://seoulinside.github.io/random-walk-series-guide.html</link>
 <guid isPermaLink="true">https://seoulinside.github.io/random-walk-series-guide.html</guid>
-<pubDate>Tue, 08 Dec 2026 06:21:26 +0900</pubDate>
-</item>
-<item>
-<title>동전 던지기에서 도시까지: 랜덤워크 시리즈 독자 안내서</title>
-<link>https://seoulinside.github.io/random-walk-series-guide_ko.html</link>
-<guid isPermaLink="true">https://seoulinside.github.io/random-walk-series-guide_ko.html</guid>
-<pubDate>Tue, 08 Dec 2026 06:21:26 +0900</pubDate>
-</item>
-<item>
-<title>One Rotating Point, Eight Posts: A Guide to the e^(it) Series</title>
-<link>https://seoulinside.github.io/rotating-point-series-guide.html</link>
-<guid isPermaLink="true">https://seoulinside.github.io/rotating-point-series-guide.html</guid>
 <pubDate>Tue, 08 Dec 2026 06:21:26 +0900</pubDate>
 </item>
 </channel></rss>
