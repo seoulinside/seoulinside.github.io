@@ -18,9 +18,11 @@ async function fromLink({ link, title, rest }) {
     const tag = html.match(new RegExp(`<meta[^>]+property="og:${key}"[^>]*>`, 'i'))?.[0];
     return decode(tag?.match(/content="([^"]*)"/i)?.[1]);
   };
+  const auto = title.match(/^(Brief|Map|Playlist|History|MyLens|My Lens|Industry|K-Defense|Kitchen|Live|Archive)\s*(\[[\d.]+\]\s*)?:/i)?.[1]
+    || (/KOSPI|Korea Markets/.test(title) ? 'KOSPI' : '글');
   const name = link.split('?')[0].replace(/\/$/, '').split('/').pop();
   return {
-    slug: link, link, category: category || '글',
+    slug: link, link, category: category || auto.replace('My Lens', 'MyLens'),
     date: date || html.match(/"datePublished":"(\d{4}-\d{2}-\d{2})/)?.[1] || '',
     title: title || og('title') || name.replace(/-/g, ' '),
     image: image || og('image'), summary: og('description'), html: ''
@@ -38,8 +40,12 @@ function parse(line) {
 let cache;
 export function getPosts() {
   return cache ??= (async () => {
-    const lines = fs.readFileSync('README.md', 'utf8').split(/\r?\n/).map(parse).filter(Boolean);
-    const posts = await Promise.all(lines.reverse().map(fromLink));
-    return posts.sort((x, y) => y.date.localeCompare(x.date));
+    const lines = fs.readFileSync('README.md', 'utf8').split(/\r?\n/).map(parse).filter(p => p?.link.includes('/p/'));
+    const posts = [];
+    for (let i = 0; i < lines.length; i += 4) {
+      posts.push(...await Promise.all(lines.slice(i, i + 4).map(fromLink)));
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    return posts;
   })();
 }

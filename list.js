@@ -5,7 +5,7 @@ export default function List({ posts }) {
     <div className="grid">
       {posts.map(p => {
         const body = (<>
-          {p.image ? <img src={p.image} alt="" /> : <div className="blank">{p.category}</div>}
+          {p.image ? <img src={p.image} alt="" loading="lazy" /> : <div className="blank">{p.category}</div>}
           <span>{p.category}</span>
           <h2>{p.title}</h2>
           <p>{p.summary}</p>
