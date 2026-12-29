@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagrange Point Simulator</title>
+<meta name="claude:search" content="A simulator of Lagrange points and the three-body problem. Change the mass ratios and watch in a rotating frame whether a body placed at L1 to L5 stays there. Orbits are traced on a dark space canvas, and the Coriolis force can be switched off.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#eef1f6;--fg:#16203a;--mut:#56607a;--line:#c5ccdb;--acc:#2f5bd0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1530;--fg:#e6eaf5;--mut:#9aa5c2;--line:#2c365c;--acc:#8fb0ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1530;--fg:#e6eaf5;--mut:#9aa5c2;--line:#2c365c;--acc:#8fb0ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 290px}
+h1{grid-column:1/-1;margin:0;font-size:22px}
+canvas{width:100%;aspect-ratio:1;background:#080d22;border-radius:6px}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+button,select{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 10px}
+option{background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+label{display:block;margin-bottom:10px}input[type=range]{width:100%;accent-color:var(--acc)}
+small{color:var(--mut)}#state{font-weight:700;color:var(--acc)}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>When do Lagrange points hold?</h1>
+<div><div class="row"><button id="rot" aria-pressed="true">Rotating view</button><button id="out" aria-pressed="false">Outside view</button></div><canvas id="c" width="800" height="800" aria-label="Trajectories of the bodies"></canvas>
+<small><span id="cap"></span> Blue is the first body, green the second, yellow the third. Dot sizes are not to scale.</small></div>
+<div>
+<div class="row" id="presets"></div>
+<label>Second mass / first: <b id="v2"></b><input id="m2" type="range" min="-6" max="0" step="0.001"></label>
+<label>Third mass / first: <b id="v3"></b><input id="m3" type="range" min="-7" max="0" step="0.01"></label>
+<label>Where to put the third body <select id="pt"><option>L4</option><option>L5</option><option>L1</option><option>L2</option><option>L3</option></select></label>
+<label>Initial offset: <b id="vd"></b><input id="d" type="range" min="0" max="0.05" step="0.0001"></label>
+<label>Speed<input id="sp" type="range" min="5" max="400" value="60"></label>
+<label><input type="checkbox" id="cor" checked> Coriolis force <small>(when off, the third mass is treated as 0)</small></label>
+<p><small>The smaller the mass ratio, the narrower the stable region, so a large offset can escape even when the condition is met.</small></p>
+<div class="row"><button id="play">Pause</button><button id="reset">Restart</button></div>
+<div>Orbits: <b id="t">0</b>. <span id="state"></span></div>
+<small>Farthest distance from the point: <b id="far"></b> (distance between the two large bodies = 1)</small>
+<p><small id="info"></small></p>
+</div></main>
+<script>
+const $=i=>document.getElementById(i),ctx=$('c').getContext('2d');
+const P=[['Sun–Earth L4',3e-6,0,'L4',.0001],['Two Earths',3e-6,3e-6,'L4',.0001],['Three equal masses',1,1,'L4',.01],['Start at L1',.001,0,'L1',.003],['Inside the limit',.03,0,'L4',.002],['Outside the limit',.07,0,'L4',.002]];
+let q2,q3,s,t,trail,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,end='',n=0,far=0,ext=1,K=260,all=false;
+function lag(p,mu){if(p==='L4'||p==='L5')return[.5-mu,(p==='L4'?1:-1)*Math.sqrt(3)/2];
+ let [a,b]=p==='L1'?[-mu+1e-6,1-mu-1e-6]:p==='L2'?[1-mu+1e-6,2]:[-2,-mu-1e-6];
+ const f=x=>x-(1-mu)*(x+mu)/Math.abs(x+mu)**3-mu*(x-1+mu)/Math.abs(x-1+mu)**3;
+ for(let i=0;i<80;i++){const c=(a+b)/2;f(c)>0?b=c:a=c}return[(a+b)/2,0]}
+function fmt(r){return r===0?'0':r<.001?r.toExponential(1):r.toFixed(3)}
+function reset(){
+ q2=10**+$('m2').value;const v=+$('m3').value;q3=v<=-7?0:10**v;
+ const cor=$('cor').checked,m1=1/(1+q2),m2=q2/(1+q2),m3=cor?q3*m1:0,mu=m2,p=$('pt').value;
+ let [x,y]=lag(p,mu);const d=+$('d').value;
+ if(p==='L4'||p==='L5'){const r=Math.hypot(x,y);x*=1+d/r;y*=1+d/r}else x+=d;
+ const M=1+m3,w=Math.sqrt(M),pos=[[-mu,0],[1-mu,0],[x,y]],m=[m1,m2,m3];
+ const cx=m.reduce((a,v,i)=>a+v*pos[i][0],0)/M,cy=m3*y/M;
+ s={m,cor,w,p:pos.map(([a,b])=>[a-cx,b-cy])};
+ s.v=s.p.map(([a,b])=>[-w*b,w*a]);
+ if(!cor){s.r=[x,y];s.u=[0,0];s.mu=mu}
+ t=0;trail=[];end='';n=0;far=0;ext=1;
+ $('v2').textContent=fmt(q2);$('v3').textContent=fmt(q3);$('vd').textContent=d.toFixed(4);
+ const k=(q2+q3+q2*q3)/(1+q2+q3)**2;
+ $('info').textContent=!cor?'With the Coriolis force off, L1–L5 are all unstable. The mass condition does not apply.':(p==='L4'||p==='L5')?`Triangle stability value ${k.toPrecision(2)} (${k<1/27?'below 1/27 ≈ 0.037: stable':'above 1/27 ≈ 0.037: unstable'})`:'L1–L3 are unstable. A heavy third body shifts the balance position itself, so it leaves even sooner.';
+ draw()}
+function acc(p){const a=p.map(()=>[0,0]);for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===j||!s.m[j])continue;const x=p[j][0]-p[i][0],y=p[j][1]-p[i][1],r=Math.hypot(x,y),f=s.m[j]/r**3;a[i][0]+=f*x;a[i][1]+=f*y}return a}
+// Use smaller time steps during close approaches
+function near(){const mu=s.mu,b=s.cor?s.p:[[-mu,0],[1-mu,0],s.r],m=s.cor?s.m:[1-mu,mu,0];let dt=1,r=9;
+ for(const [i,j] of [[0,1],[0,2],[1,2]]){const d=Math.hypot(b[i][0]-b[j][0],b[i][1]-b[j][1]),M=m[i]+m[j];
+  if(M){r=Math.min(r,d);dt=Math.min(dt,.03*Math.sqrt(d**3/M))}}return[Math.max(dt,1e-6),r]}
+function step(h){let left=h;
+ while(left>1e-12){const [dt,r]=near();if(r<.003){end='Stopped: near collision.';break}const k=Math.min(left,dt);move(k);left-=k}
+ t+=h-left}
+function move(h){
+ if(!s.cor){const [x,y]=s.r,mu=s.mu,r1=Math.hypot(x+mu,y)**3,r2=Math.hypot(x-1+mu,y)**3;
+  s.u[0]+=h*(x-(1-mu)*(x+mu)/r1-mu*(x-1+mu)/r2);s.u[1]+=h*(y-(1-mu)*y/r1-mu*y/r2);
+  s.r=[x+h*s.u[0],y+h*s.u[1]]}
+ let a=acc(s.p);s.v.forEach((v,i)=>{v[0]+=a[i][0]*h/2;v[1]+=a[i][1]*h/2;s.p[i][0]+=v[0]*h;s.p[i][1]+=v[1]*h});
+ a=acc(s.p);s.v.forEach((v,i)=>{v[0]+=a[i][0]*h/2;v[1]+=a[i][1]*h/2})}
+function view(){const [a,b]=s.p,g=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(g),n=Math.sin(g);
+ const W=s.m[0]+s.m[1],ox=(s.m[0]*a[0]+s.m[1]*b[0])/W,oy=(s.m[0]*a[1]+s.m[1]*b[1])/W;
+ const out=s.p.map(([x,y])=>[(x-ox)*c+(y-oy)*n,-(x-ox)*n+(y-oy)*c]);
+ if(!s.cor)out[2]=[...s.r];return out}
+// Convert rotating-frame coordinates to outside-view coordinates
+function world(v){const [a,b]=s.p,g=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(g),n=Math.sin(g),
+ W=s.m[0]+s.m[1],ox=(s.m[0]*a[0]+s.m[1]*b[0])/W,oy=(s.m[0]*a[1]+s.m[1]*b[1])/W;
+ return v.map(([x,y])=>[x*c-y*n+ox,x*n+y*c+oy])}
+function line(pts,col){ctx.strokeStyle=col;ctx.beginPath();pts.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](400+p[0]*K,400-p[1]*K));ctx.stroke()}
+function dot(p,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(400+p[0]*K,400-p[1]*K,r,0,7);ctx.fill()}
+function draw(){const v=view(),shown=all?world(v):v;
+ // Zoom out if a body is about to leave the canvas
+ ext=Math.max(ext,...shown.flat().map(Math.abs));K=Math.min(260,375/ext);ctx.clearRect(0,0,800,800);
+ if(!all){ctx.strokeStyle='#33406e';ctx.beginPath();ctx.arc(400+v[0][0]*K,400,K,0,7);ctx.stroke()}
+ const mu=q2/(1+q2);ctx.font='20px system-ui';
+ for(const n of ['L1','L2','L3','L4','L5']){const p=lag(n,mu),l=all?world([p])[0]:p;dot(l,'#8791b5',3);ctx.fillText(n,408+l[0]*K,392-l[1]*K)}
+ if(all){const tail=trail.slice(-350);['#6f9bff','#62d6a4','#ffd45e'].forEach((col,i)=>line(tail.map(p=>p[i+1]),col))}
+ else line(trail.map(p=>p[0]),'#ffd45e');
+ dot(shown[0],'#6f9bff',18);dot(shown[1],'#62d6a4',8+8*Math.min(1,q2));dot(shown[2],'#ffd45e',7);
+ $('t').textContent=(t*s.w/(2*Math.PI)).toFixed(1);
+ const l=lag($('pt').value,mu),dist=Math.hypot(v[2][0]-l[0],v[2][1]-l[1]);
+ far=Math.max(far,dist);
+ $('state').textContent=end||(dist<($('pt').value>'L3'?.25:.05)?'Still near the point.':'It has left the point.');
+ $('far').textContent=far.toFixed(3);$('play').textContent=end?'Replay':run?'Pause':'Start'}
+function tick(){if(run&&!end){for(let i=0;i<(all?Math.ceil($('sp').value/4):+$('sp').value)&&!end;i++){step(.002);
+  const v=view();if(++n%10===0){trail.push([v[2],...world(v)]);if(trail.length>4000)trail.shift()}
+  if(!end&&v.some(p=>Math.hypot(...p)>4))end='Stopped: flung far away.'}draw()}requestAnimationFrame(tick)}
+function load([,a,b,p,d]){$('m2').value=Math.log10(a);$('m3').value=b?Math.log10(b):-7;$('pt').value=p;$('d').value=d;$('cor').checked=true;reset()}
+P.forEach(x=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>load(x);$('presets').append(b)});
+['m2','m3','pt','d','cor'].forEach(i=>$(i).oninput=reset);
+$('reset').onclick=reset;
+$('play').onclick=()=>{if(end){run=true;reset()}else{run=!run;draw()}};
+function mode(a){all=a;ext=1;$('rot').setAttribute('aria-pressed',!a);$('out').setAttribute('aria-pressed',a);
+ $('cap').textContent=a?'Seen from outside, all three bodies move. Tails show their recent paths.':'The view rotates so the two large bodies appear still.';draw()}
+$('rot').onclick=()=>mode(false);$('out').onclick=()=>mode(true);
+load(P[0]);mode(false);tick();
+</script></body></html>
