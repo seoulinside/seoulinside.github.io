@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Orbit Swap of Janus and Epimetheus</title>
+<meta name="claude:search" content="A simulator showing how Saturn’s moons Janus and Epimetheus swap orbits about every four years. Move through dates to watch the horseshoe orbit, and change the mass and orbital separation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: title, rotating-frame view, controls, radius-vs-time chart, experiment, method */
+:root{--bg:#f3f4f7;--fg:#171b26;--mut:#5b6275;--card:#fff;--line:#d6d9e2;--j:#b86a00;--e:#1668b0;--sat:#cbb98f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1017;--fg:#e8eaf0;--mut:#9aa1b4;--card:#151a25;--line:#2a3142;--j:#ffb04a;--e:#62b4ff;--sat:#8f7f58;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1017;--fg:#e8eaf0;--mut:#9aa1b4;--card:#151a25;--line:#2a3142;--j:#ffb04a;--e:#62b4ff;--sat:#8f7f58;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:760px;margin:0 auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.6rem;line-height:1.3;margin:0 0 4px}h2{font-size:1.05rem;margin:28px 0 8px}p{margin:6px 0}
+.m{color:var(--mut);font-size:.88rem}canvas{width:100%;display:block;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0}
+input[type=range]{flex:1;min-width:140px}button{font:inherit;padding:4px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+b.j{color:var(--j)}b.e{color:var(--e)}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<h1>The Orbit Swap of Janus and Epimetheus</h1>
+<p><b class="j">● Janus</b> &nbsp;<b class="e">● Epimetheus</b></p>
+<h2>The swap up close: force and velocity</h2>
+<p class="m">This is a model calculation of the swap around January 2026, not an observed record. The moons orbit toward the right, and Saturn is below. The black (or white) arrows show the acceleration caused by the other moon’s pull (the two pull on each other with equal force, so the lighter Epimetheus responds more). The colored arrows show how fast each moon is moving ahead of (right) or falling behind (left) the average. Arrow lengths, heights, and the spacing between the moons are adjusted for clarity.</p>
+<canvas id="zoom" style="aspect-ratio:4/3"></canvas>
+<div class="row"><button id="zplay">Pause</button><input id="zday" type="range" min="-150" max="150" step="1" value="-150" aria-label="Date around the swap"><output id="zlab"></output></div>
+<p id="zsay" aria-live="polite"></p>
+<h2>Two moons circling Saturn</h2>
+<p class="m">The colored circles are each moon’s current orbit, with the height difference greatly exaggerated. The moons actually complete about 2,100 orbits between swaps; this is reduced to about 7 to make it easier to follow.</p>
+<canvas id="spin" style="aspect-ratio:1"></canvas>
+<div class="row"><button id="splay">Pause</button><button id="sjump">Start just before a swap</button><span id="ssay" aria-live="polite"></span></div>
+<h2>The whole orbit: a horseshoe shape</h2>
+<p class="m">This view rotates along with the two moons. The orbital radii differ by only about 47 km in the model (about 48 km in observational studies), so the difference is greatly exaggerated. Moon sizes are not to scale.</p>
+<p>The straight-line distance between the moons is <b>about 14,000 km at its closest</b> (central angle about 5°) and <b>about 303,000 km at its farthest</b> (opposite sides of Saturn, 180°). What changes is the distance from Saturn (altitude), and neither moon overtakes the other. These distances come from this model; the known minimum distance is about 15,000 km.</p>
+<div class="row"><button id="near">Closest approach</button><button id="far">Farthest point</button></div>
+<canvas id="orb" style="aspect-ratio:1"></canvas>
+<div class="row"><button id="play">Pause</button><input id="day" type="range" aria-label="Date"><output id="date"></output></div>
+<div class="row"><span id="info">Calculating…</span></div>
+<h2>Change in orbital radius</h2>
+<canvas id="chart" style="aspect-ratio:2"></canvas>
+<p class="m">The vertical axis is the distance (km) from the mean radius of 151,451.6 km.</p>
+<h2>Change the conditions</h2>
+<div class="row"><label for="mass">Epimetheus mass</label><input id="mass" type="range" min="0.2" max="3.6" step="0.1" value="1"><output id="massv"></output></div>
+<div class="row"><label for="sep">Orbital separation</label><input id="sep" type="range" min="25" max="80" step="0.1" value="47.1"><output id="sepv"></output></div>
+<div class="row"><button id="reset">Reset to actual values</button><span id="res" class="m"></span></div>
+<h2>Method and limitations</h2>
+<p class="m">The planar three-body problem of Saturn and the two moons is solved with a fourth-order symplectic integrator (600-second steps), including Saturn’s oblateness (J2, J4). The moons’ GM values are 0.12660 and 0.03513 km³/s². The 47.1 km orbital separation was tuned to give a swap about every four years, and the dates are anchored to the swap of January 21, 2006. Eccentricity, inclination, other moons, and the rings are left out. This is not an observational ephemeris, so dates after 2014 are extrapolations of the model.</p>
+</main>
+<script>
+// units: km, s. GM in km^3/s^2
+const GMS=37931207.7, J2=0.016291, J4=-0.000936, RS=60330;
+const GMJ=0.12660, ABAR=151451.6; let GME=0.03513, SEP=-47.1;
+const fJ=r=>1+1.5*J2*(RS/r)**2-1.875*J4*(RS/r)**4;
+function guide(h){let r=h*h/GMS;for(let i=0;i<6;i++)r=h*h/(GMS*fJ(r));return r;}
+function simulate(years,theta0,dt){
+  const aJ=ABAR-SEP*GME/(GMJ+GME), aE=ABAR+SEP*GMJ/(GMJ+GME);
+  const s=new Float64Array(12); // x,y for S,J,E then vx,vy
+  const put=(i,a,th)=>{const v=Math.sqrt(GMS*fJ(a)/a);s[2*i]=a*Math.cos(th);s[2*i+1]=a*Math.sin(th);s[6+2*i]=-v*Math.sin(th);s[7+2*i]=v*Math.cos(th);};
+  put(1,aJ,0);put(2,aE,theta0);
+  const acc=new Float64Array(6);
+  function force(){
+    acc.fill(0);
+    for(let i=1;i<3;i++){
+      const dx=s[2*i]-s[0],dy=s[2*i+1]-s[1],r2=dx*dx+dy*dy,r=Math.sqrt(r2);
+      const k=fJ(r)/(r2*r), gm=i==1?GMJ:GME;
+      acc[2*i]-=GMS*k*dx;acc[2*i+1]-=GMS*k*dy;acc[0]+=gm*k*dx;acc[1]+=gm*k*dy;
+    }
+    const dx=s[4]-s[2],dy=s[5]-s[3],r2=dx*dx+dy*dy,k=1/(r2*Math.sqrt(r2));
+    acc[2]+=GME*k*dx;acc[3]+=GME*k*dy;acc[4]-=GMJ*k*dx;acc[5]-=GMJ*k*dy;
+  }
+  const w1=1/(2-Math.cbrt(2)),w0=1-2*w1,C=[w1/2,(w0+w1)/2,(w0+w1)/2,w1/2],D=[w1,w0,w1];
+  const N=Math.round(years*365.25*86400/dt), every=Math.round(86400/dt), out=[];
+  for(let n=0;n<=N;n++){
+    if(n%every==0){
+      const o={t:n*dt/86400};
+      for(const [i,key] of [[1,'J'],[2,'E']]){
+        const x=s[2*i]-s[0],y=s[2*i+1]-s[1],vx=s[6+2*i]-s[6],vy=s[7+2*i]-s[7];
+        o['a'+key]=guide(x*vy-y*vx);o['th'+key]=Math.atan2(y,x);
+      }
+      o.dist=Math.hypot(s[4]-s[2],s[5]-s[3]);
+      let p=o.thE-o.thJ;o.phi=((p%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+      out.push(o);
+    }
+    for(let k=0;k<4;k++){
+      for(let j=0;j<6;j++)s[j]+=C[k]*dt*s[6+j];
+      if(k<3){force();for(let j=0;j<6;j++)s[6+j]+=D[k]*dt*acc[j];}
+    }
+  }
+  return out;
+}
+function swaps(out){const r=[];for(let i=1;i<out.length;i++){const a=out[i-1].aE-out[i-1].aJ,b=out[i].aE-out[i].aJ;if(a*b<0)r.push(out[i].t);}return r;}
+const $=id=>document.getElementById(id), D0=Date.UTC(2006,0,21);
+let out,sw,t0,cur,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const iso=t=>new Date(D0+(t-t0)*864e5).toISOString().slice(0,10);
+function run(){
+  const f=+$('mass').value; GME=0.03513*f; SEP=-+$('sep').value;
+  $('massv').textContent='×'+f.toFixed(1); $('sepv').textContent=(+$('sep').value).toFixed(1)+' km';
+  const keep=out?cur:null;
+  out=simulate(30,Math.PI,600); sw=swaps(out);
+  if(t0===undefined){t0=sw[0];cur=Math.round(t0+(Date.UTC(2026,11,30)-D0)/864e5);}else cur=keep;
+  $('day').max=out.length-1;
+  const md=Math.min(...out.map(o=>o.dist));
+  $('res').textContent=md<150?'Under these conditions the moons collide. The path after that is meaningless.':
+    (sw.length>1?'Swap interval '+((sw[sw.length-1]-sw[0])/(sw.length-1)/365.25).toFixed(2)+' years, ':'Fewer than 2 swaps in 30 years, ')+'closest distance '+Math.round(md).toLocaleString('en-US')+' km';
+}
+function setup(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r);}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h];}
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function pos(o,key,w){
+  const mu=GME/(GMJ+GME), th=key=='J'?-mu*(o.phi-Math.PI):(1-mu)*(o.phi-Math.PI)+Math.PI;
+  const r=w*.34+(o['a'+key]-ABAR)*w*.0013, a=th-Math.PI/2;
+  return[w/2+r*Math.cos(a),w/2+r*Math.sin(a)];
+}
+const man=d=>Math.round(d).toLocaleString('en-US');
+function jump(far){
+  let best=null,i0=Math.floor(cur);
+  for(let n=Math.max(0,i0-1500);n<Math.min(out.length,i0+1500);n++)if(!best||(far?out[n].dist>out[best].dist:out[n].dist<out[best].dist))best=n;
+  cur=best;playing=false;label();
+}
+function draw(){
+  const i=Math.floor(cur),o=out[i];
+  let[g,w]=setup($('orb'));
+  g.fillStyle=col('--sat');g.beginPath();g.arc(w/2,w/2,w*.13,0,7);g.fill();
+  g.strokeStyle=col('--line');g.setLineDash([4,5]);g.beginPath();g.arc(w/2,w/2,w*.34,0,7);g.stroke();g.setLineDash([]);
+  g.strokeStyle=col('--fg');g.lineWidth=1;g.setLineDash([2,4]);g.beginPath();g.moveTo(...pos(o,'J',w));g.lineTo(...pos(o,'E',w));g.stroke();g.setLineDash([]);
+  g.fillStyle=col('--fg');g.textAlign='center';g.font='bold '+Math.max(13,w*.028)+'px system-ui';g.fillText(man(o.dist)+' km',w/2,w/2-4);
+  g.font=Math.max(11,w*.022)+'px system-ui';g.fillText('Central angle '+(Math.min(o.phi,2*Math.PI-o.phi)*180/Math.PI).toFixed(1)+'°',w/2,w/2+18);g.textAlign='left';
+  for(const[k,c,s]of[['J','--j',w*.012],['E','--e',w*.008]]){
+    g.strokeStyle=col(c);g.lineWidth=1.5;g.beginPath();
+    for(let n=Math.max(0,i-2900);n<=i;n+=2){const p=pos(out[n],k,w);n===Math.max(0,i-2900)?g.moveTo(...p):g.lineTo(...p);}
+    g.stroke();g.fillStyle=col(c);g.beginPath();g.arc(...pos(o,k,w),s,0,7);g.fill();
+  }
+  let h;[g,w,h]=setup($('chart'));
+  const N=out.length-1,X=n=>36+(w-44)*n/N,Y=v=>h/2-6-v*(h/2-20)/100;
+  g.font='11px system-ui';g.fillStyle=col('--mut');g.strokeStyle=col('--line');g.lineWidth=1;
+  for(const v of[-80,-40,0,40,80]){g.beginPath();g.moveTo(36,Y(v));g.lineTo(w-8,Y(v));g.stroke();g.fillText(v,6,Y(v)+4);}
+  for(let y=2010;y<=2030;y+=5){const n=t0+(Date.UTC(y,0,1)-D0)/864e5;g.fillText(y,X(n)-12,h-6);}
+  g.save();g.beginPath();g.rect(36,0,w-44,h-18);g.clip();g.lineWidth=2;
+  for(const[k,c]of[['J','--j'],['E','--e']]){g.strokeStyle=col(c);g.beginPath();for(let n=0;n<=N;n+=4){const x=X(n),y=Y(out[n]['a'+k]-ABAR);n?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+  g.strokeStyle=col('--fg');g.lineWidth=1;g.beginPath();g.moveTo(X(i),0);g.lineTo(X(i),h);g.stroke();g.restore();
+  $('day').value=i;$('date').textContent=iso(i);
+  $('info').textContent='Outer orbit: '+(o.aJ>o.aE?'Janus':'Epimetheus')+' · Distance between moons '+Math.round(o.dist).toLocaleString('en-US')+' km';
+}
+let zd=-150,zplay=playing;
+function arrow(g,x,y,len,color,width){
+  if(Math.abs(len)<3)return;const d=Math.sign(len),h=Math.min(8,Math.abs(len));
+  g.strokeStyle=g.fillStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(x+len-d*h,y);g.stroke();
+  g.beginPath();g.moveTo(x+len,y);g.lineTo(x+len-d*h,y-h*.7);g.lineTo(x+len-d*h,y+h*.7);g.fill();
+}
+let sd=null,rev=0,splay=playing;
+function swapNow(){return sw.reduce((a,t)=>Math.abs(t-(t0+7285))<Math.abs(a-(t0+7285))?t:a,sw[0]);}
+function drawSpin(){
+  if(sd===null)sd=swapNow()-200;
+  const o=out[Math.floor(sd)],[g,w]=setup($('spin')),c=w/2;
+  g.fillStyle=col('--sat');g.beginPath();g.arc(c,c,w*.14,0,7);g.fill();
+  g.fillStyle=col('--fg');g.textAlign='center';g.font='13px system-ui';g.fillText('Saturn',c,c+4);
+  for(const[k,name,cl,size]of[['J','Janus','--j',w*.018],['E','Epimetheus','--e',w*.012]]){
+    const p=pos(o,k,w),a=Math.atan2(p[1]-c,p[0]-c)+rev,r=w*.33+(o['a'+k]-ABAR)*w*.0016;
+    g.strokeStyle=g.fillStyle=col(cl);g.lineWidth=1.5;g.beginPath();g.arc(c,c,r,0,7);g.stroke();
+    const x=c+r*Math.cos(a),y=c+r*Math.sin(a);g.beginPath();g.arc(x,y,size,0,7);g.fill();
+    g.font='12px system-ui';g.fillText(name,Math.max(40,Math.min(w-40,x)),k=='J'?y-size-5:y+size+14);
+  }
+  g.textAlign='left';
+  const d=Math.abs(o.aJ-o.aE);
+  $('ssay').textContent=iso(Math.floor(sd))+' · '+(d<25?'Changing altitude now':'Inner (faster): '+(o.aJ<o.aE?'Janus':'Epimetheus'));
+}
+$('splay').onclick=()=>{splay=!splay;$('splay').textContent=splay?'Pause':'Play';};
+$('sjump').onclick=()=>{sd=swapNow()-200;splay=true;$('splay').textContent='Pause';};
+function drawZoom(){
+  const s0=sw.reduce((a,t)=>Math.abs(t-(t0+7285))<Math.abs(a-(t0+7285))?t:a,sw[0]);
+  const i=Math.max(0,Math.min(out.length-1,Math.round(s0+zd))),o=out[i];
+  const[g,w,h]=setup($('zoom')),mu=GME/(GMJ+GME);
+  const dl=o.phi>Math.PI?o.phi-2*Math.PI:o.phi;
+  const nb=Math.sqrt(GMS*fJ(ABAR)/ABAR**3);
+  g.font='12px system-ui';
+  g.strokeStyle=col('--line');g.setLineDash([4,5]);g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.setLineDash([]);
+  g.fillStyle=col('--mut');g.fillText('Outer (slower)',8,16);g.fillText('Inner (faster) · Saturn below',8,h-8);g.fillText('Orbit direction →',w-110,16);
+  for(const[k,name,c,x0,gm,dir,r]of[['J','Janus','--j',-mu*dl,GME,Math.sign(dl),11],['E','Epimetheus','--e',(1-mu)*dl,GMJ,-Math.sign(dl),8]]){
+    const x=w/2+(k=='J'?-1:1)*(Math.sign(dl)||1)*w*.16+x0*w*.35,y=h/2-(o['a'+k]-ABAR)*h*.0042;
+    const pull=dir*gm/(o.dist*o.dist), v0=-1.5*nb*(o['a'+k]-ABAR)*1000, v=Math.abs(v0)<.05?0:v0;
+    g.fillStyle=col(c);g.beginPath();g.arc(x,y,r,0,7);g.fill();g.textAlign='center';g.fillText(name,x,y-34);
+    arrow(g,x,y-20,pull/(GMJ/13800**2)*w*.16,col('--fg'),2);
+    arrow(g,x,y+22,v*w*.014,col(c),4);
+    g.fillStyle=col(c);g.fillText((v>=0?'+':'')+v.toFixed(1)+' m/s',x,y+42);g.textAlign='left';
+  }
+  $('zday').value=Math.round(zd);$('zlab').textContent=iso(i);
+  $('zsay').textContent=zd<-40?'Approach: the faster inner moon catches up from behind.':
+    zd<=40?'Swap: the trailing moon is pulled forward, rises outward, and slows; the leading moon is pulled back, drops, and speeds up.':
+    'Separation: the new inner moon is faster and pulls ahead.';
+}
+$('zplay').onclick=()=>{zplay=!zplay;$('zplay').textContent=zplay?'Pause':'Play';};
+$('zday').oninput=e=>{zd=+e.target.value;zplay=false;$('zplay').textContent='Play';};
+let last;
+function loop(ts){const dt=last===undefined?0:Math.min(ts-last,100);if(playing)cur=(cur+dt*.12)%(out.length-1);if(splay&&sd!==null){sd=(sd+dt*.04)%(out.length-1);rev+=dt*.00125;}if(zplay){zd+=dt*.025;if(zd>150)zd=-150;}last=ts;draw();drawZoom();drawSpin();requestAnimationFrame(loop);}
+function label(){$('play').textContent=playing?'Pause':'Play';}
+$('play').onclick=()=>{playing=!playing;label();};
+$('near').onclick=()=>jump(false);$('far').onclick=()=>jump(true);
+$('day').oninput=e=>{cur=+e.target.value;playing=false;label();};
+$('mass').onchange=$('sep').onchange=run;
+$('reset').onclick=()=>{$('mass').value=1;$('sep').value=47.1;run();};
+setTimeout(()=>{run();label();$('splay').textContent=splay?'Pause':'Play';$('zplay').textContent=zplay?'Pause':'Play';requestAnimationFrame(loop);},30);
+</script>
+
+</body></html>
