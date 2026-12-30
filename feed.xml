@@ -3,7 +3,19 @@
 <title>Seoul Inside</title>
 <link>https://seoulinside.github.io/</link>
 <description>Interactive simulations and math &amp; physics pages by B. Sun</description>
-<lastBuildDate>Wed, 30 Dec 2026 01:18:31 +0900</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 19:31:02 +0900</lastBuildDate>
+<item>
+<title>The Orbit Swap of Janus and Epimetheus</title>
+<link>https://seoulinside.github.io/janus_epimetheus_orbit_swap.html</link>
+<guid isPermaLink="true">https://seoulinside.github.io/janus_epimetheus_orbit_swap.html</guid>
+<pubDate>Wed, 30 Dec 2026 19:31:02 +0900</pubDate>
+</item>
+<item>
+<title>야누스와 에피메테우스의 궤도 교환</title>
+<link>https://seoulinside.github.io/janus_epimetheus_orbit_swap_kr.html</link>
+<guid isPermaLink="true">https://seoulinside.github.io/janus_epimetheus_orbit_swap_kr.html</guid>
+<pubDate>Wed, 30 Dec 2026 19:31:02 +0900</pubDate>
+</item>
 <item>
 <title>Lagrange Point Simulator</title>
 <link>https://seoulinside.github.io/lagrange_point_simulator.html</link>
@@ -171,17 +183,5 @@
 <link>https://seoulinside.github.io/us_rate_hike_dec2026_substack_kr.html</link>
 <guid isPermaLink="true">https://seoulinside.github.io/us_rate_hike_dec2026_substack_kr.html</guid>
 <pubDate>Thu, 10 Dec 2026 06:47:33 +0900</pubDate>
-</item>
-<item>
-<title>From Equals to Functions, Through Recurrences, to Chaos</title>
-<link>https://seoulinside.github.io/From%20Equals%20to%20Functions%2C%20Through%20Recurrences%2C%20to%20Chaos.html</link>
-<guid isPermaLink="true">https://seoulinside.github.io/From%20Equals%20to%20Functions%2C%20Through%20Recurrences%2C%20to%20Chaos.html</guid>
-<pubDate>Wed, 09 Dec 2026 13:45:48 +0900</pubDate>
-</item>
-<item>
-<title>From Equals to Functions, Through Recurrences, to ChaosKR</title>
-<link>https://seoulinside.github.io/From%20Equals%20to%20Functions%2C%20Through%20Recurrences%2C%20to%20ChaosKR.html</link>
-<guid isPermaLink="true">https://seoulinside.github.io/From%20Equals%20to%20Functions%2C%20Through%20Recurrences%2C%20to%20ChaosKR.html</guid>
-<pubDate>Wed, 09 Dec 2026 13:45:48 +0900</pubDate>
 </item>
 </channel></rss>
