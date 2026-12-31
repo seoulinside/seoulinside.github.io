@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한 번의 분사: 궤도 실험과 탈출 게임</title>
+<meta name="claude:search" content="위성을 한 번 분사해 타원, 포물선, 쌍곡선 궤도를 만들어 보고, 분사 타이밍 게임으로 오베르트 효과를 체험하는 한글 시뮬레이터입니다.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2f6;--ink:#14213d;--sub:#52617a;--line:#c3ccd9;--sky:#10203f;--orbit:#ffd166;--earth:#3a86c8;--sat:#ff6b57}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--ink:#e8edf6;--sub:#9fadc6;--line:#2c3a56;--sky:#070d1b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1626;--ink:#e8edf6;--sub:#9fadc6;--line:#2c3a56;--sky:#070d1b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:20px 16px}
+h1{font-size:1.7rem;margin:0 0 4px}
+p{margin:4px 0 12px;color:var(--sub)}
+canvas{display:block;width:100%;background:var(--sky);border-radius:6px}
+label{display:block;margin-top:14px}
+input{width:100%;accent-color:var(--sat)}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;padding:6px 12px;margin:8px 6px 0 0;cursor:pointer}
+#msg{font-size:1.15rem;margin:16px 0 8px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;align-content:start}
+dt{color:var(--sub)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+h2{font-size:1.4rem;margin:0 0 4px}
+[hidden]{display:none!important}
+nav{display:flex;gap:8px;margin:14px 0 20px;border-bottom:1px solid var(--line)}
+nav button{margin:0;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px}
+nav button[aria-selected=true]{border-bottom-color:var(--sat);font-weight:700}
+#game,#free{max-width:720px;margin:auto}
+fieldset{border:0;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:6px}
+fieldset label{margin:0;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+fieldset label:has(:checked){border-color:var(--sat);box-shadow:inset 0 0 0 1px var(--sat)}
+fieldset input{width:auto;margin:0 4px 0 0}
+.big:disabled{opacity:.45;cursor:default}
+#flive{font-variant-numeric:tabular-nums}
+#gb,.big{font-weight:700;padding:14px;border:0;border-radius:6px;width:100%;margin:12px 0 0;background:var(--sat);color:#14213d}
+#live{font-variant-numeric:tabular-nums;margin-top:10px}
+#out{color:var(--ink);font-size:1.1rem}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<h1>한 번의 분사</h1>
+<p>원궤도에서 직접 분사해 보고, 값을 바꿔 가며 실험한 뒤, 탈출 타이밍에 도전해 보세요.</p>
+<nav role="tablist">
+<button role="tab" id="t-live" aria-controls="free" aria-selected="true">1. 직접 분사</button>
+<button role="tab" id="t-sim" aria-controls="sim" aria-selected="false">2. 궤도 실험</button>
+<button role="tab" id="t-game" aria-controls="game" aria-selected="false">3. 탈출 게임</button>
+</nav>
+<section id="free" role="tabpanel" aria-labelledby="t-live">
+<h2>돌고 있는 위성에 분사하기</h2>
+<p>위성은 고도 400 km 원궤도를 돌고 있습니다. 방향과 세기를 정하고 원하는 순간에 분사하세요. 여러 번 분사할 수 있고, 지난 궤도는 흐린 선으로 남습니다. 방향을 고르지 않으면 진행 방향입니다.</p>
+<canvas id="fc" aria-label="원궤도를 도는 위성"></canvas>
+<fieldset><legend>분사 방향</legend>
+<label><input type="radio" name="dir" value="1,0" checked> 진행 방향</label>
+<label><input type="radio" name="dir" value="-1,0"> 반대 방향</label>
+<label><input type="radio" name="dir" value="0,1"> 중력 반대 방향</label>
+<label><input type="radio" name="dir" value="0,-1"> 중력 방향</label>
+</fieldset>
+<label>분사 세기: <b id="fvv"></b><input id="fv" type="range" min="0.1" max="3.5" step="0.1" value="0.8"></label>
+<button id="fb" class="big">분사 (스페이스 바)</button>
+<button id="fr">처음 원궤도로</button>
+<p id="fout" role="status"></p>
+<div id="flive"></div>
+</section>
+<section id="sim" role="tabpanel" aria-labelledby="t-sim" hidden>
+<h2>한 번 밀어 보는 궤도</h2>
+<p>고도 400 km 원궤도를 도는 위성입니다. 오른쪽 흰 점에서 한 번만 분사합니다. 점선은 원래 원, 노란 선은 새 궤도입니다.</p>
+<canvas id="c" aria-label="지구와 위성의 궤도"></canvas>
+<label>진행 방향 분사 (뒤로 ← → 앞으로): <b id="av"></b><input id="a" type="range" min="-2.3" max="3.5" step="0.01" value="0.77"></label>
+<label>지름 방향 분사 (안쪽 ← → 바깥쪽): <b id="bv"></b><input id="b" type="range" min="-3" max="3" step="0.01" value="0"></label>
+<div>
+<button data-a="0">원 그대로</button><button data-a="0.767">타원 만들기</button><button data-a="3.1766">탈출속도</button><button data-a="-0.153">살짝 감속</button><button id="go">처음부터 다시</button>
+</div>
+<p id="msg" role="status"></p>
+<div class="two">
+<dl id="d"></dl>
+<div><canvas id="h" aria-label="속도도"></canvas><p>속도 화살표의 끝이 그리는 길(속도도)입니다. 어떤 궤도든 원 위에 놓입니다.</p></div>
+</div>
+</section>
+<section id="game" role="tabpanel" aria-labelledby="t-game" hidden>
+<h2>한 번의 기회: 언제 누르시겠습니까?</h2>
+<p>연료는 속도를 1.9 km/s 늘리는 만큼, 딱 한 번 쓸 수 있습니다. 분사 방향을 고르세요(기본은 진행 방향). 지구를 완전히 벗어나면 성공입니다.</p>
+<canvas id="gc" aria-label="타원 궤도 위의 위성"></canvas>
+<div id="live"></div>
+<fieldset><legend>분사 방향</legend>
+<label><input type="radio" name="gdir" value="v" checked> 진행 방향</label>
+<label><input type="radio" name="gdir" value="in"> 중력 방향</label>
+<label><input type="radio" name="gdir" value="out"> 중력 반대 방향</label>
+</fieldset>
+<button id="gb">분사 (스페이스 바)</button>
+<p id="out" role="status">위성은 가장 먼 점에서 출발합니다.</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),V=7.669,R0=6778,RE=6378,T=883.9,q=RE/R0;
+let o,s,hit,view=2,last;
+function set(){
+ const al=+$('a').value/V,be=+$('b').value/V,h=1+al,p=h*h,ec=p-1,es=be*h,e=Math.hypot(ec,es),th=Math.atan2(es,ec);
+ const peri=p/(1+e),apo=e<0.9999?p/(1-e):Infinity,crash=peri<q&&(e<0.9999||be<0);
+ o={al,be,h,p,e,th,peri,apo,crash};
+ $('av').textContent=(+$('a').value).toFixed(2)+' km/s';
+ $('bv').textContent=(+$('b').value).toFixed(2)+' km/s';
+ const km=r=>Math.round(r*R0-RE).toLocaleString()+' km';
+ const open=e>=0.9999,par=Math.abs(e-1)<0.002;
+ $('msg').textContent=crash?'지구(또는 대기)에 부딪히는 궤도입니다.':e<0.003?'원궤도입니다. 높이가 변하지 않습니다.':par?'포물선입니다. 겨우 벗어나 돌아오지 않습니다.':open?'쌍곡선입니다. 속도가 남은 채 벗어납니다.':peri*R0-RE<120?'타원이지만 가장 낮은 곳이 대기 안입니다.':'타원입니다. 높이 올라가면 느려지고, 내려오면 빨라집니다.';
+ const P=open?null:2*Math.PI*Math.pow(p/(1-e*e),1.5)*T/60;
+ const rows=[['이심률 e',e.toFixed(3)],['가장 낮은 고도',peri<q?'지표 아래':km(peri)],['가장 높은 고도',open?'끝없음':km(apo)],['공전 주기',crash?'한 바퀴 못 돔':open?'돌아오지 않음':P<600?P.toFixed(0)+'분':(P/60).toFixed(1)+'시간'],['비에너지',((e*e-1)/(2*p)*V*V).toFixed(1)+' MJ/kg']];
+ $('d').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'<dt>지금 고도</dt><dd id="n1"></dd><dt>지금 속력</dt><dd id="n2"></dd>';
+ reset();
+}
+function reset(){s={x:1,y:0,u:o.be,v:o.h};hit=false}
+function step(dt){
+ let r=Math.hypot(s.x,s.y),n=Math.ceil(dt/(0.004*Math.pow(Math.max(r,.9),1.5))),d=dt/n;
+ while(n--){
+  let k=d/2/r**3;s.u-=s.x*k;s.v-=s.y*k;
+  s.x+=s.u*d;s.y+=s.v*d;
+  r=Math.hypot(s.x,s.y);k=d/2/r**3;s.u-=s.x*k;s.v-=s.y*k;
+  if(r<q){hit=true;return}
+ }
+}
+function fit(c,ratio){
+ const w=c.clientWidth,H=w*ratio,D=devicePixelRatio||1;
+ if(c.width!==Math.round(w*D)){c.width=Math.round(w*D);c.height=Math.round(H*D)}
+ const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,H);return[g,w,H]
+}
+const dot=(g,x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+function draw(t){
+ if($('sim').hidden){last=0;requestAnimationFrame(draw);return}
+ const dt=Math.min((t-(last||t))/1000,.05);last=t;
+ if(!hit){step(dt*2);if(Math.hypot(s.x,s.y)>14)reset()}
+ const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n);
+ const [g,w,H]=fit($('c'),.7);
+ const left=o.e<0.9999?Math.min(o.apo,9):5;
+ const want=Math.max(left+1.6,3);view+=(want-view)*.1;
+ const sc=Math.min(w/(view*1.15),H/(Math.max(view*.75,2.6)));
+ const f=o.e<0.9999?Math.min(o.e*o.p/(1-o.e*o.e),4):2;
+ const cx=-f*Math.cos(o.th),cy=f*Math.sin(o.th);
+ const X=x=>w/2+(x-cx)*sc,Y=y=>H/2-(y-cy)*sc;
+ dot(g,X(0),Y(0),q*sc,col('--earth'));
+ g.setLineDash([4,5]);g.strokeStyle='#8fa3c4';g.beginPath();g.arc(X(0),Y(0),sc,0,7);g.stroke();g.setLineDash([]);
+ g.strokeStyle=col('--orbit');g.lineWidth=2;g.beginPath();
+ let pen=false;
+ for(let i=0;i<=720;i++){
+  const f=i*Math.PI/360,den=1+o.e*Math.cos(f+o.th),r=o.p/den;
+  if(den<=0.02||r>40){pen=false;continue}
+  const x=X(r*Math.cos(f)),y=Y(r*Math.sin(f));pen?g.lineTo(x,y):g.moveTo(x,y);pen=true}
+ g.stroke();
+ dot(g,X(1),Y(0),4,'#fff');dot(g,X(s.x),Y(s.y),6,col('--sat'));
+ if($('n1')){$('n1').textContent=Math.max(0,Math.round(Math.hypot(s.x,s.y)*R0-RE)).toLocaleString()+' km';$('n2').textContent=hit?'충돌':(Math.hypot(s.u,s.v)*V).toFixed(2)+' km/s'}
+ const [k,W,K]=fit($('h'),.75);
+ const R=1/o.h,ox=o.e/o.h*Math.sin(o.th),oy=o.e/o.h*Math.cos(o.th);
+ const m=Math.min(W,K)*.45/Math.max(R+Math.hypot(ox,oy),1);
+ const U=x=>W/2+(x-ox)*m,Z=y=>K/2-(y-oy)*m;
+ k.strokeStyle=col('--orbit');k.beginPath();k.arc(U(ox),Z(oy),R*m,0,7);k.stroke();
+ k.strokeStyle=col('--sat');k.beginPath();k.moveTo(U(0),Z(0));k.lineTo(U(s.u),Z(s.v));k.stroke();
+ dot(k,U(0),Z(0),3,'#fff');dot(k,U(s.u),Z(s.v),5,col('--sat'));
+ requestAnimationFrame(draw)
+}
+$('a').oninput=$('b').oninput=set;
+document.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{$('a').value=x.dataset.a;$('b').value=0;set()});
+$('go').onclick=reset;
+set();requestAnimationFrame(draw);
+})();
+(()=>{
+const $=i=>document.getElementById(i),V=7.669,R=6778,q=6378/R,e=.44,a=1.44/.56/2+.5,b=a*Math.sqrt(1-e*e),dv=1.9/V,max=1.2*dv+dv*dv/2;
+let t=0,last,burn=null,fly=null,best=0;
+function state(){
+ const M=Math.PI+2*Math.PI*t/14;let E=M;
+ for(let i=0;i<8;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+ const x=a*(Math.cos(E)-e),y=b*Math.sin(E),r=Math.hypot(x,y),v=Math.sqrt(2/r-1/a);
+ const dx=-a*Math.sin(E),dy=b*Math.cos(E),n=Math.hypot(dx,dy);
+ return{x,y,r,v,u:v*dx/n,w:v*dy/n}
+}
+function aim(s){
+ const d=document.querySelector('[name=gdir]:checked').value,k=d==='in'?-1:1;
+ return d==='v'?[s.u/s.v,s.w/s.v]:[k*s.x/s.r,k*s.y/s.r]
+}
+function press(){
+ if(burn){burn=fly=null;t=0;$('gb').textContent='분사 (스페이스 바)';$('out').textContent='다시 도전합니다. 위성은 가장 먼 점에서 출발합니다.';return}
+ const s=state(),[ax,ay]=aim(s),u=s.u+dv*ax,w=s.w+dv*ay,v2=u*u+w*w,h=s.x*w-s.y*u,rv=s.x*u+s.y*w;
+ const ex=(v2-1/s.r)*s.x-rv*u,ey=(v2-1/s.r)*s.y-rv*w,en=v2/2-1/s.r;
+ burn={x:s.x,y:s.y,p:h*h,e:Math.hypot(ex,ey),o:Math.atan2(ey,ex)};fly={x:s.x,y:s.y,u,w};
+ const score=Math.round(((s.u*ax+s.w*ay)*dv+dv*dv/2)/max*100);
+ const crash=burn.p/(1+burn.e)<q-1e-6&&(en<0||rv+dv*(s.x*ax+s.y*ay)<0);best=Math.max(best,score);
+ const alt=Math.round(s.r*R-6378).toLocaleString();
+ $('out').textContent=(crash?'지구에 부딪히는 궤도입니다. ':en>=0?'탈출 성공! ':'실패. 아직 지구에 묶여 있습니다. ')+`고도 ${alt} km, 속력 ${(s.v*V).toFixed(2)} km/s에서 분사해 ${score<0?`에너지를 오히려 잃었습니다(최대치의 ${score}%).`:`가능한 최대 에너지의 ${score}%를 얻었습니다.`} 최고 기록 ${best}%. `+(document.querySelector('[name=gdir]:checked').value!=='v'?'진행 방향 분사와 점수를 비교해 보세요.':en>=0?'빠를 때 누를수록 점수가 높습니다.':'힌트: 위성이 가장 빠른 곳은 어디일까요?');
+ $('gb').textContent='다시 도전';
+}
+function move(dt){
+ let n=Math.ceil(dt/.004),d=dt/n;
+ while(n--){const k=d/Math.hypot(fly.x,fly.y)**3;fly.u-=fly.x*k;fly.w-=fly.y*k;fly.x+=fly.u*d;fly.y+=fly.w*d}
+}
+function draw(now){
+ if($('game').hidden){last=0;requestAnimationFrame(draw);return}
+ const dt=Math.min((now-(last||now))/1000,.05);last=now;
+ if(!burn)t+=dt;else if(Math.hypot(fly.x,fly.y)<8&&Math.hypot(fly.x,fly.y)>q)move(dt*2*Math.PI*a**1.5/14);
+ const c=$('gc'),W=c.clientWidth,H=W*.86,D=devicePixelRatio||1;
+ if(c.width!==Math.round(W*D)){c.width=Math.round(W*D);c.height=Math.round(H*D)}
+ const g=c.getContext('2d'),m=W/5.2,X=x=>(x+3.2)*m,Y=y=>H/2-y*m;
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+ const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),r,0,7);g.fill()};
+ dot(0,0,q*m,'#3a86c8');
+ g.strokeStyle='#8fa3c4';g.setLineDash([4,5]);g.beginPath();g.ellipse(X(-a*e),Y(0),a*m,b*m,0,0,7);g.stroke();g.setLineDash([]);
+ if(burn){
+  g.strokeStyle='#ffd166';g.lineWidth=2;g.beginPath();let on=false;
+  for(let i=0;i<=720;i++){const f=i*Math.PI/360,den=1+burn.e*Math.cos(f-burn.o),r=burn.p/den;
+   if(den<.02||r>12){on=false;continue}
+   const x=X(r*Math.cos(f)),y=Y(r*Math.sin(f));on?g.lineTo(x,y):g.moveTo(x,y);on=true}
+  g.stroke();g.lineWidth=1;dot(burn.x,burn.y,5,'#fff');
+ }
+ const s=burn?{x:fly.x,y:fly.y,r:Math.hypot(fly.x,fly.y),v:Math.hypot(fly.u,fly.w)}:state();
+ if(!burn){
+  const [ax,ay]=aim(s),x=X(s.x),y=Y(s.y),ex=x+ax*38,ey=y-ay*38,an=Math.atan2(ey-y,ex-x);
+  g.strokeStyle='#ff6b57';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);
+  for(const n of[2.6,-2.6]){g.moveTo(ex,ey);g.lineTo(ex+9*Math.cos(an+n),ey+9*Math.sin(an+n))}g.stroke();g.lineWidth=1;
+ }
+ dot(s.x,s.y,7,'#ff6b57');
+ $('live').textContent=`고도 ${Math.round(s.r*R-6378).toLocaleString()} km, 속력 ${(s.v*V).toFixed(2)} km/s`;
+ requestAnimationFrame(draw)
+}
+$('gb').onclick=press;
+addEventListener('keydown',ev=>{if(ev.code==='Space'&&!$('game').hidden&&!ev.target.closest('[role=tab]')){ev.preventDefault();if(!ev.repeat)press()}});
+requestAnimationFrame(draw);
+})();
+(()=>{
+const $=i=>document.getElementById(i),V=7.669,R=6778,q=6378/R;
+let s,burn,hit,gone,past,count,total,last;
+const hint='분사하면 그 자리에서 궤도가 바뀝니다.';
+function reset(){s={x:1,y:0,u:0,v:1};burn=null;hit=gone=false;past=[];count=0;total=0;$('fb').disabled=false;$('fout').textContent=hint}
+function press(){
+ if(hit||gone)return;
+ const [f,o]=document.querySelector('[name=dir]:checked').value.split(',').map(Number),dv=+$('fv').value/V;
+ const r=Math.hypot(s.x,s.y),rx=s.x/r,ry=s.y/r;
+ const sp=Math.hypot(s.u,s.v),tx=s.u/sp,ty=s.v/sp;
+ s.u+=dv*(f*tx+o*rx);s.v+=dv*(f*ty+o*ry);
+ const v2=s.u*s.u+s.v*s.v,h=s.x*s.v-s.y*s.u,rv=s.x*s.u+s.y*s.v;
+ const ex=(v2-1/r)*s.x-rv*s.u,ey=(v2-1/r)*s.y-rv*s.v,e=Math.hypot(ex,ey),p=h*h;
+ if(burn)past.push(burn);
+ count++;total+=+$('fv').value;
+ burn={x:s.x,y:s.y,p,e,o:Math.atan2(ey,ex)};
+ const peri=p/(1+e),crash=peri<q&&(e<1||rv<0),km=x=>Math.round(x*R-6378).toLocaleString()+' km';
+ $('fout').textContent=`${count}번째 분사 (누적 ${total.toFixed(1)} km/s). `+(crash?'지구에 부딪히는 궤도입니다.':e>=.9999?'탈출 궤도입니다. 돌아오지 않습니다.':e<.005?`원궤도입니다. 고도 ${km(p)}.`:`타원 궤도입니다. 가장 낮은 고도 ${km(peri)}, 가장 높은 고도 ${km(p/(1-e))}.`+(peri*R-6378<120?' 가장 낮은 곳이 대기 안입니다.':''));
+}
+function move(dt){
+ let n=Math.ceil(dt/.004),d=dt/n;
+ while(n--){
+  let k=d/2/Math.hypot(s.x,s.y)**3;s.u-=s.x*k;s.v-=s.y*k;s.x+=s.u*d;s.y+=s.v*d;
+  const r=Math.hypot(s.x,s.y);k=d/2/r**3;s.u-=s.x*k;s.v-=s.y*k;
+  if(r<q){hit=true;return}
+  if(r>14){gone=true;return}
+ }
+}
+function draw(now){
+ if($('free').hidden){last=0;requestAnimationFrame(draw);return}
+ const dt=Math.min((now-(last||now))/1000,.05);last=now;
+ if(!hit&&!gone)move(dt*1.3);
+ const c=$('fc'),W=c.clientWidth,H=W*.86,D=devicePixelRatio||1;
+ if(c.width!==Math.round(W*D)){c.width=Math.round(W*D);c.height=Math.round(H*D)}
+ const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+ // 궤도 크기에 맞춰 화면을 조절 (원지점 최대 6배까지)
+ let ext=1.6,cx=0,cy=0;
+ if(burn){
+  const e=burn.e,size=e<1?Math.min(burn.p/(1-e*e),6):2.5,f=e<1?Math.min(size*e,5):1.5;
+  cx=-f*Math.cos(burn.o);cy=-f*Math.sin(burn.o);ext=Math.max(1.6+(e<1?0:f),size*1.15);
+ }
+ const m=H/2/ext,X=x=>W/2+(x-cx)*m,Y=y=>H/2-(y-cy)*m;
+ const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),r,0,7);g.fill()};
+ dot(0,0,q*m,'#3a86c8');
+ g.strokeStyle='#8fa3c4';g.lineWidth=1;g.setLineDash([4,5]);g.beginPath();g.arc(X(0),Y(0),m,0,7);g.stroke();g.setLineDash([]);
+ const orbit=(o,color,width)=>{
+  g.strokeStyle=color;g.lineWidth=width;g.beginPath();let on=false;
+  for(let i=0;i<=720;i++){const a=i*Math.PI/360,den=1+o.e*Math.cos(a-o.o),r=o.p/den;
+   if(den<.02||r>40){on=false;continue}
+   const x=X(r*Math.cos(a)),y=Y(r*Math.sin(a));on?g.lineTo(x,y):g.moveTo(x,y);on=true}
+  g.stroke();
+ };
+ past.forEach(o=>orbit(o,'rgba(255,209,102,.3)',1.5));
+ if(burn){orbit(burn,'#ffd166',2);[...past,burn].forEach(o=>dot(o.x,o.y,4,'#fff'))}
+ if(!hit&&!gone){
+  // 선택한 분사 방향 화살표
+  const [f,o]=document.querySelector('[name=dir]:checked').value.split(',').map(Number),r=Math.hypot(s.x,s.y),rx=s.x/r,ry=s.y/r;
+  // 진행·반대 방향은 현재 속도 기준
+  const v=Math.hypot(s.u,s.v),tx=s.u/v,ty=s.v/v;
+  const ax=f*tx+o*rx,ay=f*ty+o*ry,x=X(s.x),y=Y(s.y),ex=x+ax*38,ey=y-ay*38,an=Math.atan2(ey-y,ex-x);
+  g.strokeStyle='#ff6b57';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);
+  for(const t of[2.6,-2.6]){g.moveTo(ex,ey);g.lineTo(ex+9*Math.cos(an+t),ey+9*Math.sin(an+t))}g.stroke();
+ }
+ dot(s.x,s.y,7,'#ff6b57');
+ $('fb').disabled=hit||gone;
+ $('fvv').textContent=(+$('fv').value).toFixed(1)+' km/s';
+ $('flive').textContent=hit?'충돌했습니다.':gone?'화면 밖으로 멀리 벗어났습니다.':`고도 ${Math.round(Math.hypot(s.x,s.y)*R-6378).toLocaleString()} km, 속력 ${(Math.hypot(s.u,s.v)*V).toFixed(2)} km/s`;
+ requestAnimationFrame(draw)
+}
+$('fb').onclick=press;$('fr').onclick=reset;
+addEventListener('keydown',ev=>{if(ev.code==='Space'&&!$('free').hidden&&!ev.target.closest('[role=tab]')){ev.preventDefault();if(!ev.repeat)press()}});
+reset();requestAnimationFrame(draw);
+})();
+document.querySelectorAll('[role=tab]').forEach(tab=>tab.onclick=()=>{
+ document.querySelectorAll('[role=tab]').forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+ tab.blur();
+});
+</script>
+</body>
+</html>
