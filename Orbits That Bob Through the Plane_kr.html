@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>면을 오르내리는 궤도</title>
+<meta name="claude:search" content="수직 진동 시뮬레이터. 진동수 비를 바꿔 교점이 도는 궤도를 보고, 원반 속 별의 진동 주기와 위상 나선, 태양의 진동을 조작해 본다.">
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--fg:#17213a;--sub:#566179;--line:#c5cede;--a:#2b56c5;--b:#b8651b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1629;--fg:#e6ebf5;--sub:#9aa6c0;--line:#2c3854;--a:#7fa4ff;--b:#f0a860}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1629;--fg:#e6ebf5;--sub:#9aa6c0;--line:#2c3854;--a:#7fa4ff;--b:#f0a860}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px}
+h1{font-size:1.9rem;line-height:1.3;margin:0}
+h2{font-size:1.2rem;margin:48px 0 4px;border-top:2px solid var(--line);padding-top:20px}
+p{margin:6px 0;color:var(--sub)}
+canvas{width:100%;display:block;margin:8px 0}
+label{display:block;margin:8px 0}
+input[type=range]{width:100%;accent-color:var(--a)}
+button{font:inherit;background:none;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 12px;margin:2px;cursor:pointer}
+output{font-weight:700;color:var(--fg)}
+:root{--c:#12897c}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c:#5fd3c2}}:root[data-theme=dark]{--c:#5fd3c2}
+button[aria-pressed=true]{border-color:var(--a);background:var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>면을 오르내리는 궤도</h1>
+<p>한 바퀴 도는 시간과 위아래로 한 번 오가는 시간이 다르면 궤도는 어떻게 될까요?</p>
+
+<h2>진동수가 어긋나면 교점이 돕니다</h2>
+<canvas id="c1" width="720" height="420" aria-label="기울어져 도는 궤도"></canvas>
+<div><button data-r="1">기울어진 궤도</button><button data-r="1.0089">토성 근처</button><button data-r="1.08">느린 후퇴</button><button data-r="2.6">태양 근처</button></div>
+<label>ν/Ω <output id="o1"></output><input id="r" type="range" min="0.8" max="3.5" step="0.0001" value="1.08"></label>
+<p id="t1" aria-live="polite"></p>
+<p>그림을 끌면 시점이 돌아갑니다. 옆에서 보면 높낮이가, 위에서 보면 원 모양이 보입니다. 선은 최근 세 바퀴(면 위는 파랑, 아래는 청록), 주황 점은 면을 아래에서 위로 지나는 승교점입니다. 높이는 잘 보이도록 과장했습니다.</p>
+
+<h2>높이 올라가면 주기가 길어집니다</h2>
+<canvas id="c2" width="720" height="240" aria-label="원반 속 별과 이상적 용수철의 높이 비교"></canvas>
+<label>진폭 Z/z₀ <output id="o2"></output><input id="z" type="range" min="0.1" max="5" step="0.1" value="2"></label>
+<p id="t2" aria-live="polite"></p>
+<p>파란 점은 자체 중력 원반(sech²) 속의 별, 주황 점은 이상적인 용수철입니다.</p>
+
+<h2>흔들린 원반은 나선을 남깁니다</h2>
+<canvas id="c3" width="720" height="420" aria-label="높이와 수직 속도 평면의 위상 나선"></canvas>
+<div><button id="m1" aria-pressed="true">한 팔: 굽힘형 교란</button><button id="m2" aria-pressed="false">두 팔: 호흡형 교란</button></div>
+<button id="play">재생</button><button id="reset">처음부터</button>
+<label>교란 후 <output id="t3"></output><input id="ts" type="range" min="0" max="10" step="0.1" value="0"></label>
+<p>색은 처음 에너지(파랑 낮음, 청록 중간, 주황 높음)입니다. 관측에서 우리은하의 교란 시점은 3억~9억 년 전으로 추정된 바 있습니다. 원인으로는 궁수자리 왜소은하 같은 외부 충돌과 나선팔 같은 내부 교란이 함께 연구됩니다.</p>
+<p>그림을 끌면 시점이 돌아갑니다. 바닥의 두 방향은 높이 z와 수직 속도 w, 위로 솟은 방향은 별의 진동 에너지입니다. 별들은 그릇 모양의 면 위를 돌며, 위에서 내려다보면 나선이 가장 잘 보입니다. 진폭마다 주기가 달라 한 덩어리였던 별들이 감깁니다. 자체 중력의 변화를 무시한 개념 모형이며 시간은 ρ=0.1을 기준으로 한 어림값입니다.</p>
+
+<h2>태양은 얼마나 오르내릴까</h2>
+<label>총밀도 ρ (태양질량/pc³) <output id="o4"></output><input id="rho" type="range" min="0.05" max="0.3" step="0.005" value="0.1"></label>
+<label>현재 높이 z₀ (pc) <output id="o5"></output><input id="h" type="range" min="0" max="30" step="0.01" value="4.76"></label>
+<label>현재 수직 속도 w₀ (km/s) <output id="o6"></output><input id="w" type="range" min="3" max="12" step="0.01" value="7.24"></label>
+<p id="t4" aria-live="polite"></p>
+<p>밀도를 일정하게 둔 조화 근사입니다. 공전 주기는 2억 2천만 년으로 잡았습니다.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),css=n=>C[n]||(C[n]=getComputedStyle(document.documentElement).getPropertyValue(n));
+let C={},base,arms=1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function dot(g,x,y,r,c){g.fillStyle=css(c);g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function line(g,pts,c){g.strokeStyle=css(c);g.lineWidth=2;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke()}
+const g1=$('c1').getContext('2d'),g2=$('c2').getContext('2d'),g3=$('c3').getContext('2d');
+let time=still?18:0,tz=0,n=2,T=1,stars,ts=0,playing=false;
+
+function orbit(){
+ const nu=+$('r').value,ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(el),se=Math.sin(el);
+ const pr=(x,y,z)=>{const X=x*ca-y*sa,Y=x*sa+y*ca,d=Y*ce+z*se,s=3.5/(3.5-d);return[360+235*X*s,210+235*(Y*se-z*ce)*s,s,d]};
+ const at=(t,f=1)=>pr(Math.cos(t),Math.sin(t),.4*Math.cos(nu*t)*f);
+ const ring=r=>Array.from({length:121},(_,i)=>pr(r*Math.cos(i/19.099),r*Math.sin(i/19.099),0).slice(0,2));
+ g1.clearRect(0,0,720,420);
+ g1.globalAlpha=.3;g1.fillStyle=css('--line');g1.beginPath();ring(1.3).forEach(q=>g1.lineTo(...q));g1.fill();g1.globalAlpha=1;
+ [.35,.7,1,1.3].forEach(r=>line(g1,ring(r),'--line'));
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;line(g1,[[360,210],pr(1.3*Math.cos(a),1.3*Math.sin(a),0).slice(0,2)],'--line')}
+ const s=Math.max(0,time-6*Math.PI),N=420,items=[[0,()=>dot(g1,360,210,16,'--sub')]];
+ for(let i=0;i<N;i++){const t=s+(time-s)*i/N,a=at(t),b=at(s+(time-s)*(i+1)/N),f=at(t,0);
+  items.push([a[3],()=>{g1.globalAlpha=.25+.75*i/N;if(i%7==0){g1.lineWidth=1;const col=Math.cos(nu*(s+(time-s)*i/N))>=0?'--a':'--c';g1.strokeStyle=css(col);g1.globalAlpha*=.4;g1.beginPath();g1.moveTo(a[0],a[1]);g1.lineTo(f[0],f[1]);g1.stroke();g1.globalAlpha=.25+.75*i/N}
+  g1.strokeStyle=css(Math.cos(nu*(s+(time-s)*i/N))>=0?'--a':'--c');g1.shadowColor=g1.strokeStyle;g1.shadowBlur=i>N*.8?10:0;g1.lineWidth=3*a[2]*a[2];g1.beginPath();g1.moveTo(a[0],a[1]);g1.lineTo(b[0],b[1]);g1.stroke();g1.shadowBlur=0;g1.globalAlpha=1}])}
+ for(let k=Math.ceil((s*nu+Math.PI/2)/(2*Math.PI));;k++){const t=(2*Math.PI*k-Math.PI/2)/nu;if(t>time)break;const a=at(t);items.push([a[3]+.01,()=>dot(g1,a[0],a[1],6*a[2],'--b')])}
+ const m=at(time);items.push([m[3]+.02,()=>dot(g1,m[0],m[1],9*m[2],'--fg')]);
+ items.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());
+}
+let yaw=.4,el=.45,drag=null;
+let y3=.3,e3=.8,d3=null;
+const c3=$('c3');c3.style.touchAction='none';c3.style.cursor='grab';
+c3.onpointerdown=e=>{d3=[e.clientX,e.clientY];c3.setPointerCapture(e.pointerId)};
+c3.onpointermove=e=>{if(!d3)return;y3+=(e.clientX-d3[0])*.01;e3=Math.max(.05,Math.min(1.5,e3+(e.clientY-d3[1])*.008));d3=[e.clientX,e.clientY];spiral()};
+c3.onpointerup=c3.onpointercancel=()=>d3=null;
+const c1=$('c1');c1.style.touchAction='none';c1.style.cursor='grab';
+c1.onpointerdown=e=>{drag=[e.clientX,e.clientY];c1.setPointerCapture(e.pointerId)};
+c1.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;el=Math.max(.05,Math.min(1.5,el+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];orbit()};
+c1.onpointerup=c1.onpointercancel=()=>drag=null;
+function setR(){
+ const nu=+$('r').value,d=360*(1/nu-1);
+ $('o1').value=nu.toFixed(4);
+ $('t1').textContent=nu>1.5?`한 바퀴 도는 동안 ${nu.toFixed(1)}번 오르내리는 물결 궤도입니다.`:Math.abs(nu-1)<1e-4?'ν = Ω: 교점이 제자리인 고정된 기울어진 궤도입니다.':
+ `교점은 수직 왕복마다 ${Math.abs(d).toFixed(1)}° ${d<0?'뒤로':'앞으로'} 옮겨 갑니다. 교점 속도 Ω−ν = ${(1-nu).toFixed(4)} Ω`;
+ orbit();
+}
+function period(){
+ const Z=+$('z').value,L=x=>Math.log(Math.cosh(x));
+ let z=Z,w=0,t=0;const d=.002;
+ while(z>0){w-=Math.tanh(z)*d/2;z+=w*d;w-=Math.tanh(Math.max(z,0))*d/2;t+=d}
+ T=4*t/(2*Math.PI);n=Z;
+ $('o2').value=Z.toFixed(1);
+ $('t2').textContent=`면 근처의 작은 진동보다 주기가 ${T.toFixed(2)}배입니다.`;
+}
+let z2=2,w2=0;
+function resetBob(){z2=n;w2=0;tz=0}
+function bobs(){
+ g2.clearRect(0,0,720,240);line(g2,[[0,120],[720,120]],'--line');
+ const k=100/n;
+ dot(g2,240,120-z2*k,10,'--a');dot(g2,480,120-n*Math.cos(tz)*k,10,'--b');
+}
+const rnd=()=>Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random());
+const U=7.48;
+function init(){base=Array.from({length:1800},(_,i)=>{const q=arms==2&&i%2?-1:1,z=q*(.9+.3*rnd()),w=q*.25*rnd(),e=w*w/2+Math.log(Math.cosh(z));return[z,w,e<.25?'--a':e<.55?'--c':'--b']});go(0)}
+function go(v){ts=v*U;stars=base.map(a=>a.slice());const m=Math.ceil(ts/.08);for(const a of stars)for(let i=0;i<m;i++)step(a,ts/m);$('ts').value=v;spiral()}
+function step(a,d){a[1]-=Math.tanh(a[0])*d/2;a[0]+=a[1]*d;a[1]-=Math.tanh(a[0])*d/2}
+function spiral(){
+ const ca=Math.cos(y3),sa=Math.sin(y3),ce=Math.cos(e3),se=Math.sin(e3),E=(z,w)=>w*w/2+Math.log(Math.cosh(z));
+ const pr=(x,y,h)=>{const X=x*ca-y*sa,Y=x*sa+y*ca,u=h-.5,d=Y*ce+u*se,s=5/(5-d);return[360+140*X*s,215+140*(Y*se-u*ce)*s,s,d]};
+ g3.clearRect(0,0,720,420);
+ const bowl=(c,k)=>{const x=Math.acosh(Math.exp(c))*Math.cos(k),w=Math.sqrt(2*c)*Math.sin(k);return pr(x,w,c).slice(0,2)};
+ for(const c of [.1,.35,.7,1.1])line(g3,Array.from({length:73},(_,i)=>bowl(c,i*Math.PI/36)),'--line');
+ for(let j=0;j<8;j++)line(g3,Array.from({length:23},(_,i)=>bowl(i*.05+.0001,j*Math.PI/4)),'--line');
+ stars.map(([z,w,c])=>[...pr(z,w,E(z,w)),c]).sort((a,b)=>a[3]-b[3]).forEach(q=>dot(g3,q[0],q[1],1.8*q[2],q[4]));
+ g3.font='600 20px system-ui';
+ for(const [p,t] of [[pr(2,0,0),'높이 z'],[pr(0,1.8,0),'속도 w'],[pr(0,0,1.7),'에너지 E']]){line(g3,[pr(0,0,0).slice(0,2),p.slice(0,2)],'--sub');g3.fillStyle=css('--fg');g3.fillText(t,p[0]+4,p[1]-4)}
+ $('t3').value=`약 ${(ts/U).toFixed(1)}억 년`;
+}
+function sun(){
+ const r=+$('rho').value,h=+$('h').value,w=+$('w').value,nu=Math.sqrt(4*Math.PI*.0043*r),P=2*Math.PI/nu*.978,Z=Math.hypot(h,w/nu);
+ $('o4').value=r.toFixed(3);$('o5').value=h.toFixed(2);$('o6').value=w.toFixed(2);
+ $('t4').textContent=`진동 주기 약 ${(P*100).toFixed(0)}만 년, 최고 높이 약 ${Z.toFixed(0)} pc, 한 바퀴 도는 동안 약 ${(220/P).toFixed(1)}번 왕복합니다.`;
+}
+$('r').oninput=setR;
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{$('r').value=b.dataset.r;setR()});
+$('z').oninput=()=>{period();resetBob();bobs()};
+function setPlay(v){playing=v;$('play').textContent=v?'멈춤':'재생'}
+$('play').onclick=()=>{if(!playing&&ts>=10*U-.01)go(0);setPlay(!playing)};
+$('reset').onclick=()=>{setPlay(false);go(0)};
+$('ts').oninput=e=>{setPlay(false);go(+e.target.value)};
+[1,2].forEach(k=>$('m'+k).onclick=()=>{arms=k;[1,2].forEach(j=>$('m'+j).setAttribute('aria-pressed',j==k));setPlay(false);init()});
+['rho','h','w'].forEach(i=>$(i).oninput=sun);
+setR();period();resetBob();bobs();init();sun();
+let last=0;
+function frame(now){
+ const dt=Math.min((now-last)/1000,.05);last=now;
+ if(!still){time+=dt*1.4;for(let i=0;i<20;i++){const a=[z2,w2];step(a,dt*2/20);[z2,w2]=a}tz+=dt*2}
+ C={};if(playing){const d=Math.min(dt*6,10*U-ts);for(const a of stars)for(let i=0;i<4;i++)step(a,d/4);ts+=d;$('ts').value=ts/U;spiral();if(ts>=10*U-.001)setPlay(false)}
+ orbit();bobs();requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
