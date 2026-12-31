@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Burn: Orbit Lab and Escape Game</title>
+<meta name="claude:search" content="Fire a satellite’s engine to create elliptical, parabolic and hyperbolic orbits, then feel the Oberth effect in a burn-timing game. An interactive orbit simulator.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2f6;--ink:#14213d;--sub:#52617a;--line:#c3ccd9;--sky:#10203f;--orbit:#ffd166;--earth:#3a86c8;--sat:#ff6b57}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--ink:#e8edf6;--sub:#9fadc6;--line:#2c3a56;--sky:#070d1b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1626;--ink:#e8edf6;--sub:#9fadc6;--line:#2c3a56;--sky:#070d1b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:20px 16px}
+h1{font-size:1.7rem;margin:0 0 4px}
+p{margin:4px 0 12px;color:var(--sub)}
+canvas{display:block;width:100%;background:var(--sky);border-radius:6px}
+label{display:block;margin-top:14px}
+input{width:100%;accent-color:var(--sat)}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;padding:6px 12px;margin:8px 6px 0 0;cursor:pointer}
+#msg{font-size:1.15rem;margin:16px 0 8px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;align-content:start}
+dt{color:var(--sub)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+h2{font-size:1.4rem;margin:0 0 4px}
+[hidden]{display:none!important}
+nav{display:flex;gap:8px;margin:14px 0 20px;border-bottom:1px solid var(--line)}
+nav button{margin:0;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px}
+nav button[aria-selected=true]{border-bottom-color:var(--sat);font-weight:700}
+#game,#free{max-width:720px;margin:auto}
+fieldset{border:0;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:6px}
+fieldset label{margin:0;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+fieldset label:has(:checked){border-color:var(--sat);box-shadow:inset 0 0 0 1px var(--sat)}
+fieldset input{width:auto;margin:0 4px 0 0}
+.big:disabled{opacity:.45;cursor:default}
+#flive{font-variant-numeric:tabular-nums}
+#gb,.big{font-weight:700;padding:14px;border:0;border-radius:6px;width:100%;margin:12px 0 0;background:var(--sat);color:#14213d}
+#live{font-variant-numeric:tabular-nums;margin-top:10px}
+#out{color:var(--ink);font-size:1.1rem}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<h1>One Burn</h1>
+<p>Fire from a circular orbit, experiment with the values, then try to time your escape.</p>
+<nav role="tablist">
+<button role="tab" id="t-live" aria-controls="free" aria-selected="true">1. Live Burn</button>
+<button role="tab" id="t-sim" aria-controls="sim" aria-selected="false">2. Orbit Lab</button>
+<button role="tab" id="t-game" aria-controls="game" aria-selected="false">3. Escape Game</button>
+</nav>
+<section id="free" role="tabpanel" aria-labelledby="t-live">
+<h2>Fire the engine of an orbiting satellite</h2>
+<p>The satellite is in a circular orbit at 400 km. Choose a direction and strength, then fire whenever you like. You can fire several times, and past orbits stay as faint lines. The default direction is forward.</p>
+<canvas id="fc" aria-label="Satellite in a circular orbit"></canvas>
+<fieldset><legend>Burn direction</legend>
+<label><input type="radio" name="dir" value="1,0" checked> Forward</label>
+<label><input type="radio" name="dir" value="-1,0"> Backward</label>
+<label><input type="radio" name="dir" value="0,1"> Away from Earth</label>
+<label><input type="radio" name="dir" value="0,-1"> Toward Earth</label>
+</fieldset>
+<label>Burn strength: <b id="fvv"></b><input id="fv" type="range" min="0.1" max="3.5" step="0.1" value="0.8"></label>
+<button id="fb" class="big">Fire (space bar)</button>
+<button id="fr">Reset to circular orbit</button>
+<p id="fout" role="status"></p>
+<div id="flive"></div>
+</section>
+<section id="sim" role="tabpanel" aria-labelledby="t-sim" hidden>
+<h2>The one-push orbit</h2>
+<p>A satellite in a circular orbit at 400 km fires once, at the white dot on the right. The dashed line is the original circle and the yellow line is the new orbit.</p>
+<canvas id="c" aria-label="Earth and the satellite’s orbit"></canvas>
+<label>Burn along motion (backward ← → forward): <b id="av"></b><input id="a" type="range" min="-2.3" max="3.5" step="0.01" value="0.77"></label>
+<label>Radial burn (inward ← → outward): <b id="bv"></b><input id="b" type="range" min="-3" max="3" step="0.01" value="0"></label>
+<div>
+<button data-a="0">Keep the circle</button><button data-a="0.767">Make an ellipse</button><button data-a="3.1766">Escape velocity</button><button data-a="-0.153">Slow down slightly</button><button id="go">Restart</button>
+</div>
+<p id="msg" role="status"></p>
+<div class="two">
+<dl id="d"></dl>
+<div><canvas id="h" aria-label="Hodograph"></canvas><p>The path traced by the tip of the velocity arrow (the hodograph). For any orbit, it lies on a circle.</p></div>
+</div>
+</section>
+<section id="game" role="tabpanel" aria-labelledby="t-game" hidden>
+<h2>One chance: when will you press?</h2>
+<p>You have fuel for a single 1.9 km/s burn. Choose a direction (forward by default). Escape the Earth completely to win.</p>
+<canvas id="gc" aria-label="Satellite on an elliptical orbit"></canvas>
+<div id="live"></div>
+<fieldset><legend>Burn direction</legend>
+<label><input type="radio" name="gdir" value="v" checked> Forward</label>
+<label><input type="radio" name="gdir" value="in"> Toward Earth</label>
+<label><input type="radio" name="gdir" value="out"> Away from Earth</label>
+</fieldset>
+<button id="gb">Fire (space bar)</button>
+<p id="out" role="status">The satellite starts at its farthest point.</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),V=7.669,R0=6778,RE=6378,T=883.9,q=RE/R0;
+let o,s,hit,view=2,last;
+function set(){
+ const al=+$('a').value/V,be=+$('b').value/V,h=1+al,p=h*h,ec=p-1,es=be*h,e=Math.hypot(ec,es),th=Math.atan2(es,ec);
+ const peri=p/(1+e),apo=e<0.9999?p/(1-e):Infinity,crash=peri<q&&(e<0.9999||be<0);
+ o={al,be,h,p,e,th,peri,apo,crash};
+ $('av').textContent=(+$('a').value).toFixed(2)+' km/s';
+ $('bv').textContent=(+$('b').value).toFixed(2)+' km/s';
+ const km=r=>Math.round(r*R0-RE).toLocaleString('en-US')+' km';
+ const open=e>=0.9999,par=Math.abs(e-1)<0.002;
+ $('msg').textContent=crash?'This orbit hits the Earth (or its atmosphere).':e<0.003?'A circular orbit. The altitude never changes.':par?'A parabola. It just barely escapes and never returns.':open?'A hyperbola. It escapes with speed to spare.':peri*R0-RE<120?'An ellipse, but its lowest point is inside the atmosphere.':'An ellipse. It slows as it climbs and speeds up as it descends.';
+ const P=open?null:2*Math.PI*Math.pow(p/(1-e*e),1.5)*T/60;
+ const rows=[['Eccentricity e',e.toFixed(3)],['Lowest altitude',peri<q?'Below ground':km(peri)],['Highest altitude',open?'Unbounded':km(apo)],['Orbital period',crash?'No full lap':open?'Never returns':P<600?P.toFixed(0)+' min':(P/60).toFixed(1)+' h'],['Specific energy',((e*e-1)/(2*p)*V*V).toFixed(1)+' MJ/kg']];
+ $('d').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'<dt>Current altitude</dt><dd id="n1"></dd><dt>Current speed</dt><dd id="n2"></dd>';
+ reset();
+}
+function reset(){s={x:1,y:0,u:o.be,v:o.h};hit=false}
+function step(dt){
+ let r=Math.hypot(s.x,s.y),n=Math.ceil(dt/(0.004*Math.pow(Math.max(r,.9),1.5))),d=dt/n;
+ while(n--){
+  let k=d/2/r**3;s.u-=s.x*k;s.v-=s.y*k;
+  s.x+=s.u*d;s.y+=s.v*d;
+  r=Math.hypot(s.x,s.y);k=d/2/r**3;s.u-=s.x*k;s.v-=s.y*k;
+  if(r<q){hit=true;return}
+ }
+}
+function fit(c,ratio){
+ const w=c.clientWidth,H=w*ratio,D=devicePixelRatio||1;
+ if(c.width!==Math.round(w*D)){c.width=Math.round(w*D);c.height=Math.round(H*D)}
+ const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,H);return[g,w,H]
+}
+const dot=(g,x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+function draw(t){
+ if($('sim').hidden){last=0;requestAnimationFrame(draw);return}
+ const dt=Math.min((t-(last||t))/1000,.05);last=t;
+ if(!hit){step(dt*2);if(Math.hypot(s.x,s.y)>14)reset()}
+ const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n);
+ const [g,w,H]=fit($('c'),.7);
+ const left=o.e<0.9999?Math.min(o.apo,9):5;
+ const want=Math.max(left+1.6,3);view+=(want-view)*.1;
+ const sc=Math.min(w/(view*1.15),H/(Math.max(view*.75,2.6)));
+ const f=o.e<0.9999?Math.min(o.e*o.p/(1-o.e*o.e),4):2;
+ const cx=-f*Math.cos(o.th),cy=f*Math.sin(o.th);
+ const X=x=>w/2+(x-cx)*sc,Y=y=>H/2-(y-cy)*sc;
+ dot(g,X(0),Y(0),q*sc,col('--earth'));
+ g.setLineDash([4,5]);g.strokeStyle='#8fa3c4';g.beginPath();g.arc(X(0),Y(0),sc,0,7);g.stroke();g.setLineDash([]);
+ g.strokeStyle=col('--orbit');g.lineWidth=2;g.beginPath();
+ let pen=false;
+ for(let i=0;i<=720;i++){
+  const f=i*Math.PI/360,den=1+o.e*Math.cos(f+o.th),r=o.p/den;
+  if(den<=0.02||r>40){pen=false;continue}
+  const x=X(r*Math.cos(f)),y=Y(r*Math.sin(f));pen?g.lineTo(x,y):g.moveTo(x,y);pen=true}
+ g.stroke();
+ dot(g,X(1),Y(0),4,'#fff');dot(g,X(s.x),Y(s.y),6,col('--sat'));
+ if($('n1')){$('n1').textContent=Math.max(0,Math.round(Math.hypot(s.x,s.y)*R0-RE)).toLocaleString('en-US')+' km';$('n2').textContent=hit?'Crashed':(Math.hypot(s.u,s.v)*V).toFixed(2)+' km/s'}
+ const [k,W,K]=fit($('h'),.75);
+ const R=1/o.h,ox=o.e/o.h*Math.sin(o.th),oy=o.e/o.h*Math.cos(o.th);
+ const m=Math.min(W,K)*.45/Math.max(R+Math.hypot(ox,oy),1);
+ const U=x=>W/2+(x-ox)*m,Z=y=>K/2-(y-oy)*m;
+ k.strokeStyle=col('--orbit');k.beginPath();k.arc(U(ox),Z(oy),R*m,0,7);k.stroke();
+ k.strokeStyle=col('--sat');k.beginPath();k.moveTo(U(0),Z(0));k.lineTo(U(s.u),Z(s.v));k.stroke();
+ dot(k,U(0),Z(0),3,'#fff');dot(k,U(s.u),Z(s.v),5,col('--sat'));
+ requestAnimationFrame(draw)
+}
+$('a').oninput=$('b').oninput=set;
+document.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{$('a').value=x.dataset.a;$('b').value=0;set()});
+$('go').onclick=reset;
+set();requestAnimationFrame(draw);
+})();
+(()=>{
+const $=i=>document.getElementById(i),V=7.669,R=6778,q=6378/R,e=.44,a=1.44/.56/2+.5,b=a*Math.sqrt(1-e*e),dv=1.9/V,max=1.2*dv+dv*dv/2;
+let t=0,last,burn=null,fly=null,best=0;
+function state(){
+ const M=Math.PI+2*Math.PI*t/14;let E=M;
+ for(let i=0;i<8;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+ const x=a*(Math.cos(E)-e),y=b*Math.sin(E),r=Math.hypot(x,y),v=Math.sqrt(2/r-1/a);
+ const dx=-a*Math.sin(E),dy=b*Math.cos(E),n=Math.hypot(dx,dy);
+ return{x,y,r,v,u:v*dx/n,w:v*dy/n}
+}
+function aim(s){
+ const d=document.querySelector('[name=gdir]:checked').value,k=d==='in'?-1:1;
+ return d==='v'?[s.u/s.v,s.w/s.v]:[k*s.x/s.r,k*s.y/s.r]
+}
+function press(){
+ if(burn){burn=fly=null;t=0;$('gb').textContent='Fire (space bar)';$('out').textContent='Trying again. The satellite starts at its farthest point.';return}
+ const s=state(),[ax,ay]=aim(s),u=s.u+dv*ax,w=s.w+dv*ay,v2=u*u+w*w,h=s.x*w-s.y*u,rv=s.x*u+s.y*w;
+ const ex=(v2-1/s.r)*s.x-rv*u,ey=(v2-1/s.r)*s.y-rv*w,en=v2/2-1/s.r;
+ burn={x:s.x,y:s.y,p:h*h,e:Math.hypot(ex,ey),o:Math.atan2(ey,ex)};fly={x:s.x,y:s.y,u,w};
+ const score=Math.round(((s.u*ax+s.w*ay)*dv+dv*dv/2)/max*100);
+ const crash=burn.p/(1+burn.e)<q-1e-6&&(en<0||rv+dv*(s.x*ax+s.y*ay)<0);best=Math.max(best,score);
+ const alt=Math.round(s.r*R-6378).toLocaleString('en-US');
+ $('out').textContent=(crash?'This orbit hits the Earth. ':en>=0?'Escaped! ':'Failed. Still bound to the Earth. ')+`You fired at ${alt} km altitude and ${(s.v*V).toFixed(2)} km/s. ${score<0?`You actually lost energy (${score}% of the maximum).`:`You gained ${score}% of the maximum possible energy.`} Best: ${best}%. `+(document.querySelector('[name=gdir]:checked').value!=='v'?'Compare your score with a forward burn.':en>=0?'The faster you are when you press, the higher the score.':'Hint: where is the satellite fastest?');
+ $('gb').textContent='Try again';
+}
+function move(dt){
+ let n=Math.ceil(dt/.004),d=dt/n;
+ while(n--){const k=d/Math.hypot(fly.x,fly.y)**3;fly.u-=fly.x*k;fly.w-=fly.y*k;fly.x+=fly.u*d;fly.y+=fly.w*d}
+}
+function draw(now){
+ if($('game').hidden){last=0;requestAnimationFrame(draw);return}
+ const dt=Math.min((now-(last||now))/1000,.05);last=now;
+ if(!burn)t+=dt;else if(Math.hypot(fly.x,fly.y)<8&&Math.hypot(fly.x,fly.y)>q)move(dt*2*Math.PI*a**1.5/14);
+ const c=$('gc'),W=c.clientWidth,H=W*.86,D=devicePixelRatio||1;
+ if(c.width!==Math.round(W*D)){c.width=Math.round(W*D);c.height=Math.round(H*D)}
+ const g=c.getContext('2d'),m=W/5.2,X=x=>(x+3.2)*m,Y=y=>H/2-y*m;
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+ const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),r,0,7);g.fill()};
+ dot(0,0,q*m,'#3a86c8');
+ g.strokeStyle='#8fa3c4';g.setLineDash([4,5]);g.beginPath();g.ellipse(X(-a*e),Y(0),a*m,b*m,0,0,7);g.stroke();g.setLineDash([]);
+ if(burn){
+  g.strokeStyle='#ffd166';g.lineWidth=2;g.beginPath();let on=false;
+  for(let i=0;i<=720;i++){const f=i*Math.PI/360,den=1+burn.e*Math.cos(f-burn.o),r=burn.p/den;
+   if(den<.02||r>12){on=false;continue}
+   const x=X(r*Math.cos(f)),y=Y(r*Math.sin(f));on?g.lineTo(x,y):g.moveTo(x,y);on=true}
+  g.stroke();g.lineWidth=1;dot(burn.x,burn.y,5,'#fff');
+ }
+ const s=burn?{x:fly.x,y:fly.y,r:Math.hypot(fly.x,fly.y),v:Math.hypot(fly.u,fly.w)}:state();
+ if(!burn){
+  const [ax,ay]=aim(s),x=X(s.x),y=Y(s.y),ex=x+ax*38,ey=y-ay*38,an=Math.atan2(ey-y,ex-x);
+  g.strokeStyle='#ff6b57';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);
+  for(const n of[2.6,-2.6]){g.moveTo(ex,ey);g.lineTo(ex+9*Math.cos(an+n),ey+9*Math.sin(an+n))}g.stroke();g.lineWidth=1;
+ }
+ dot(s.x,s.y,7,'#ff6b57');
+ $('live').textContent=`Altitude ${Math.round(s.r*R-6378).toLocaleString('en-US')} km, speed ${(s.v*V).toFixed(2)} km/s`;
+ requestAnimationFrame(draw)
+}
+$('gb').onclick=press;
+addEventListener('keydown',ev=>{if(ev.code==='Space'&&!$('game').hidden&&!ev.target.closest('[role=tab]')){ev.preventDefault();if(!ev.repeat)press()}});
+requestAnimationFrame(draw);
+})();
+(()=>{
+const $=i=>document.getElementById(i),V=7.669,R=6778,q=6378/R;
+let s,burn,hit,gone,past,count,total,last;
+const hint='Each burn changes the orbit from that point.';
+function reset(){s={x:1,y:0,u:0,v:1};burn=null;hit=gone=false;past=[];count=0;total=0;$('fb').disabled=false;$('fout').textContent=hint}
+function press(){
+ if(hit||gone)return;
+ const [f,o]=document.querySelector('[name=dir]:checked').value.split(',').map(Number),dv=+$('fv').value/V;
+ const r=Math.hypot(s.x,s.y),rx=s.x/r,ry=s.y/r;
+ const sp=Math.hypot(s.u,s.v),tx=s.u/sp,ty=s.v/sp;
+ s.u+=dv*(f*tx+o*rx);s.v+=dv*(f*ty+o*ry);
+ const v2=s.u*s.u+s.v*s.v,h=s.x*s.v-s.y*s.u,rv=s.x*s.u+s.y*s.v;
+ const ex=(v2-1/r)*s.x-rv*s.u,ey=(v2-1/r)*s.y-rv*s.v,e=Math.hypot(ex,ey),p=h*h;
+ if(burn)past.push(burn);
+ count++;total+=+$('fv').value;
+ burn={x:s.x,y:s.y,p,e,o:Math.atan2(ey,ex)};
+ const peri=p/(1+e),crash=peri<q&&(e<1||rv<0),km=x=>Math.round(x*R-6378).toLocaleString('en-US')+' km';
+ $('fout').textContent=`Burn #${count} (total ${total.toFixed(1)} km/s). `+(crash?'This orbit hits the Earth.':e>=.9999?'An escape orbit. It will not return.':e<.005?`A circular orbit at ${km(p)} altitude.`:`An elliptical orbit. Lowest altitude ${km(peri)}, highest ${km(p/(1-e))}.`+(peri*R-6378<120?' The lowest point is inside the atmosphere.':''));
+}
+function move(dt){
+ let n=Math.ceil(dt/.004),d=dt/n;
+ while(n--){
+  let k=d/2/Math.hypot(s.x,s.y)**3;s.u-=s.x*k;s.v-=s.y*k;s.x+=s.u*d;s.y+=s.v*d;
+  const r=Math.hypot(s.x,s.y);k=d/2/r**3;s.u-=s.x*k;s.v-=s.y*k;
+  if(r<q){hit=true;return}
+  if(r>14){gone=true;return}
+ }
+}
+function draw(now){
+ if($('free').hidden){last=0;requestAnimationFrame(draw);return}
+ const dt=Math.min((now-(last||now))/1000,.05);last=now;
+ if(!hit&&!gone)move(dt*1.3);
+ const c=$('fc'),W=c.clientWidth,H=W*.86,D=devicePixelRatio||1;
+ if(c.width!==Math.round(W*D)){c.width=Math.round(W*D);c.height=Math.round(H*D)}
+ const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+ // scale the view to the orbit (apogee up to 6x)
+ let ext=1.6,cx=0,cy=0;
+ if(burn){
+  const e=burn.e,size=e<1?Math.min(burn.p/(1-e*e),6):2.5,f=e<1?Math.min(size*e,5):1.5;
+  cx=-f*Math.cos(burn.o);cy=-f*Math.sin(burn.o);ext=Math.max(1.6+(e<1?0:f),size*1.15);
+ }
+ const m=H/2/ext,X=x=>W/2+(x-cx)*m,Y=y=>H/2-(y-cy)*m;
+ const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),r,0,7);g.fill()};
+ dot(0,0,q*m,'#3a86c8');
+ g.strokeStyle='#8fa3c4';g.lineWidth=1;g.setLineDash([4,5]);g.beginPath();g.arc(X(0),Y(0),m,0,7);g.stroke();g.setLineDash([]);
+ const orbit=(o,color,width)=>{
+  g.strokeStyle=color;g.lineWidth=width;g.beginPath();let on=false;
+  for(let i=0;i<=720;i++){const a=i*Math.PI/360,den=1+o.e*Math.cos(a-o.o),r=o.p/den;
+   if(den<.02||r>40){on=false;continue}
+   const x=X(r*Math.cos(a)),y=Y(r*Math.sin(a));on?g.lineTo(x,y):g.moveTo(x,y);on=true}
+  g.stroke();
+ };
+ past.forEach(o=>orbit(o,'rgba(255,209,102,.3)',1.5));
+ if(burn){orbit(burn,'#ffd166',2);[...past,burn].forEach(o=>dot(o.x,o.y,4,'#fff'))}
+ if(!hit&&!gone){
+  // arrow for the selected burn direction
+  const [f,o]=document.querySelector('[name=dir]:checked').value.split(',').map(Number),r=Math.hypot(s.x,s.y),rx=s.x/r,ry=s.y/r;
+  // forward/backward follow the current velocity
+  const v=Math.hypot(s.u,s.v),tx=s.u/v,ty=s.v/v;
+  const ax=f*tx+o*rx,ay=f*ty+o*ry,x=X(s.x),y=Y(s.y),ex=x+ax*38,ey=y-ay*38,an=Math.atan2(ey-y,ex-x);
+  g.strokeStyle='#ff6b57';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);
+  for(const t of[2.6,-2.6]){g.moveTo(ex,ey);g.lineTo(ex+9*Math.cos(an+t),ey+9*Math.sin(an+t))}g.stroke();
+ }
+ dot(s.x,s.y,7,'#ff6b57');
+ $('fb').disabled=hit||gone;
+ $('fvv').textContent=(+$('fv').value).toFixed(1)+' km/s';
+ $('flive').textContent=hit?'Crashed.':gone?'The satellite has flown far off the screen.':`Altitude ${Math.round(Math.hypot(s.x,s.y)*R-6378).toLocaleString('en-US')} km, speed ${(Math.hypot(s.u,s.v)*V).toFixed(2)} km/s`;
+ requestAnimationFrame(draw)
+}
+$('fb').onclick=press;$('fr').onclick=reset;
+addEventListener('keydown',ev=>{if(ev.code==='Space'&&!$('free').hidden&&!ev.target.closest('[role=tab]')){ev.preventDefault();if(!ev.repeat)press()}});
+reset();requestAnimationFrame(draw);
+})();
+document.querySelectorAll('[role=tab]').forEach(tab=>tab.onclick=()=>{
+ document.querySelectorAll('[role=tab]').forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+ tab.blur();
+});
+</script>
+</body>
+</html>
