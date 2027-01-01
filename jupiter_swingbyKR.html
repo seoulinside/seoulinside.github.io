@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>목성 스윙바이 조준 게임</title>
+<meta name="claude:search" content="목성 중력 도움(스윙바이)을 조준해 보는 게임형 시뮬레이터입니다. 조준점과 접근 속력을 정해 탐사선을 발사하고, 꺾임각과 태양 기준 속력 변화를 확인하며 네 가지 과제를 풀거나, 출발점과 방향을 자유롭게 정해 발사합니다. slingshot, gravity assist game.">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#17223b;--sub:#55617a;--line:#cbd3e1;--go:#1f77b4;--stop:#d62728;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101726;--card:#1a2338;--ink:#eaf0fb;--sub:#a9b5cd;--line:#34415f;--go:#6bb6ef;--stop:#ff7b72;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101726;--card:#1a2338;--ink:#eaf0fb;--sub:#a9b5cd;--line:#34415f;--go:#6bb6ef;--stop:#ff7b72;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Gowun Dodum",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+h1{grid-column:1/-1;margin:0;font-size:1.6rem}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+canvas{display:block;width:100%;border-radius:8px}
+#sky{background:#14213d;touch-action:none;cursor:crosshair;aspect-ratio:1}
+#vec{background:var(--card);border:1px solid var(--line);aspect-ratio:3/2}
+button{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--go);border-width:2px}
+#fire{background:var(--ink);color:var(--bg);font-size:1.1rem;width:100%;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+[hidden]{display:none!important}label{display:block;margin-top:8px}input[type=range]{width:100%}
+#msg{min-height:3.2em;margin:8px 0;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:3px;text-align:right}
+p{margin:6px 0}small{color:var(--sub)}
+</style></head><body><main>
+<h1>목성 스윙바이 조준 게임</h1>
+<section>
+<canvas id="sky" tabindex="0" aria-label="조준 화면. 좌우 화살표 키로 조준점을 옮기고 Enter로 발사"></canvas>
+<p><small>목성은 오른쪽으로 공전합니다(별이 왼쪽으로 흐름). 탐사선은 아래에서 올라옵니다. 화면을 누르거나 끌어 조준점을 정하세요.</small></p>
+<button id="fire">발사</button>
+<p id="msg" role="status"></p>
+</section>
+<section>
+<div class="row" id="levels"></div>
+<p id="goal"></p>
+<label class="aim">조준점 <b id="bt"></b><input id="b" type="range" min="-30" max="30" step="0.1" value="-25"></label>
+<div id="free" hidden><label>출발 좌우 x <input id="fx" type="range" min="-29" max="29" step="0.1" value="-20"></label><label>출발 상하 y <input id="fy" type="range" min="-29" max="29" step="0.1" value="-22"></label><label>발사 방향 <b id="at"></b><input id="fa" type="range" min="-180" max="180" step="0.2" value="65"></label><label>발사 속력 <b id="st"></b><input id="fs" type="range" min="1" max="20" step="0.05" value="13"></label></div>
+<label class="aim">접근 속력 w <b id="wt"></b><input id="w" type="range" min="4" max="20" step="0.05" value="5.65"></label>
+<label><input type="checkbox" id="guide" checked> 예상 경로 보기</label>
+<canvas id="vec" aria-label="속도 벡터 그림"></canvas>
+<p id="now"></p>
+<table><thead><tr><th>조준</th><th>w</th><th>꺾임각</th><th>나갈 때</th></tr></thead><tbody id="log"></tbody></table>
+</section>
+<p style="grid-column:1/-1"><small>원뿔곡선 근사: tan(δ/2) = μ/(b w²). 목성 공전 속도 13.06 km/s, 과제 네 개에서는 상대속도가 공전 방향에 수직으로 들어온다고 가정합니다. 자유 발사의 속력은 출발점에서 잰 목성 기준 값이고, 결과는 아주 먼 곳에서의 값입니다. 태양의 중력과 대기는 계산하지 않았습니다. 거리 단위 R은 목성 반지름입니다.</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),V=13.06,MU=126686534,R=71492;
+const L=[
+["가속","나갈 때 태양 기준 속력을 17 km/s 이상으로 만드세요.",s=>s.vo>=17,5.65],
+["감속","속력을 11 km/s 이하로 줄이세요. 안쪽 행성 탐사에 쓰는 방법입니다.",s=>s.vo<=11,5.65],
+["스치기","충돌하지 않고 목성 중심에서 1.5 R 안까지 접근하세요.",s=>s.rp<=1.5,5.65],
+["대가속","속력을 7 km/s 이상 늘리세요. 접근 속력도 바꿀 수 있습니다.",s=>s.vo-s.vi>=7,0],
+["자유 발사","화면을 눌러 출발점을 정하고, 누른 채 끌어 방향과 속력을 정하세요. 출발점은 목성에서 10 R 이상 떨어져야 합니다.",()=>false,0]];
+let lv=0,done=[],tries=0,fly=null,trail=null,t0=0;
+function free(){
+ const m=MU/R,a=+$('fa').value*Math.PI/180,sp=+$('fs').value;let x=+$('fx').value,y=+$('fy').value,vx=sp*Math.cos(a),vy=sp*Math.sin(a);
+ const r=Math.hypot(x,y),E=sp*sp-2*m/r,h=x*vy-y*vx,rv=x*vx+y*vy,ex=((sp*sp-m/r)*x-rv*vx)/m,ey=((sp*sp-m/r)*y-rv*vy)/m,e=Math.hypot(ex,ey);
+ const far=r<10,bound=E<=0,rp=h*h/m/(1+e),hit=rp<1&&(rv<0),pts=[];
+ let w=0,wi=[0,0],wo=[0,0],d=0;
+ if(!bound){w=Math.sqrt(E);const u=[ex/e,ey/e],g=Math.sign(h)||1,q=[-g*u[1],g*u[0]],c=1/e,n=Math.sqrt(Math.max(0,1-c*c));
+  wi=[w*(c*u[0]+n*q[0]),w*(c*u[1]+n*q[1])];wo=[w*(-c*u[0]+n*q[0]),w*(-c*u[1]+n*q[1])];d=2*Math.asin(Math.min(1,c))*180/Math.PI}
+ let ax=0,ay=0;const acc=()=>{const k=-m/Math.hypot(x,y)**3;ax=k*x;ay=k*y};acc();
+ for(let i=0;i<20000;i++){const rr=Math.hypot(x,y),v=Math.hypot(vx,vy);pts.push([x,y,rr,v]);
+  if(rr<=1||rr>46&&x*vx+y*vy>0)break;
+  const t=Math.min(.25/v,.02*Math.sqrt(rr**3/m));vx+=ax*t/2;vy+=ay*t/2;x+=vx*t;y+=vy*t;acc();vx+=ax*t/2;vy+=ay*t/2}
+ const vi=Math.hypot(V+wi[0],wi[1]),vo=Math.hypot(V+wo[0],wo[1]);
+ return{free:1,far,bound,b:vo>=vi?-1:1,w,wi,wo,d,vi,vo,rp,hit:hit||pts.at(-1)[2]<=1,pts}}
+function calc(){
+ if(lv==4)return free();
+ const b=+$('b').value,w=+$('w').value,k=MU/(R*w*w),ab=Math.max(Math.abs(b),.05),s=b<0?1:-1;
+ const e=Math.hypot(1,ab/k),d=2*Math.atan(k/ab),wo=[s*w*Math.sin(d),w*Math.cos(d)];
+ const ex=[-wo[0],w-wo[1]],n=Math.hypot(...ex),E=[ex[0]/n,ex[1]/n];
+ const px=[wo[0],w+wo[1]],m=Math.hypot(...px)||1,P=[px[0]/m,px[1]/m];
+ const p=k*(e*e-1),pts=[];let hit=false;
+ const at=t=>{const r=p/(1+e*Math.cos(t));return[r*(Math.cos(t)*E[0]+Math.sin(t)*P[0]),r*(Math.cos(t)*E[1]+Math.sin(t)*P[1]),r]};
+ let t=-Math.acos(Math.max(-1,Math.min(1,(p/45-1)/e)));hit=k*(e-1)<1;
+ for(let i=0;i<4000;i++){const q=at(t);if(q[2]<0||q[2]>46)break;pts.push(q);if(q[2]<=1)break;t+=Math.min(.03,.25/(q[2]*Math.hypot(1,e*Math.sin(t)*q[2]/p)))}
+ pts.forEach(q=>q[3]=Math.sqrt(w*w+2*MU/R/q[2]));
+ return{b,w,d:d*180/Math.PI,rp:k*(e-1),wo,vi:Math.hypot(V,w),vo:Math.hypot(V+wo[0],wo[1]),pts,hit}}
+function size(c){const r=c.getBoundingClientRect(),q=devicePixelRatio||1;if(c.width!=Math.round(r.width*q)){c.width=r.width*q;c.height=r.height*q}const g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);return[g,r.width,r.height]}
+function line(g,a,col,wd,dash){g.strokeStyle=col;g.lineWidth=wd;g.setLineDash(dash||[]);g.beginPath();a.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();g.setLineDash([])}
+function sky(s,now){
+ const[g,W]=size($('sky')),u=W/60,X=p=>[W/2+p[0]*u,W/2-p[1]*u];g.clearRect(0,0,W,W);
+ g.fillStyle='#8fa3c8';const drift=matchMedia('(prefers-reduced-motion:reduce)').matches?0:now*.008;
+ for(let i=0;i<70;i++)g.fillRect((((i*137.5-drift*(1+i%3*.4))%W)+W)%W,(i*89.3)%W,1.5,1.5);
+ g.save();g.beginPath();g.arc(W/2,W/2,u,0,7);g.clip();
+ ['#d9b98c','#b98a63','#e6d2ae','#a87555','#d9b98c'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(W/2-u,W/2-u+i*u*.4,2*u,u*.4+1)});g.restore();
+ const col=s.b<0?'#6bb6ef':'#ff7b72';
+ if($('guide').checked&&!fly)line(g,s.pts.map(X),col,1.5,[4,5]);
+ const a=X(lv==4?[+$('fx').value,+$('fy').value]:[s.b,-27]);line(g,[[a[0]-8,a[1]],[a[0]+8,a[1]]],'#fff',2);line(g,[[a[0],a[1]-8],[a[0],a[1]+8]],'#fff',2);
+ if(lv==4){const t=+$('fa').value*Math.PI/180,l=+$('fs').value*1.4*u,e=[a[0]+l*Math.cos(t),a[1]-l*Math.sin(t)];line(g,[a,e],'#ffd166',2.5);g.fillStyle='#ffd166';g.beginPath();g.arc(...e,4,0,7);g.fill();g.strokeStyle='#ffffff33';g.beginPath();g.arc(W/2,W/2,10*u,0,7);g.stroke()}
+ g.fillStyle='#fff';g.font='13px sans-serif';g.textAlign='left';g.fillText('목성 공전 →',12,22);g.fillText('뒤쪽 (가속)',12,W/2);g.textAlign='right';g.fillText('앞쪽 (감속)',W-12,W/2);
+ const F=fly||trail;if(F){const n=fly?F.i+1:F.s.pts.length,c=F.s.b<0?'#6bb6ef':'#ff7b72';line(g,F.s.pts.slice(0,n).map(X),c,3);
+  const q=X(F.s.pts[Math.min(n,F.s.pts.length)-1]);g.fillStyle=F.s.hit&&!fly?'#ffb347':'#fff';g.beginPath();g.arc(q[0],q[1],F.s.hit&&!fly?10:5,0,7);g.fill()}}
+function vec(s){
+ const[g,W,H]=size($('vec')),u=Math.min(W/46,H/44),O=[W/2-13*u,H/2],X=(x,y)=>[O[0]+x*u,O[1]-y*u];g.clearRect(0,0,W,H);
+ const ink=getComputedStyle(document.body).color,css=getComputedStyle(document.documentElement),c=css.getPropertyValue(s.b<0?'--go':'--stop');
+ const ar=(a,b,col,dash)=>{const p=X(...a),q=X(...b),t=Math.atan2(q[1]-p[1],q[0]-p[0]);line(g,[p,q],col,2,dash);line(g,[[q[0]-9*Math.cos(t-.4),q[1]-9*Math.sin(t-.4)],q,[q[0]-9*Math.cos(t+.4),q[1]-9*Math.sin(t+.4)]],col,2)};
+ ar([0,0],[V,0],ink);if(s.bound)return;const i=s.wi||[0,s.w];ar([V,0],[V+i[0],i[1]],'#888',[5,4]);ar([0,0],[V+i[0],i[1]],'#888');
+ if($('guide').checked||trail){ar([V,0],[V+s.wo[0],s.wo[1]],c,[5,4]);ar([0,0],[V+s.wo[0],s.wo[1]],c)}
+ g.fillStyle=ink;g.font='12px sans-serif';g.fillText('회색: 들어올 때, 색: 나갈 때, 가로: 목성 속도 V',8,H-8)}
+function info(s){
+ if(s.free){$('at').textContent=(+$('fa').value).toFixed(0)+'°';$('st').textContent=(+$('fs').value).toFixed(2)+' km/s';$('now').textContent=s.far?'출발점을 원 밖(10 R 이상)으로 옮기세요.':!$('guide').checked?'도전 모드: 결과는 발사 후에 나옵니다.':s.bound?'속력이 낮아 목성에 붙잡히는 궤도입니다.':`예상: 꺾임각 ${s.d.toFixed(1)}°, 최근접 ${s.rp.toFixed(2)} R, 속력 ${s.vi.toFixed(2)} → ${s.vo.toFixed(2)} km/s${s.hit?' (충돌)':''}`;return}
+ $('bt').textContent=(s.b<0?'뒤쪽 ':'앞쪽 ')+Math.abs(s.b).toFixed(1)+' R';$('wt').textContent=s.w.toFixed(2)+' km/s';
+ $('now').textContent=$('guide').checked?`예상: 꺾임각 ${s.d.toFixed(1)}°, 최근접 ${s.rp.toFixed(2)} R, 속력 ${s.vi.toFixed(2)} → ${s.vo.toFixed(2)} km/s${s.hit?' (충돌)':''}`:'도전 모드: 결과는 발사 후에 나옵니다.'}
+function pick(i){lv=i;fly=trail=null;if(L[i][3])$('w').value=L[i][3];$('w').disabled=!!L[i][3];$('free').hidden=i!=4;document.querySelectorAll('.aim').forEach(x=>x.hidden=i==4);
+ $('goal').textContent=L[i][1];$('msg').textContent='';[...$('levels').children].forEach((x,j)=>{x.setAttribute('aria-pressed',j==i);x.textContent=(done[j]?'✓ ':'')+L[j][0]});info(calc())}
+L.forEach((l,i)=>{const x=document.createElement('button');x.onclick=()=>pick(i);$('levels').append(x)});
+function fire(){if(fly)return;const s=calc();if(s.far){$('msg').textContent='출발점이 목성에 너무 가깝습니다. 원 밖으로 옮기세요.';return}tries++;trail=null;fly={s,i:0};$('msg').textContent='비행 중…'}
+function finish(){
+ const s=fly.s;trail={s};fly=null;const ok=!s.hit&&L[lv][2](s);
+ if(ok){done[lv]=true;[...$('levels').children][lv].textContent='✓ '+L[lv][0]}
+ $('msg').textContent=s.free&&!s.hit?(s.bound?'목성에 붙잡혔습니다. 속력을 높여 보세요.':`태양 기준 ${s.vi.toFixed(2)} → ${s.vo.toFixed(2)} km/s, ${s.vo>=s.vi?'가속':'감속'} ${Math.abs(s.vo-s.vi).toFixed(2)} km/s`):s.hit?'충돌했습니다. 조준점을 목성에서 더 멀리 옮기세요.':`${ok?'성공!':'아직입니다.'} ${s.vi.toFixed(2)} → ${s.vo.toFixed(2)} km/s, 최근접 ${s.rp.toFixed(2)} R (발사 ${tries}회)`+(done.filter(Boolean).length==4&&lv<4?' 네 과제를 모두 마쳤습니다.':'');
+ const tr=document.createElement('tr');[s.free?`${(+$('fx').value).toFixed(0)}, ${(+$('fy').value).toFixed(0)}`:(s.b<0?'뒤 ':'앞 ')+Math.abs(s.b).toFixed(1),s.w.toFixed(2),s.d.toFixed(0)+'°',s.hit?'충돌':s.bound?'붙잡힘':s.vo.toFixed(2)].forEach(v=>{const c=document.createElement('td');c.textContent=v;tr.append(c)});
+ $('log').prepend(tr);while($('log').children.length>5)$('log').lastChild.remove()}
+function change(){if(!fly){trail=null;info(calc())}}
+['b','w','guide','fx','fy','fa','fs'].forEach(i=>$(i).oninput=change);
+const sk=$('sky'),aim=(e,down)=>{if(fly)return;const r=sk.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5)*60,y=(.5-(e.clientY-r.top)/r.height)*60;
+ if(lv!=4)$('b').value=x;else if(down){$('fx').value=x;$('fy').value=y}else{const dx=x-$('fx').value,dy=y-$('fy').value,l=Math.hypot(dx,dy);if(l>1){$('fa').value=Math.atan2(dy,dx)*180/Math.PI;$('fs').value=l/1.4}}change()};
+sk.onpointerdown=e=>{sk.setPointerCapture(e.pointerId);aim(e,true)};sk.onpointermove=e=>{if(e.buttons)aim(e)};
+sk.onkeydown=e=>{if(e.key=='Enter')fire();const d={ArrowLeft:-.2,ArrowRight:.2}[e.key];if(d&&!fly&&lv!=4){$('b').value=+$('b').value+d;change();e.preventDefault()}};
+$('fire').onclick=fire;pick(0);
+function loop(now){const dt=Math.min(now-t0,50);t0=now;
+ if(fly){const p=fly.s.pts;let budget=dt*.0032;
+  while(budget>0&&fly.i<p.length-1){const a=p[fly.i],b=p[++fly.i];budget-=Math.hypot(b[0]-a[0],b[1]-a[1])/b[3]}
+  if(fly.i>=p.length-1)finish()}
+ const s=fly?fly.s:trail?trail.s:calc();sky(s,now);vec(s);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
