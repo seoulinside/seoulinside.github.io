@@ -3,18 +3,24 @@
 <title>Seoul Inside</title>
 <link>https://seoulinside.github.io/</link>
 <description>Interactive simulations and math &amp; physics pages by B. Sun</description>
-<lastBuildDate>Fri, 01 Jan 2027 05:48:32 +0900</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 18:28:15 +0900</lastBuildDate>
+<item>
+<title>Jupiter Swing-by Aiming Game</title>
+<link>https://seoulinside.github.io/jupiter_swingby.html</link>
+<guid isPermaLink="true">https://seoulinside.github.io/jupiter_swingby.html</guid>
+<pubDate>Fri, 01 Jan 2027 18:28:15 +0900</pubDate>
+</item>
+<item>
+<title>목성 스윙바이 조준 게임</title>
+<link>https://seoulinside.github.io/jupiter_swingbyKR.html</link>
+<guid isPermaLink="true">https://seoulinside.github.io/jupiter_swingbyKR.html</guid>
+<pubDate>Fri, 01 Jan 2027 18:28:15 +0900</pubDate>
+</item>
 <item>
 <title>Orbits That Bob Through the Plane</title>
 <link>https://seoulinside.github.io/Orbits_That_Bob_Through_the_Plane.html</link>
 <guid isPermaLink="true">https://seoulinside.github.io/Orbits_That_Bob_Through_the_Plane.html</guid>
 <pubDate>Fri, 01 Jan 2027 05:48:32 +0900</pubDate>
-</item>
-<item>
-<title>Orbits That Bob Through the Plane</title>
-<link>https://seoulinside.github.io/Orbits%20That%20Bob%20Through%20the%20Plane.html</link>
-<guid isPermaLink="true">https://seoulinside.github.io/Orbits%20That%20Bob%20Through%20the%20Plane.html</guid>
-<pubDate>Fri, 01 Jan 2027 05:46:17 +0900</pubDate>
 </item>
 <item>
 <title>면을 오르내리는 궤도</title>
@@ -177,11 +183,5 @@
 <link>https://seoulinside.github.io/AE_4_natural_logarithm.html</link>
 <guid isPermaLink="true">https://seoulinside.github.io/AE_4_natural_logarithm.html</guid>
 <pubDate>Sun, 13 Dec 2026 08:59:25 +0900</pubDate>
-</item>
-<item>
-<title>AE.3 Inverse Functions: A Graph Read Backwards, an Undo Button</title>
-<link>https://seoulinside.github.io/AE_3_Inverse_Functions.html</link>
-<guid isPermaLink="true">https://seoulinside.github.io/AE_3_Inverse_Functions.html</guid>
-<pubDate>Sat, 12 Dec 2026 12:24:30 +0900</pubDate>
 </item>
 </channel></rss>
