@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidal Disruption Simulator</title>
+<meta name="claude:search" content="A simulator showing bodies torn apart by tidal forces around planets, stars, and black holes. Change the distance, approach, and spin to observe the Roche limit and debris streams.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#edeff6;--ink:#1a2040;--sub:#545b80;--line:#c6cbe0;--on:#34408f;--ont:#fff;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#11152a;--ink:#e8eaf6;--sub:#a3aacd;--line:#323961;--on:#ffb347;--ont:#11152a}}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans",sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px 24px;grid-template-columns:minmax(0,1fr) 300px}
+header,footer{grid-column:1/-1}
+h1{font-size:1.6rem;margin:0}p{margin:4px 0}small,header p{color:var(--sub)}
+canvas{width:100%;height:min(72vh,720px);display:block;background:#0a0f2c;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--on);color:var(--ont);border-color:var(--on)}
+label{display:block;margin:10px 0 0;color:var(--sub);font-size:.88rem}
+select,input{width:100%}input{accent-color:var(--on)}
+input:disabled{opacity:.35}
+:focus-visible{outline:2px solid #e9932b;outline-offset:2px}
+#state{font-weight:600;font-size:1.15rem;margin:8px 0 0}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:0;padding:8px 12px}section{display:contents}canvas{order:-3;flex:none;height:auto;aspect-ratio:1}#dist{order:-2}#dist input{height:36px}#state,#info{order:-1}header{margin-top:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Tidal Disruption Simulator</h1><p>The closer a body gets, the stronger the force pulling its near and far sides apart. See when it breaks.</p></header>
+<section>
+<div class="chips" id="pre"></div>
+<canvas id="c" role="img" aria-label="Particle clump around the central body, with a magnified view"></canvas>
+<p id="state" aria-live="polite"></p>
+<p id="info"></p>
+</section>
+<section>
+<label>Central body<select id="M"></select></label>
+<label>Disrupted body<select id="S"></select></label>
+<label>Approach<select id="mode"><option value="orbit">Circular orbit</option><option value="spiral">Slow inward spiral</option><option value="fly">Fast flyby</option></select></label>
+<label id="dist"><span id="dl"></span><input type="range" id="d" min="0.4" max="2.4" step="0.05" value="0.55"></label>
+<label><span id="wl"></span><input type="range" id="w" min="-0.8" max="0.8" step="0.1" value="0"></label>
+<label>Playback speed<input type="range" id="sp" min="1" max="14" value="6"></label>
+<label>Number of particles<select id="n"><option>180</option><option>500</option><option>1000</option><option>2000</option><option value="4000">4000 (slow)</option></select></label>
+<label>Color by<select id="col"><option value="real">Particle's actual initial speed</option><option value="need">Circular orbit speed at that position</option></select></label>
+<p><button id="pause">Pause</button> <button id="reset">Restart</button></p>
+</section>
+<footer><small>Colors show speed at the start (blue is slow, red is fast). The dashed circle is the fluid Roche limit. This is a 2D particle model without cohesive strength or relativistic effects, so it does not predict the behavior of real bodies, especially near a black hole. Large particle counts slow the calculation.</small></footer>
+</main>
+
+<script>
+function Sim(emit){
+let dead=false;
+const dt=.008;
+let N,r,K,x,y,vx,vy,ax,ay,al,P,main,speed=6,paused=false,tick=0;
+function self(){
+  ax.fill(0);ay.fill(0);
+  const m=2*r,m2=m*m,im=1/N,ic=im/(m*m*m);
+  for(let i=0;i<N;i++){if(!al[i])continue;
+    for(let j=i+1;j<N;j++){if(!al[j])continue;
+      const dx=x[j]-x[i],dy=y[j]-y[i],q2=dx*dx+dy*dy||1e-12;
+      let f;
+      if(q2<m2){const q=Math.sqrt(q2);f=ic-K*(m-q)/q+8*((vx[j]-vx[i])*dx+(vy[j]-vy[i])*dy)/q2;}
+      else f=im/(q2*Math.sqrt(q2));
+      ax[i]+=f*dx;ay[i]+=f*dy;ax[j]-=f*dx;ay[j]-=f*dy;
+    }}
+}
+function makeBase(done){
+  for(let i=0;i<N;i++){const q=Math.sqrt((i+.5)/N)*.95,a=i*2.39996;x[i]=q*Math.cos(a);y[i]=q*Math.sin(a);}
+  let s=0;const S=N>500?150:500;
+  (function chunk(){
+    if(dead)return;
+    const t=performance.now();
+    while(s<S&&performance.now()-t<40){
+    s++;self();
+    for(let i=0;i<N;i++){vx[i]=(vx[i]+ax[i]*dt)*.98;vy[i]=(vy[i]+ay[i]*dt)*.98;x[i]+=vx[i]*dt;y[i]+=vy[i]*dt;}
+    }
+    if(s<S){emit({progress:Math.round(s/S*100)});setTimeout(chunk);return}
+  const mx=x.reduce((a,b)=>a+b)/N,my=y.reduce((a,b)=>a+b)/N;
+    done([x.map(v=>v-mx),y.map(v=>v-my)]);
+  })();
+}
+function init(p){
+  P=p;N=p.n;r=.065*Math.sqrt(180/N);K=600*Math.sqrt(N/180);
+  [x,y,vx,vy,ax,ay]=Array.from({length:6},()=>new Float64Array(N));
+  al=new Uint8Array(N).fill(1);
+  if(p.base)start(p.base);else makeBase(start);
+}
+function start(base){
+  const p=P,{GM,DR,k,mode}=p;
+  let X,Y=0,U=0,V,w;
+  if(mode==="fly"){
+    const R=Math.max(3,k*2)*DR,v2=2*GM/R,vt=Math.sqrt(2*GM*k*DR)/R;
+    X=-R;U=Math.sqrt(Math.max(0,v2-vt*vt));V=-vt;w=p.spin;
+  }else{
+    const R=(mode==="spiral"?1.8:k)*DR;
+    X=-R;V=-Math.sqrt(GM/R);w=Math.sqrt(GM/R**3);
+  }
+  const s=[];
+  for(let i=0;i<N;i++){
+    const a=base[0][i],b=base[1][i];
+    x[i]=X+a;y[i]=Y+b;vx[i]=U-w*b;vy[i]=V+w*a;
+    s.push(p.need?Math.sqrt(GM/Math.hypot(x[i],y[i])):Math.hypot(vx[i],vy[i]));
+  }
+  let lo=Infinity,hi=-Infinity;for(const v of s){lo=Math.min(lo,v);hi=Math.max(hi,v);}
+  main={n:N,x:X,y:Y};
+  emit({base,hue:s.map(v=>hi-lo>hi*1e-9?Math.round(220*(1-(v-lo)/(hi-lo))):130)});
+  send();loop();
+}
+function step(){
+  self();
+  let u=0,v=0;
+  if(P.mode==="spiral"&&Math.hypot(main.x,main.y)>.7*P.DR&&main.n>N*.5){
+    let n=0;for(let i=0;i<N;i++)if(al[i]){u+=vx[i];v+=vy[i];n++}u/=n;v/=n;
+  }
+  for(let i=0;i<N;i++){if(!al[i])continue;
+    const q=Math.hypot(x[i],y[i]),g=P.GM/(q*q*q);
+    vx[i]+=(ax[i]-g*x[i]-.0018*u)*dt;vy[i]+=(ay[i]-g*y[i]-.0018*v)*dt;
+    x[i]+=vx[i]*dt;y[i]+=vy[i]*dt;
+    if(Math.hypot(x[i],y[i])<P.Rc)al[i]=0;
+  }
+}
+function cluster(){
+  const seen=new Uint8Array(N),m=(2.5*r)**2;let best={n:0,x:main.x,y:main.y};
+  for(let i=0;i<N;i++){if(!al[i]||seen[i])continue;
+    const st=[i];seen[i]=1;let n=0,sx=0,sy=0;
+    while(st.length){const a=st.pop();n++;sx+=x[a];sy+=y[a];
+      for(let j=0;j<N;j++)if(al[j]&&!seen[j]&&(x[a]-x[j])**2+(y[a]-y[j])**2<m){seen[j]=1;st.push(j)}}
+    if(n>best.n)best={n,x:sx/n,y:sy/n};
+  }
+  main=best;
+}
+function send(){
+  let lost=0;for(let i=0;i<N;i++)if(!al[i])lost++;
+  emit({x:Float32Array.from(x),y:Float32Array.from(y),al:al.slice(),main,lost});
+}
+function loop(){
+  if(dead)return;
+  const t=performance.now();
+  if(!paused){
+    for(let i=0;i<speed&&performance.now()-t<40;i++)step();
+    if(++tick%10===0)cluster();
+    send();
+  }
+  setTimeout(loop,Math.max(0,16-(performance.now()-t)));
+}
+return {
+  postMessage(d){if("speed" in d)speed=d.speed;if("paused" in d)paused=d.paused;if(d.init)setTimeout(()=>dead||init(d.init));},
+  terminate(){dead=true}
+};
+}
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const BIG=[["Earth",5.97e24,6371,"#4f8fe0"],["Sun",1.989e30,696000,"#ffcf4a"],["Jupiter",1.898e27,69911,"#d9a777"],["Saturn",5.68e26,58232,"#e3cd8f"],["White dwarf (Sirius B)",2.02e30,5800,"#dfeaff"],["Black hole (Sagittarius A*)",8.5e36,1.27e7,"#000"]];
+const SAT=[["Moon",3344,1737],["Comet Shoemaker-Levy 9",500,2],["Io",3528,1822],["Titan",1880,2575],["Phobos",1861,11],["Earth",5513,6371],["Neptune",1638,24622],["Jupiter",1326,69911],["Red dwarf (Proxima)",56800,107000],["Sun-like star",1408,696000],["Red giant",0.0014,6.96e7]];
+// name, central body, disrupted body, mode, distance, spin
+const PRE=[["If the Moon came closer",0,0,"spiral",.55,0],["Breakup in circular orbit",0,0,"orbit",.55,0],["Comet grazing Jupiter",2,1,"fly",.4,.6],["Black hole and star",5,9,"orbit",.55,0]];
+const ratio=(b,s)=>b[1]/(4/3*Math.PI*(s[2]*1000)**3*s[1]);
+let worker,base,baseN,hue,F,P,paused=false,view=0,progress=0;
+BIG.forEach((b,i)=>$("M").add(new Option(b[0],i)));
+SAT.forEach((s,i)=>$("S").add(new Option(s[0],i)));
+function limit(){
+  SAT.forEach((s,i)=>$("S").options[i].disabled=ratio(BIG[$("M").value],s)<10);
+  if($("S").selectedOptions[0].disabled)$("S").value=0;
+}
+function reset(){
+  limit();
+  const b=BIG[$("M").value],s=SAT[$("S").value],mode=$("mode").value,k=+$("d").value,n=+$("n").value,spin=+$("w").value;
+  const roche=2.455*Math.cbrt(3*b[1]/(4*Math.PI*s[1]))/1000,GM=ratio(b,s),DR=2.455*Math.cbrt(GM);
+  P={n,GM,DR,k,mode,spin,roche,Rc:DR*b[2]/roche,need:$("col").value==="need",base:baseN===n?base:null};
+  $("d").disabled=mode==="spiral";$("w").disabled=mode!=="fly";
+  $("dl").textContent=mode==="spiral"?"Distance: automatic approach from 1.8× the Roche limit":(mode==="fly"?"Closest approach: ":"Orbital distance: ")+k.toFixed(2)+"× the Roche limit";
+  $("wl").textContent=mode!=="fly"?"Spin: adjustable in flyby mode":spin===0?"No spin":(spin>0?"Spin in orbital direction ":"Spin opposite to orbit ")+Math.abs(spin).toFixed(1);
+  if(worker)worker.terminate();
+  F=null;progress=0;view=0;
+  worker=Sim(d=>{
+    if("progress" in d)progress=d.progress;
+    else if(d.base){base=d.base;baseN=n;hue=d.hue.map(h=>`hsl(${h},90%,64%)`);}
+    else{F=d;info();}
+  });
+  worker.postMessage({speed:+$("sp").value,paused,init:P});
+  $("state").textContent="Building the body";$("info").textContent="";
+}
+function info(){
+  const pct=Math.round(F.main.n/P.n*100),lost=Math.round(F.lost/P.n*100);
+  const state=lost>90?"Mostly fell into the central body":pct>90?"Shape retained":pct>55?"Partly torn away":"Broken up and scattered";
+  if($("state").textContent!==state)$("state").textContent=state;
+  const hit=BIG[$("M").value][2]>P.roche?" This combination collides before breaking up.":"";
+  $("info").textContent=`Largest clump ${pct}%, collided ${lost}%, current distance ${(Math.hypot(F.main.x,F.main.y)/P.DR).toFixed(2)}×. The Roche limit is about ${Math.round(P.roche).toLocaleString("en-US")} km from the center.${hit}`;
+}
+const cv=$("c"),g=cv.getContext("2d");
+const circle=(a,b,q)=>{g.beginPath();g.arc(a,b,q,0,7)};
+function dots(cx,cy,s,ox,oy,size){
+  for(let i=0;i<F.al.length;i++)if(F.al[i]){g.fillStyle=hue[i];circle(cx+(F.x[i]-ox)*s,cy+(F.y[i]-oy)*s,size);g.fill()}
+}
+function draw(){
+  requestAnimationFrame(draw);
+  const W=cv.clientWidth,H=cv.clientHeight,p=devicePixelRatio||1;
+  if(cv.width!==Math.round(W*p)||cv.height!==Math.round(H*p)){cv.width=Math.round(W*p);cv.height=Math.round(H*p)}
+  g.setTransform(p,0,0,p,0,0);g.clearRect(0,0,W,H);
+  g.font="13px sans-serif";g.fillStyle="#cdd2f5";
+  if(!F){g.fillText(`Building the body ${progress}%`,16,26);return}
+  const want=Math.min(8,Math.max(1.5,P.k*1.15,Math.hypot(F.main.x,F.main.y)/P.DR*1.15));
+  view=view?view+(want-view)*.05:want;
+  const m=Math.min(W,H),s=m/2/(P.DR*view),cx=W/2,cy=H/2,b=BIG[$("M").value],r=.065*Math.sqrt(180/P.n);
+  g.fillStyle=b[3];circle(cx,cy,Math.max(3,P.Rc*s));g.fill();
+  if(b[3]==="#000"){g.strokeStyle="#ffb347";g.stroke()}
+  g.strokeStyle="#ffb347";g.setLineDash([5,6]);circle(cx,cy,P.DR*s);g.stroke();g.setLineDash([]);
+  dots(cx,cy,s,0,0,Math.max(1.2,r*s));
+  const box=m*.32,zx=W-box-10,zy=10,zs=box/4;
+  g.save();g.beginPath();g.rect(zx,zy,box,box);g.fillStyle="#151c48";g.fill();g.strokeStyle="#8d96d8";g.stroke();g.clip();
+  dots(zx+box/2,zy+box/2,zs,F.main.x,F.main.y,r*zs);g.restore();
+  g.fillStyle="#cdd2f5";g.fillText("Largest clump",zx+8,zy+box-8);
+}
+const mark=i=>[...$("pre").children].forEach((c,j)=>c.setAttribute("aria-pressed",i===j));
+PRE.forEach((q,i)=>{
+  const btn=document.createElement("button");btn.textContent=q[0];
+  btn.onclick=()=>{[$("M").value]=[q[1]];limit();$("S").value=q[2];$("mode").value=q[3];$("d").value=q[4];$("w").value=q[5];mark(i);reset()};
+  $("pre").append(btn);
+});
+["M","S","mode","d","w","n","col"].forEach(id=>$(id).addEventListener("change",()=>{mark(-1);reset()}));
+$("sp").oninput=()=>worker.postMessage({speed:+$("sp").value});
+$("reset").onclick=reset;
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Resume":"Pause";worker.postMessage({paused})};
+mark(1);reset();draw();
+</script>
+</body>
+</html>
